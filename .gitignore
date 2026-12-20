@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output (ng-packagr writes ./dist)
+dist/
+out-tsc/
+
+# Compodoc generated files
+documentation.json
+documentation/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+
+# Angular cache
+.angular/
+
+# Storybook static build
+storybook-static/
+
+test-results
+.baseline/
+.release/
+.release-*/
+*.tgz
+packages/ui-kit-angular/e2e/__screenshots__/win/
+packages/ui-kit-angular/e2e/__screenshots__/mac/
