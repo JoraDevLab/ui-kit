@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(git lfs push:*)",
+      "Bash(git tag:*)",
+      "Bash(npm publish:*)",
+      "Bash(npm unpublish:*)",
+      "Bash(npm deprecate:*)",
+      "Bash(npm dist-tag:*)",
+      "Bash(npm run release:*)",
+      "Bash(node scripts/release.mjs all:*)",
+      "Bash(node scripts/release.mjs publish:*)",
+      "Bash(node scripts/release.mjs tag:*)"
+    ]
+  },
+  "enabledMcpjsonServers": ["playwright"]
+}
