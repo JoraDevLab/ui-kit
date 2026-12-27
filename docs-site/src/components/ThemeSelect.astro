@@ -1,0 +1,90 @@
+---
+/** Starlight's light/dark select plus the kit's palette, variant and contrast. */
+import Default from '@astrojs/starlight/components/ThemeSelect.astro';
+
+const GROUPS = [
+  { key: 'palette', label: 'Palette', options: ['violet', 'ocean', 'forest', 'ember'] },
+  { key: 'variant', label: 'Variant', options: ['standard', 'accented'] },
+  { key: 'contrast', label: 'Contrast', options: ['normal', 'high'] },
+] as const;
+---
+
+<div class="jui-theme">
+  <Default />
+  {
+    GROUPS.map((g) => (
+      <label class="jui-theme__field">
+        <span class="sr-only">{g.label}</span>
+        <select data-jui-theme={g.key} aria-label={g.label}>
+          {g.options.map((o) => (
+            <option value={o}>{o}</option>
+          ))}
+        </select>
+      </label>
+    ))
+  }
+</div>
+
+<script is:inline>
+  (function () {
+    function sync() {
+      var api = window.juiDocsTheme;
+      if (!api) return;
+      var state = api.get();
+      document.querySelectorAll('select[data-jui-theme]').forEach(function (el) {
+        var key = el.getAttribute('data-jui-theme');
+        el.value = state[key];
+        // Guard against double-binding across view transitions.
+        if (el.dataset.juiBound) return;
+        el.dataset.juiBound = '1';
+        el.addEventListener('change', function () {
+          window.juiDocsTheme.set(key, el.value);
+        });
+      });
+    }
+    sync();
+    document.addEventListener('astro:page-load', sync);
+    // Another control (the home-page theme bench) changed the theme: show it here too.
+    document.addEventListener('jui-docs-theme-change', sync);
+  })();
+</script>
+
+<style>
+  .jui-theme {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .jui-theme__field select {
+    font-size: var(--sl-text-xs);
+    padding: 0.25rem 0.35rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+    text-transform: capitalize;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* No breakpoint hiding: Starlight also renders this in the mobile menu, the only copy on phones. */
+  :global(.mobile-preferences) .jui-theme {
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+
+  :global(.mobile-preferences) .jui-theme__field select {
+    font-size: var(--sl-text-sm);
+    padding: 0.4rem 0.5rem;
+  }
+</style>

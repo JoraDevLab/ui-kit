@@ -1,0 +1,7 @@
+/* Cascade layer order; unlayered styles beat all of them. */
+
+@layer jui.tokens, jui.base, jui.components, jui.prose, jui.theme-switch;
+
+/* Token selectors are :where(), so this order alone decides precedence. */
+@layer jui.tokens.base, jui.tokens.palette, jui.tokens.mode, jui.tokens.mode-palette,
+  jui.tokens.variant, jui.tokens.contrast, jui.tokens.contrast-mode, jui.tokens.scale;

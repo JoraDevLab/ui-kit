@@ -1,0 +1,22 @@
+<label class="jui-toggle">
+  <input
+    type="checkbox"
+    role="switch"
+    [attr.aria-label]="ariaLabel() || null"
+    class="jui-toggle__input"
+    [checked]="checked()"
+    [attr.checked]="checked() ? '' : null"
+    [disabled]="isDisabled()"
+    (change)="onNativeChange($event)"
+    (blur)="onBlur()"
+  />
+  <span class="jui-toggle__track" aria-hidden="true"><span class="jui-toggle__thumb"></span></span>
+  <span class="jui-toggle__text">
+    @if (label()) {
+      <span class="jui-toggle__label">{{ label() }}</span>
+    }
+    @if (description()) {
+      <span class="jui-toggle__desc">{{ description() }}</span>
+    }
+  </span>
+</label>

@@ -1,0 +1,204 @@
+---
+title: Getting Started
+description: Install @joradev/ui-kit-angular and @joradev/ui-kit-core, wire up the peer dependencies and SCSS tokens, register an icon set, and render your first component.
+---
+
+`@joradev/ui-kit-angular` is a themeable Angular 20 component library. It
+ships standalone components only: there is no `NgModule` to import, no root
+component to wrap your app in, and no runtime dependency on Ionic or Material.
+You import the component classes you use, load the stylesheets and,
+if you want your own icons, register an icon set.
+
+## Install
+
+The kit is two packages that are released together, always with the same version:
+
+| Package | What it holds |
+| ------- | ------------- |
+| `@joradev/ui-kit-core` | Design tokens, themes and the `.jui-*` component styles: SCSS sources and compiled CSS. No framework, no runtime dependencies |
+| `@joradev/ui-kit-angular` | The Angular components and services. They carry no styles of their own: the look comes from `@joradev/ui-kit-core` |
+
+Install both. Your app imports the styles from `@joradev/ui-kit-core` itself, so keep it a
+direct dependency rather than relying on npm to pull it in as a peer:
+
+```bash
+npm install @joradev/ui-kit-angular @joradev/ui-kit-core
+```
+
+`@joradev/ui-kit-angular` requires exactly its own version of `@joradev/ui-kit-core`. If the two
+versions differ, npm reports a peer conflict instead of silently installing a second copy
+of the styles.
+
+### Peer dependencies
+
+The Angular package declares its Angular dependencies as peers so it never pulls a second
+copy of Angular into your build. An Angular 20 app already has all of them except possibly
+the CDK:
+
+| Package | Range |
+| ------- | ----- |
+| `@angular/common` | `^20.0.0` |
+| `@angular/core` | `^20.0.0` |
+| `@angular/forms` | `^20.0.0` |
+| `@angular/platform-browser` | `^20.0.0` |
+| `@angular/cdk` | `^20.0.0` |
+| `@joradev/ui-kit-core` | the same version as `@joradev/ui-kit-angular` |
+
+```bash
+npm install @angular/cdk
+```
+
+`@angular/cdk` is required for the focus trap in `jui-modal` and
+`jui-bottom-sheet`. `@angular/forms` is required because the CVA components
+(`jui-input`, `jui-select`, `jui-toggle`, `jui-checkbox`, `jui-spinbox`)
+implement `ControlValueAccessor`. `@angular/platform-browser` provides the sanitizer
+the icon resolver uses for inline SVG.
+
+`@joradev/ui-kit-core` has one optional peer, `sass >=1.71.0`, used only when you compile its
+SCSS. The Angular CLI already brings its own Sass.
+
+:::note
+Ionic and `ionicons` are not peer dependencies. Ionic only matters if
+you opt into the Ionic bridge stylesheet described below.
+:::
+
+## Import the styles
+
+`@joradev/ui-kit-core` ships both SCSS sources (`styles/`) and the same styles compiled to CSS
+(`css/`). An Angular app compiles SCSS anyway, so use the sources. The visual layer is a
+set of CSS custom properties emitted by a single entry point. Import it **once**, in your
+app's global stylesheet, before any component styles:
+
+```scss
+// src/styles.scss
+@use '@joradev/ui-kit-core/styles';
+```
+
+That entry forwards the tokens: spacing, typography, animations, semantic
+tokens, the four palettes, both variants, light/dark modes and the high-contrast
+layer. It emits custom properties only, plus one rule that turns transitions off
+while a theme switch is in progress, so it is safe in a host that owns its own reset.
+
+The base layer is opt-in. `base` applies a `* { margin: 0; padding: 0 }` reset,
+paints `body` with the theme background, text colour and font, and adds a handful
+of utility classes. `ambient` adds a fixed radial overlay behind the page; it
+builds on `base`:
+
+```scss
+@use '@joradev/ui-kit-core/styles';
+@use '@joradev/ui-kit-core/styles/base';      // reset + body defaults + utilities
+@use '@joradev/ui-kit-core/styles/ambient';   // optional: body overlay
+```
+
+Skip both when the host already has its own reset and page chrome, for
+example a documentation theme. Both sit in the `jui.base` cascade layer, so
+any unlayered rule of the host wins over them.
+
+Then the component styles. Components ship no styles of their own; load the `.jui-*`
+classes once:
+
+```scss
+@use '@joradev/ui-kit-core/styles/components';
+```
+
+Without Sass, load the compiled files instead: `@joradev/ui-kit-core/css/all.css` holds the
+tokens and the component styles in one file; `css/base.css`, `css/ambient.css`,
+`css/ionic-bridge.css` and `css/prose.css` are the opt-in layers, each loaded after it.
+The compiled files are already vendor-prefixed for the supported browsers (Chrome/Edge 111+,
+Firefox 121+, Safari/iOS 16.2+) and each also ships minified as `*.min.css`, with source maps.
+
+The SCSS sources carry the vendor prefixes these browsers need, so they work without
+autoprefixer too (Vite, Astro, the `sass` command line).
+
+If you are in an Ionic app, add the optional bridge, which maps the kit's tokens
+onto Ionic's own custom properties and text scale:
+
+```scss
+@use '@joradev/ui-kit-core/styles';
+@use '@joradev/ui-kit-core/styles/tokens/ionic-bridge';
+```
+
+Ionic's global CSS (`core.css`, `normalize.css`, …) has no cascade layer, so it
+would beat the kit's layered styles. Put it in a layer below the kit's: declare
+the order in the first stylesheet the app loads, then import Ionic into it.
+
+```css
+/* first entry in angular.json "styles" */
+@layer ionic, jui.tokens, jui.base, jui.components, jui.prose, jui.theme-switch;
+```
+
+```scss
+@import "@ionic/angular/css/core.css" layer(ionic);
+@import "@ionic/angular/css/normalize.css" layer(ionic);
+```
+
+> Components never hardcode a colour. They read `var(--jui-c-*)` and `var(--jui-g-*)`,
+> so changing an attribute changes the theme without a rebuild.
+
+## Set the theme attributes
+
+Components resolve their colours from custom properties scoped to attributes on
+`<html>`. Without attributes the kit falls back to its defaults (forest palette,
+standard variant, `m` text scale, light or dark from the OS setting); set them to
+choose a theme:
+
+```html
+<html data-mode="dark" data-palette="forest" data-variant="standard">
+```
+
+`JuiThemeService` from the kit manages them for you, including persistence. It
+applies the saved theme as soon as it is first injected, so inject it once in
+your root component. Full reference in [Theming](/guides/theming/).
+
+## Use a component
+
+Every component is standalone. Import the class, put it in `imports`, use the
+selector:
+
+```ts
+import { Component } from '@angular/core';
+import { JuiCardComponent, JuiButtonComponent, JuiChipComponent } from '@joradev/ui-kit-angular';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [JuiCardComponent, JuiButtonComponent, JuiChipComponent],
+  template: `
+    <jui-card>
+      <button juiChip [active]="live" (toggled)="live = !live">Live</button>
+      <button juiButton (click)="save()">Save</button>
+    </jui-card>
+  `,
+})
+export class ExampleComponent {
+  live = true;
+  save() {}
+}
+```
+
+If a component looks unstyled, check that both stylesheets are loaded: the tokens and the
+component classes.
+
+## Icons
+
+The kit ships no icon dependency. Its components ask for icons by role (`back`, `delete`,
+`success` and six more), and the roles are emoji until you provide your own set:
+
+```ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { juiIconSet, provideJuiIcons } from '@joradev/ui-kit-angular';
+import { arrowBackOutline, trashOutline } from 'ionicons/icons';
+
+bootstrapApplication(AppComponent, {
+  providers: [provideJuiIcons(juiIconSet({ back: arrowBackOutline, delete: trashOutline }))],
+});
+```
+
+The [Icons guide](/guides/icons/) lists the roles and the value kinds, and explains which of
+them may render markup.
+
+## Next
+
+Read [Theming](/guides/theming/) for the token layer and the `data-*`
+attributes, then browse the component pages; each has live demos and an API
+reference.

@@ -1,0 +1,49 @@
+---
+import { facts, STORYBOOK } from './facts';
+
+interface Props {
+  githubHref: string | undefined;
+}
+const { githubHref } = Astro.props;
+---
+
+<footer class="home-footer">
+  <div class="home-wrap home-footer__grid">
+    <div class="home-footer__brand">
+      <strong>JoraDev UI</strong>
+      <p>Design tokens and CSS for any stack, Angular components on top. {facts.license} licensed.</p>
+      <p class="home-version">
+        <code>v{facts.version}</code>
+        {facts.prerelease && <span class="jui-badge jui-badge--warning">{facts.prerelease}</span>}
+      </p>
+    </div>
+    <div>
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/guides/getting-started/">Getting started</a></li>
+        <li><a href="/guides/theming/">Theming</a></li>
+        <li><a href="/components/">Components</a></li>
+        <li><a href={STORYBOOK}>Storybook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Packages</h2>
+      <ul>
+        <li><code>@joradev/ui-kit-core</code></li>
+        <li><code>@joradev/ui-kit-angular</code></li>
+      </ul>
+    </div>
+    {
+      githubHref && (
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>
+              <a href={githubHref}>GitHub</a>
+            </li>
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</footer>

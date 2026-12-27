@@ -1,0 +1,151 @@
+---
+/** Sample components, named from their docs pages; the build fails if a page or its Storybook link is gone. */
+import { getEntry } from 'astro:content';
+import { facts, STORYBOOK, storybookHref } from './facts';
+
+const TILES = [
+  { slug: 'button', cls: '.jui-btn', ng: 'button[juiButton]' },
+  { slug: 'input', cls: '.jui-input', ng: '<jui-input>' },
+  { slug: 'select', cls: '.jui-select', ng: '<jui-select>' },
+  { slug: 'toggle', cls: '.jui-toggle', ng: '<jui-toggle>' },
+  { slug: 'checkbox', cls: '.jui-checkbox', ng: '<jui-checkbox>' },
+  { slug: 'card', cls: '.jui-card', ng: '<jui-card>' },
+  { slug: 'modal', cls: '.jui-modal', ng: '<jui-modal>' },
+  { slug: 'toast', cls: '.jui-toast', ng: '<jui-toast>' },
+  { slug: 'stepper', cls: '.jui-stepper', ng: '<jui-stepper>' },
+  { slug: 'stat-card', cls: '.jui-stat-card', ng: '<jui-stat-card>' },
+  { slug: 'progress', cls: '.jui-progress', ng: '<jui-progress>' },
+  { slug: 'tag-filter', cls: '.jui-tag-filter', ng: '<jui-tag-filter>' },
+] as const;
+
+const tiles = await Promise.all(
+  TILES.map(async (tile) => {
+    const entry = await getEntry('docs', `components/${tile.slug}`);
+    if (!entry) throw new Error(`[home] no component page for "${tile.slug}"`);
+    return {
+      ...tile,
+      title: entry.data.title,
+      description: entry.data.description,
+      storybook: storybookHref(tile.slug),
+    };
+  }),
+);
+---
+
+<section class="home-section home-comps" aria-labelledby="home-comps-h">
+  <div class="home-wrap">
+    <div class="home-comps__head">
+      <h2 class="home-h2" id="home-comps-h">{facts.components} components, each with a live demo, its source and the full API.</h2>
+      <div class="home-comps__actions">
+        <a class="jui-btn jui-btn--secondary" href="/components/">All {facts.components} components</a>
+        <a class="jui-btn jui-btn--ghost" href={STORYBOOK}>Play with props in Storybook</a>
+      </div>
+    </div>
+    <ul class="home-tiles" role="list">
+      {
+        tiles.map((tile) => (
+          <li class="home-tile home-ctile">
+            <div class="home-preview" inert aria-hidden="true">
+              {tile.slug === 'button' && (
+                <>
+                  <span class="jui-btn jui-btn--hero jui-btn--sm">Save</span>
+                  <span class="jui-btn jui-btn--secondary jui-btn--sm">Cancel</span>
+                </>
+              )}
+              {tile.slug === 'input' && (
+                <div class="jui-input">
+                  <div class="jui-input__row">
+                    <input class="jui-input__field" value="Atlas" tabindex="-1" />
+                  </div>
+                </div>
+              )}
+              {tile.slug === 'select' && (
+                <div class="jui-select">
+                  <select class="jui-select__field" tabindex="-1">
+                    <option>Ocean</option>
+                  </select>
+                </div>
+              )}
+              {tile.slug === 'toggle' && (
+                <label class="jui-toggle">
+                  <input type="checkbox" class="jui-toggle__input" checked tabindex="-1" />
+                  <span class="jui-toggle__track">
+                    <span class="jui-toggle__thumb" />
+                  </span>
+                </label>
+              )}
+              {tile.slug === 'checkbox' && (
+                <label class="jui-checkbox">
+                  <input type="checkbox" class="jui-checkbox__input" checked tabindex="-1" />
+                  <span class="jui-checkbox__box">✓</span>
+                  <span class="jui-checkbox__label">Remember</span>
+                </label>
+              )}
+              {tile.slug === 'card' && <div class="jui-card jui-card--hero home-mini-card">Hero card</div>}
+              {tile.slug === 'modal' && (
+                <div class="home-mini-modal">
+                  <b>Delete project?</b>
+                  <span>
+                    <span class="jui-btn jui-btn--ghost jui-btn--sm">No</span>
+                    <span class="jui-btn jui-btn--danger jui-btn--sm">Delete</span>
+                  </span>
+                </div>
+              )}
+              {tile.slug === 'toast' && (
+                <div class="jui-toast jui-toast--info home-mini-toast">
+                  <div class="jui-toast__body">
+                    <div class="jui-toast__title">Saved</div>
+                  </div>
+                </div>
+              )}
+              {tile.slug === 'stepper' && (
+                <div class="jui-stepper home-mini-stepper">
+                  <div class="jui-stepper__step jui-stepper__step--done">
+                    <div class="jui-stepper__circle">✓</div>
+                  </div>
+                  <div class="jui-stepper__line jui-stepper__line--done" />
+                  <div class="jui-stepper__step jui-stepper__step--active">
+                    <div class="jui-stepper__circle">2</div>
+                  </div>
+                  <div class="jui-stepper__line" />
+                  <div class="jui-stepper__step">
+                    <div class="jui-stepper__circle">3</div>
+                  </div>
+                </div>
+              )}
+              {tile.slug === 'stat-card' && (
+                <div class="jui-stat-card home-mini-stat">
+                  <div class="jui-stat-card__label">Builds</div>
+                  <div class="jui-stat-card__value">42</div>
+                </div>
+              )}
+              {tile.slug === 'progress' && (
+                <div class="jui-progress home-mini-progress">
+                  <div class="jui-progress__track">
+                    <div class="jui-progress__fill jui-progress__fill--support" style="width: 64%" />
+                  </div>
+                </div>
+              )}
+              {tile.slug === 'tag-filter' && (
+                <span class="jui-tag-filter__trigger">
+                  <span class="jui-tag-filter__label">Tags</span>
+                  <span class="jui-tag-filter__badge">2</span>
+                  <span class="jui-tag-filter__chevron">▾</span>
+                </span>
+              )}
+            </div>
+            <a href={`/components/${tile.slug}/`}>{tile.title}</a>
+            <p>{tile.description}</p>
+            <p class="home-ctile__names">
+              <code>{tile.cls}</code>
+              <code>{tile.ng}</code>
+            </p>
+            <p class="home-ctile__more">
+              <a href={tile.storybook} aria-label={`${tile.title} in Storybook`}>Storybook →</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

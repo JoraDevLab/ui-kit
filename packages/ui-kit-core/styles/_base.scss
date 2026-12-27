@@ -1,0 +1,51 @@
+/* Optional reset, body defaults and helpers; not in `styles/_index.scss`. */
+
+// Layer order first, also when this file is compiled on its own (css/).
+@use 'layers';
+
+/* Inside jui.base: any unlayered host style wins over it. */
+@layer jui.base {
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--jui-c-bg);
+    color: var(--jui-c-text-primary);
+    font-family: var(--jui-f-body);
+    font-size: var(--jui-s-base);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  .text-muted { color: var(--jui-c-text-muted); }
+  .text-secondary { color: var(--jui-c-text-secondary); }
+  .text-hero {
+    background: var(--jui-g-hero);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .text-mono { font-family: var(--jui-f-mono); }
+  .text-display { font-family: var(--jui-f-display); }
+
+  .mt-2 { margin-top: var(--jui-sp-2); }
+  .mt-3 { margin-top: var(--jui-sp-3); }
+  .mt-4 { margin-top: var(--jui-sp-4); }
+  .mb-3 { margin-bottom: var(--jui-sp-3); }
+  .mb-4 { margin-bottom: var(--jui-sp-4); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--jui-sp-4); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--jui-sp-4); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--jui-sp-4); }
+  .flex { display: flex; align-items: center; gap: var(--jui-sp-3); }
+  .flex-wrap { display: flex; flex-wrap: wrap; gap: var(--jui-sp-3); }
+}

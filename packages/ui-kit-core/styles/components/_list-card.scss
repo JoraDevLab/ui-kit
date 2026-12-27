@@ -1,0 +1,105 @@
+// The accent stripe is `--_jui-list-card-accent` (the Angular `accentColor` input).
+@use '../layers';
+@use '../pointer';
+
+@layer jui.components {
+  .jui-list-card {
+    --_jui-list-card-accent: var(--jui-g-hero);
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--jui-sp-3);
+    background: var(--jui-c-card);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-lg);
+    padding: var(--jui-sp-3) var(--jui-sp-4);
+    transition-property: border-color, box-shadow, transform;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--jui-shadow-sm);
+    cursor: pointer;
+  }
+
+  .jui-list-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--_jui-list-card-accent);
+    border-radius: 0 var(--jui-r-xs) var(--jui-r-xs) 0;
+  }
+
+  @include pointer.hover {
+    .jui-list-card:hover {
+      border-color: var(--jui-c-brand-border);
+      box-shadow: var(--jui-shadow-md);
+      transform: translateX(2px);
+    }
+  }
+
+  .jui-list-card__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--jui-r-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .jui-list-card__body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .jui-list-card__top {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    flex-wrap: wrap;
+  }
+
+  .jui-list-card__badges { display: inline-flex; gap: var(--jui-sp-1); flex-wrap: wrap; }
+
+  .jui-list-card__name {
+    font-weight: 600;
+    font-size: var(--jui-s-sm);
+    color: var(--jui-c-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .jui-list-card__meta { font-size: var(--jui-s-xs); color: var(--jui-c-text-muted); }
+
+  .jui-list-card__progress { margin-top: var(--jui-sp-2); }
+
+  .jui-list-card__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--jui-r-sm);
+    color: var(--jui-c-text-muted);
+    flex-shrink: 0;
+    transition-property: background-color, color;
+    transition-duration: var(--jui-dur-fast);
+    transition-timing-function: var(--jui-ease-std);
+  }
+
+  @include pointer.hover {
+    .jui-list-card:hover .jui-list-card__arrow {
+      color: var(--jui-c-brand-text);
+      background: var(--jui-c-brand-subtle);
+    }
+  }
+}

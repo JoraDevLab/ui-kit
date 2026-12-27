@@ -1,0 +1,156 @@
+@use '../layers';
+@use '../pointer';
+
+@layer jui.components {
+  .jui-tag-filter {
+    display: inline-block;
+    position: relative;
+  }
+
+  .jui-tag-filter__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    height: 36px;
+    padding: 0 var(--jui-sp-3);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-sm);
+    background: var(--jui-c-card);
+    color: var(--jui-c-text-secondary);
+    font-size: var(--jui-s-sm);
+    font-family: inherit;
+    cursor: pointer;
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--jui-dur-fast);
+    transition-timing-function: var(--jui-ease-std);
+    white-space: nowrap;
+
+    &--open {
+      border-color: var(--jui-c-brand-border);
+      color: var(--jui-c-brand-text);
+      background: var(--jui-c-brand-subtle);
+    }
+    @include pointer.hover {
+      &:hover {
+        border-color: var(--jui-c-brand-border);
+        color: var(--jui-c-brand-text);
+        background: var(--jui-c-brand-subtle);
+      }
+    }
+  }
+
+  .jui-tag-filter__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: var(--jui-r-pill);
+    background: var(--jui-c-brand);
+    color: var(--jui-c-text-on-hero);
+    font-size: var(--jui-s-xs);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .jui-tag-filter__chevron {
+    font-size: 10px;
+    transition: transform var(--jui-dur-fast) var(--jui-ease-std);
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+
+  .jui-tag-filter__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: transparent;
+  }
+
+  .jui-tag-filter__panel {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 101;
+    min-width: 240px;
+    max-width: 320px;
+    max-height: 360px;
+    display: flex;
+    flex-direction: column;
+    background: var(--jui-c-card);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-md);
+    box-shadow: var(--jui-shadow-md);
+    overflow: hidden;
+  }
+
+  // Used in the desktop panel and in the bottom sheet.
+
+  .jui-tag-filter__search {
+    padding: var(--jui-sp-3) var(--jui-sp-3) var(--jui-sp-2);
+    border-bottom: 1px solid var(--jui-c-border);
+    flex-shrink: 0;
+  }
+
+  .jui-tag-filter__list {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--jui-sp-1) var(--jui-sp-2);
+  }
+
+  .jui-tag-filter__row {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    padding: var(--jui-sp-2) var(--jui-sp-1);
+    border-radius: var(--jui-r-xs);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: background var(--jui-dur-fast) var(--jui-ease-std);
+
+    @include pointer.hover {
+      &:hover {
+        background: var(--jui-c-brand-subtle);
+      }
+    }
+  }
+
+  .jui-tag-filter__check {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .jui-tag-filter__name {
+    font-size: var(--jui-s-sm);
+    color: var(--jui-c-text-primary);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .jui-tag-filter__empty {
+    padding: var(--jui-sp-4) var(--jui-sp-2);
+    text-align: center;
+    color: var(--jui-c-text-muted);
+    font-size: var(--jui-s-sm);
+  }
+
+  .jui-tag-filter__footer {
+    flex-shrink: 0;
+    padding: var(--jui-sp-2) var(--jui-sp-3);
+    border-top: 1px solid var(--jui-c-border);
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  // Projected into the bottom sheet's [footer] slot on mobile.
+  .jui-tag-filter__sheet-footer {
+    width: 100%;
+  }
+}

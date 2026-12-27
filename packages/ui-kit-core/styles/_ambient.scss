@@ -1,0 +1,17 @@
+/* Optional body decoration on top of `base`: a fixed radial overlay. Only for pages that own
+   the whole body. */
+
+// Layer order first, also when this file is compiled on its own (css/).
+@use 'layers';
+
+/* Inside jui.base: any unlayered host style wins over it. */
+@layer jui.base {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: var(--_jui-bg-radial-1), var(--_jui-bg-radial-2);
+    pointer-events: none;
+    z-index: 0;
+  }
+}

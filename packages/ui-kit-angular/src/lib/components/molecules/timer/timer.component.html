@@ -1,0 +1,8 @@
+<div class="jui-timer__digits">
+  <span class="jui-timer__digit">{{ minStr() }}</span>
+  <span class="jui-timer__sep">:</span>
+  <span class="jui-timer__digit">{{ secStr() }}</span>
+</div>
+@if (caption()) {
+  <div class="jui-timer__caption">{{ caption() }}</div>
+}

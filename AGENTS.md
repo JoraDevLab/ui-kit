@@ -32,18 +32,21 @@ Story tests: `npm run build-storybook && npm run test:stories`. Docker must be r
 - Public TypeScript exports are `Jui…` (classes, types), `JUI_…` (constants), `jui…` / `provideJui…` (functions).
 - Component styles live only in `packages/ui-kit-core/styles/components/_<name>.scss`, inside `@layer jui.components`. Angular components have no `styleUrl` or `styles`; a host rule becomes a host class.
 - Styles use tokens, never literal colors. `--jui-*` tokens are public API under semver; `--_jui-*` are private.
+- Motion: never `transition: all` or a transition on a broad selector (`*`, elements); name only the properties a state changes, never layout ones. Durations and easings come from `--jui-dur-*` / `--jui-ease-*` (stylelint checks both).
+- Every animation has a reduced-motion path: token durations drop to `0.01ms` by themselves, an infinite animation needs its own `prefers-reduced-motion: reduce` rule. Theme switches are never animated. A new decorative infinite animation is opt-in, through a modifier.
 - Light/dark and palette differences live in tokens only: no `[data-mode]`, `[data-palette]`, `:host-context` or `prefers-color-scheme` in component styles. Add a private token `--_jui-<block>-<prop>` instead.
 - Don't write vendor prefixes that autoprefixer adds. The kit sets font stacks but ships no fonts.
 - Renaming or removing a public token, SCSS partial, mixin or export is a breaking change.
 - Icons: the kit defines icon roles, never icon sources; don't import icon packages. A plain string is always text, never markup.
 - Content rendered in two places (list and card view) goes through `ng-template` slots (`contentChild` + `ngTemplateOutlet`), not `ng-content`.
 - Every export of `packages/ui-kit-angular/src/public-api.ts` needs a docs page, or `docs:check` fails.
+- Comments: only the non-obvious why, in one or two lines. No history, no usage manuals, no section banners. JSDoc on every input and output stays: the docs API tables are built from it.
 - Don't edit generated files: `docs-site/src/content/docs/components/*.mdx` (edit `doc/` and `demo/` next to the component), `packages/ui-kit-core/tokens.json`, `packages/ui-kit-core/css/`, `dist/`.
 
 ## Tests
 
 - Visual behaviour is checked by screenshots. Don't add markup or DOM-equality tests.
-- Every story gets a screenshot in light + forest. Never tag a new story `matrix`. Create its baseline with `npm run test:stories -- e2e/screenshots.spec.ts -g "<Title>" --update-snapshots=missing`.
+- Every story gets a screenshot in light + forest. Never tag a new story `matrix`: that set is frozen, per-theme colours are covered by the token snapshot. Create its baseline with `npm run test:stories -- e2e/screenshots.spec.ts -g "<Title>" --update-snapshots=missing`.
 - Baselines are stored in Git LFS; git-lfs must be installed. If they are text pointers, run `git lfs pull`; never commit them as plain files.
 - Commit only `lin/` baselines, made in Docker; never `win/` or `mac/`. Use `--update-snapshots=all` only for an intended visual change, after looking at the diff, and list the changed images.
 - A new `KNOWN_VIOLATIONS` entry needs a comment with the reason.

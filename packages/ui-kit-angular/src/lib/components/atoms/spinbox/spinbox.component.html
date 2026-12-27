@@ -1,0 +1,30 @@
+<button
+  class="jui-spinbox__btn"
+  (click)="decrement()"
+  [disabled]="disabled() || value() <= min()"
+  type="button"
+  [attr.aria-label]="decrementText()"
+>
+  -
+</button>
+<input
+  class="jui-spinbox__val"
+  type="number"
+  [id]="inputId()"
+  [attr.aria-label]="ariaLabel() || null"
+  [value]="value()"
+  [min]="min()"
+  [max]="max()"
+  [disabled]="disabled()"
+  (change)="onInputChange($event)"
+  (blur)="onInputBlur($event)"
+/>
+<button
+  class="jui-spinbox__btn"
+  (click)="increment()"
+  [disabled]="disabled() || value() >= max()"
+  type="button"
+  [attr.aria-label]="incrementText()"
+>
+  +
+</button>

@@ -1,0 +1,145 @@
+@use '../theme-scope' as theme;
+
+/* Light and dark tokens; without data-mode the OS scheme decides. A component that differs
+   between modes gets a private --_jui-<block>-* token here, never a mode selector. */
+
+@layer jui.tokens.mode {
+  @include theme.theme($mode: 'light') {
+    color-scheme: light;
+
+    /* Surfaces */
+    --jui-c-bg:           #F5F4FA;
+    --jui-c-surface:      #FFFFFF;
+    --jui-c-card:         #FFFFFF;
+    --jui-c-card-glass:   rgba(255,255,255,0.75);
+    --jui-c-card-raised:  #FAFAFF;
+    --jui-c-overlay:      rgba(20,10,50,0.45);
+
+    /* Borders */
+    --jui-c-border:       rgba(0,0,0,0.07);
+    --jui-c-border-med:   rgba(0,0,0,0.11);
+    --jui-c-border-hover: var(--jui-c-brand-border);
+
+    /* Text */
+    --jui-c-text-primary:   #0F0D1C;
+    /* secondary and muted pass WCAG AA (4.5:1) on every light surface and on brand-subtle */
+    --jui-c-text-secondary: rgba(15,13,28,0.72);
+    --jui-c-text-muted:     rgba(15,13,28,0.62);
+    --jui-c-text-disabled:  rgba(15,13,28,0.22);
+    --jui-c-text-on-hero:   #FFFFFF;
+
+    /* Ambient radials */
+    --_jui-bg-radial-1: radial-gradient(ellipse 60% 40% at 20% 0%, color-mix(in srgb, var(--jui-c-primary) 6%, transparent) 0%, transparent 70%);
+    --_jui-bg-radial-2: radial-gradient(ellipse 40% 30% at 85% 100%, color-mix(in srgb, var(--jui-c-primary) 4%, transparent) 0%, transparent 60%);
+
+    /* Shadows */
+    --jui-shadow-sm:   0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+    --jui-shadow-md:   0 4px 12px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --jui-shadow-lg:   0 8px 32px rgba(0,0,0,0.1),  0 4px 12px rgba(0,0,0,0.06);
+    --jui-shadow-hero: 0 8px 24px color-mix(in srgb, var(--jui-c-primary) 35%, transparent);
+
+    /* Semantic */
+    --jui-c-success:       #059669;
+    --jui-c-success-bg:    #ECFDF5;
+    --jui-c-warning:       #D97706;
+    --jui-c-warning-bg:    #FFFBEB;
+    --jui-c-text-on-warning: #0F0D1C;  /* text on --jui-c-warning fills, dark in both modes */
+    --jui-c-danger:        #DC2626;
+    --jui-c-danger-bg:     #FEF2F2;
+    --jui-c-info:          #2563EB;
+    --jui-c-info-bg:       #EFF6FF;
+
+    /* Semantic colours for text: the base ones are below 4.5:1 on light surfaces. */
+    --jui-c-success-text:  #047857;
+    --jui-c-warning-text:  #B45309;
+    --jui-c-danger-text:   #B91C1C;
+    --jui-c-info-text:     #1D4ED8;
+    --_jui-c-brand-text-mix: 45%;  /* share of --jui-c-brand in --jui-c-brand-text */
+
+    /* Elevation surfaces */
+    --jui-c-surface-elevated: #FFFFFF;
+    --jui-c-surface-hover:    rgba(15,13,28,0.04);
+    --jui-c-surface-recess:   rgba(0,0,0,0.03);   /* recessed zones (action bars, footers) */
+
+    /* Glow */
+    --jui-glow-hero-themed: var(--jui-shadow-hero);
+
+    /* Component tokens (private) */
+    --_jui-input-bg:             var(--jui-c-surface);
+    --_jui-select-bg:            var(--jui-c-surface);
+    --_jui-skeleton-bg:          linear-gradient(90deg, var(--jui-c-border) 0%, var(--jui-c-border-med) 40%, var(--jui-c-border) 80%);
+  }
+
+  @include theme.theme($mode: 'dark') {
+    color-scheme: dark;
+
+    /* Surfaces */
+    --jui-c-bg:           #120E2A;
+    --jui-c-surface:      #1A1540;
+    --jui-c-card:         #221C4D;
+    --jui-c-card-glass:   rgba(34,28,77,0.78);
+    --jui-c-card-raised:  #2A2260;
+    --jui-c-overlay:      rgba(12,9,30,0.88);
+
+    /* Borders */
+    --jui-c-border:       color-mix(in srgb, var(--jui-c-primary) 14%, transparent);
+    --jui-c-border-med:   color-mix(in srgb, var(--jui-c-primary) 26%, transparent);
+    --jui-c-border-hover: color-mix(in srgb, var(--jui-c-primary) 48%, transparent);
+
+    /* Text */
+    --jui-c-text-primary:   #FFFFFF;
+    /* secondary and muted pass WCAG AA (4.5:1) on every dark surface of every palette */
+    --jui-c-text-secondary: rgba(255,255,255,0.78);
+    --jui-c-text-muted:     rgba(255,255,255,0.62);
+    --jui-c-text-disabled:  rgba(255,255,255,0.18);
+    --jui-c-text-on-hero:   #FFFFFF;
+
+    /* Ambient radials */
+    --_jui-bg-radial-1: radial-gradient(ellipse 55% 35% at 15% 8%, color-mix(in srgb, var(--jui-c-primary) 12%, transparent) 0%, transparent 65%);
+    --_jui-bg-radial-2: radial-gradient(ellipse 40% 30% at 85% 92%, color-mix(in srgb, var(--jui-c-primary) 7%, transparent) 0%, transparent 60%);
+
+    /* Shadows */
+    --jui-shadow-sm:   0 2px 8px rgba(0,0,0,0.3);
+    --jui-shadow-md:   0 4px 16px rgba(0,0,0,0.4);
+    --jui-shadow-lg:   0 8px 32px rgba(0,0,0,0.5);
+    --jui-shadow-hero: var(--_jui-glow-primary);
+
+    /* Semantic */
+    --jui-c-success:       #34D399;
+    --jui-c-success-bg:    color-mix(in srgb, var(--jui-c-success) 10%, transparent);
+    --jui-c-warning:       #FBBF24;
+    --jui-c-warning-bg:    color-mix(in srgb, var(--jui-c-warning) 10%, transparent);
+    --jui-c-text-on-warning: #0F0D1C;  /* text on --jui-c-warning fills, dark in both modes */
+    --jui-c-danger:        #FB7185;
+    --jui-c-danger-bg:     color-mix(in srgb, var(--jui-c-danger) 10%, transparent);
+    --jui-c-info:          #60A5FA;
+    --jui-c-info-bg:       color-mix(in srgb, var(--jui-c-info) 10%, transparent);
+
+    /* Semantic colours as text: the base colours already pass 4.5:1 on dark surfaces. */
+    --jui-c-success-text:  var(--jui-c-success);
+    --jui-c-warning-text:  var(--jui-c-warning);
+    --jui-c-danger-text:   var(--jui-c-danger);
+    --jui-c-info-text:     var(--jui-c-info);
+    --_jui-c-brand-text-mix: 62%;
+
+    /* Elevation surfaces */
+    --jui-c-surface-elevated: var(--jui-c-card-raised);
+    --jui-c-surface-hover:    rgba(255,255,255,0.06);
+    --jui-c-surface-recess:   rgba(0,0,0,0.14);   /* recessed zones (action bars, footers) */
+
+    /* Glow */
+    --jui-glow-hero-themed: var(--jui-glow-hero);
+
+    /* Component tokens (private) */
+    --_jui-input-bg:             var(--jui-c-card);
+    --_jui-select-bg:            var(--jui-c-card);
+    --_jui-skeleton-bg:          linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.10) 40%, rgba(255,255,255,0.04) 80%);
+  }
+}
+
+/* Palette-specific dark overrides */
+@layer jui.tokens.mode-palette {
+  @include theme.theme($mode: 'dark', $palette: 'ocean')  { --jui-c-bg:#081825; --jui-c-surface:#0C2233; --jui-c-card:#102D40; --jui-c-card-raised:#153548; --jui-c-card-glass:rgba(16,45,64,0.78); }
+  @include theme.theme($mode: 'dark', $palette: 'forest') { --jui-c-bg:#081A12; --jui-c-surface:#0D2418; --jui-c-card:#122E1F; --jui-c-card-raised:#183D29; --jui-c-card-glass:rgba(18,46,31,0.78); }
+  @include theme.theme($mode: 'dark', $palette: 'ember')  { --jui-c-bg:#1A0F07; --jui-c-surface:#251608; --jui-c-card:#30200E; --jui-c-card-raised:#3D2914; --jui-c-card-glass:rgba(48,32,14,0.78); }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@joradev/ui-kit-docs",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@analogjs/astro-angular": "2.6.4",
+    "@angular/animations": "^20.3.27",
+    "@angular/build": "^20.3.32",
+    "@angular/cdk": "^20.2.14",
+    "@angular/common": "^20.3.27",
+    "@angular/compiler": "^20.3.27",
+    "@angular/compiler-cli": "^20.3.27",
+    "@angular/core": "^20.3.27",
+    "@angular/forms": "^20.3.27",
+    "@angular/language-service": "^20.3.27",
+    "@angular/platform-browser": "^20.3.27",
+    "@angular/platform-server": "^20.3.27",
+    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/starlight": "^0.41.6",
+    "@joradev/ui-kit-core": "0.1.0-alpha.2",
+    "@joradev/ui-kit-angular": "0.1.0-alpha.2",
+    "astro": "7.2.5",
+    "cookie": "^2.0.1",
+    "rxjs": "~7.8.0",
+    "sass": "^1.90.0",
+    "tslib": "^2.8.1",
+    "typescript": "~5.9.0",
+    "zone.js": "^0.15.1"
+  }
+}

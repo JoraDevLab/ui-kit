@@ -1,0 +1,31 @@
+/* For @analogjs/vite-plugin-angular. Does not extend ./tsconfig.json: Astro's presets set
+   "noEmit", which turns every component into an empty module ("X is not exported by ..."). */
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "noEmit": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "importHelpers": true,
+    "experimentalDecorators": false,
+    "useDefineForClassFields": false,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": []
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true,
+    "enableI18nLegacyMessageIdFormat": false
+  },
+  "include": [
+    "src/**/*.ts",
+    "../packages/ui-kit-angular/src/lib/**/*.ts",
+    "../packages/ui-kit-angular/src/public-api.ts"
+  ],
+  "exclude": ["**/*.spec.ts", "**/*.stories.ts", "dist", "node_modules"]
+}

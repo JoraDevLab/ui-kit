@@ -1,0 +1,117 @@
+---
+title: Prose
+description: Typography for rendered markdown (headings, lists, code, tables, quotes and admonitions) from one class.
+---
+
+`.jui-prose` styles content you don't write element by element: rendered markdown,
+CMS output, changelogs. Wrap it once and every element CommonMark and GFM produce gets
+the kit's typography, in every mode, palette and text scale.
+
+```html
+<article class="jui-prose">
+  <!-- rendered markdown -->
+</article>
+```
+
+It is CSS only (no Angular component) and an opt-in entry point:
+
+```scss
+@use '@joradev/ui-kit-core/styles/prose';
+```
+
+Without Sass, load `@joradev/ui-kit-core/css/prose.css` after `css/tokens.css` (tokens declare
+the layer order).
+
+## What it covers
+
+Headings `h1`–`h6`, paragraphs, links, `strong`/`em`/`del`, ordered, unordered, nested
+and task lists, `blockquote`, `hr`, inline `code`, `pre` blocks, tables (with column
+alignment), images, plus `figure`/`figcaption`, `kbd`, `dl` and `details`/`summary` from
+inline HTML. Vertical rhythm between blocks comes from prose itself, so it works on top
+of the kit's reset.
+
+## Components inside prose
+
+Prose lives in the `jui.prose` layer, after `jui.components`. A layer beats any
+specificity, so prose is written to stay out of the way:
+
+- every rule has zero specificity, so any unlayered style of yours wins;
+- an element with a `jui-*` class is never styled by prose: a `<a class="jui-btn">` in
+  the middle of a paragraph looks exactly like one outside it;
+- nothing inside `.jui-not-prose` is touched; use it for widgets that bring their own
+  styles:
+
+```html
+<article class="jui-prose">
+  <p>Text gets prose styles.</p>
+  <div class="jui-not-prose">
+    <my-widget></my-widget>
+  </div>
+</article>
+```
+
+Components still inherit inherited properties such as `line-height` and `color` from the
+text around them, like any element.
+
+## Admonitions
+
+`.jui-admonition` is a callout block. It is part of `styles/components` (it also works
+outside prose) and comes in four types:
+
+| Modifier | Colour tokens |
+| -------- | ------------- |
+| `jui-admonition--note` (default look) | `--jui-c-info`, `--jui-c-info-text`, `--jui-c-info-bg` |
+| `jui-admonition--tip` | `--jui-c-success`, `--jui-c-success-text`, `--jui-c-success-bg` |
+| `jui-admonition--caution` | `--jui-c-warning`, `--jui-c-warning-text`, `--jui-c-warning-bg` |
+| `jui-admonition--danger` | `--jui-c-danger`, `--jui-c-danger-text`, `--jui-c-danger-bg` |
+
+```html
+<aside class="jui-admonition jui-admonition--tip" aria-label="Archiving">
+  <p class="jui-admonition__title">Archiving</p>
+  <div class="jui-admonition__body"><p>Archived projects stay searchable but leave the <strong>Active</strong> list.</p></div>
+</aside>
+```
+
+The kit does not style other generators' admonition classes (Starlight's
+`starlight-aside`, MkDocs' `admonition`). Have your markdown pipeline emit the markup
+above. For container directives such as `:::note[Title]` … `:::`, a small remark (mdast)
+plugin is enough: map the four names to an `<aside>` with these classes, the directive
+label to `__title` and the remaining children to `__body`.
+
+## Code highlighting
+
+Prose styles the code box and the base text colour; syntax colours are the host's. A
+highlighter that writes CSS variables can map them to the kit's public tokens, and the
+colours then follow the theme on their own. For Astro's Shiki `css-variables` theme:
+
+```css
+/* on the code block, not :root, so nested [data-mode] blocks resolve their own tokens */
+:where(.astro-code) {
+  --astro-code-background: var(--jui-c-surface-recess);
+  --astro-code-foreground: var(--jui-c-text-primary);
+  --astro-code-token-keyword: var(--jui-c-primary);
+  --astro-code-token-constant: var(--jui-c-warning);
+  --astro-code-token-string: var(--jui-c-success);
+  --astro-code-token-string-expression: var(--jui-c-success);
+  --astro-code-token-comment: var(--jui-c-text-muted);
+  --astro-code-token-function: var(--jui-c-info);
+  --astro-code-token-parameter: var(--jui-c-text-secondary);
+  --astro-code-token-punctuation: var(--jui-c-text-secondary);
+  --astro-code-token-link: var(--jui-c-primary);
+  --astro-code-token-inserted: var(--jui-c-success);
+  --astro-code-token-deleted: var(--jui-c-danger);
+  --astro-code-token-changed: var(--jui-c-warning);
+}
+```
+
+Only public `--jui-*` tokens are used, so mode, palette and contrast switch the colours with
+no selector of their own.
+
+## Customising
+
+Prose has no public tokens of its own: width and spacing are private. Override with
+an unlayered rule; it wins over the whole `jui.prose` layer:
+
+```css
+.docs-content.jui-prose { max-width: 80ch; }
+```

@@ -1,0 +1,10 @@
+@if (icon()) {
+  <div class="jui-empty-state__icon"><jui-icon [value]="icon()" /></div>
+}
+@if (title()) {
+  <div class="jui-empty-state__title">{{ title() }}</div>
+}
+@if (description()) {
+  <div class="jui-empty-state__description">{{ description() }}</div>
+}
+<ng-content />

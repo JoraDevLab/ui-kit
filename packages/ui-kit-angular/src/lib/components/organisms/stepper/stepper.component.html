@@ -1,0 +1,23 @@
+@for (step of steps(); track step.label; let i = $index) {
+  <div
+    class="jui-stepper__step"
+    [class.jui-stepper__step--active]="isActive(i)"
+    [class.jui-stepper__step--done]="isDone(i)"
+  >
+    <div class="jui-stepper__circle">
+      @if (isDone(i)) {
+        ✓
+      } @else {
+        {{ i + 1 }}
+      }
+    </div>
+    <div class="jui-stepper__label">{{ step.label }}</div>
+  </div>
+  @if (i < steps().length - 1) {
+    <div
+      class="jui-stepper__line"
+      [class.jui-stepper__line--done]="isDone(i)"
+      [class.jui-stepper__line--active]="isActive(i)"
+    ></div>
+  }
+}

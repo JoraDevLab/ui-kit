@@ -1,0 +1,81 @@
+// `@include theme($mode: 'dark', $palette: 'forest') { … }` emits its content for that point of
+// the theme matrix: on any element with those data-* attributes, and on a :root that leaves
+// them out where the value is the default (forest, standard; mode follows the OS scheme).
+// Selectors are wrapped in :where(): the sub-layer order in _layers.scss decides the winner.
+
+@use 'sass:list';
+@use 'sass:map';
+
+$default-palette: 'forest';
+$default-variant: 'standard';
+
+$_mode-query: (
+  dark: 'not all and (prefers-color-scheme: light)',
+  light: '(prefers-color-scheme: light)',
+);
+
+/// Selector alternatives for one axis: the explicit attribute, plus the
+/// attribute-less :root form when this value is the default.
+@function _alternatives($axis, $value) {
+  @if not $value {
+    @return ((sel: '', root: false, mode: null),);
+  }
+  $alts: ((sel: '[data-#{$axis}="#{$value}"]', root: false, mode: null),);
+  @if $axis == 'mode' {
+    $alts: list.append($alts, (sel: ':not([data-mode])', root: true, mode: $value));
+  } @else if ($axis == 'palette' and $value == $default-palette) or
+    ($axis == 'variant' and $value == $default-variant) {
+    $alts: list.append($alts, (sel: ':not([data-#{$axis}])', root: true, mode: null));
+  }
+  @return $alts;
+}
+
+@mixin theme($mode: null, $palette: null, $variant: null, $contrast: null) {
+  $combos: ((sel: '', root: false, mode: null),);
+  @each $axis, $value in (mode: $mode, palette: $palette, variant: $variant, contrast: $contrast) {
+    $next: ();
+    @each $combo in $combos {
+      @each $alt in _alternatives($axis, $value) {
+        $implicit-mode: map.get($combo, mode);
+        @if map.get($alt, mode) {
+          $implicit-mode: map.get($alt, mode);
+        }
+        $next: list.append($next, (
+          sel: map.get($combo, sel) + map.get($alt, sel),
+          root: map.get($combo, root) or map.get($alt, root),
+          mode: $implicit-mode,
+        ), $separator: comma);
+      }
+    }
+    $combos: $next;
+  }
+
+  $explicit: ();
+  $implicit: ();
+  $query: null;
+  @each $combo in $combos {
+    $sel: map.get($combo, sel);
+    @if map.get($combo, root) {
+      $sel: ':root' + $sel;
+    }
+    @if map.get($combo, mode) {
+      $implicit: list.append($implicit, $sel, $separator: comma);
+      $query: map.get($_mode-query, map.get($combo, mode));
+    } @else {
+      $explicit: list.append($explicit, $sel, $separator: comma);
+    }
+  }
+
+  @if list.length($explicit) > 0 {
+    :where(#{$explicit}) {
+      @content;
+    }
+  }
+  @if list.length($implicit) > 0 {
+    @media #{$query} {
+      :where(#{$implicit}) {
+        @content;
+      }
+    }
+  }
+}

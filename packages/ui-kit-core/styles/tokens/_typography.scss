@@ -1,0 +1,47 @@
+/* Typography tokens: font families and size scale */
+
+@layer jui.tokens.base {
+  :where(:root) {
+    /* The kit does not load fonts: the host does, or the fallbacks apply. */
+    --jui-f-display: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --jui-f-body:    'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --jui-f-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Type scale: the 'm' ramp, the default when data-text-scale is not set. */
+    --jui-s-xs:   14px;
+    --jui-s-sm:   15px;
+    --jui-s-base: 16px;
+    --jui-s-md:   18px;
+    --jui-s-lg:   21px;
+    --jui-s-xl:   25px;
+    --jui-s-2xl:  31px;
+    --jui-s-3xl:  39px;
+    --jui-s-4xl:  54px;
+    --_jui-tab-icon-size: 24px;
+  }
+}
+
+/* Ramps for `data-text-scale` on <html>; 'm' repeats the defaults so nothing jumps before the
+   attribute is set. */
+@layer jui.tokens.scale {
+  :where([data-text-scale="s"]) {
+    --jui-s-xs: 10px;  --jui-s-sm: 12px;  --jui-s-base: 14px; --jui-s-md: 16px; --jui-s-lg: 18px;
+    --jui-s-xl: 22px;  --jui-s-2xl: 28px; --jui-s-3xl: 36px;  --jui-s-4xl: 52px;
+    --_jui-tab-icon-size: 22px;
+  }
+  :where([data-text-scale="m"]) {
+    --jui-s-xs: 14px;  --jui-s-sm: 15px;  --jui-s-base: 16px; --jui-s-md: 18px; --jui-s-lg: 21px;
+    --jui-s-xl: 25px;  --jui-s-2xl: 31px; --jui-s-3xl: 39px;  --jui-s-4xl: 54px;
+    --_jui-tab-icon-size: 24px;
+  }
+  :where([data-text-scale="l"]) {
+    --jui-s-xs: 16px;  --jui-s-sm: 17px;  --jui-s-base: 18px; --jui-s-md: 20px; --jui-s-lg: 24px;
+    --jui-s-xl: 28px;  --jui-s-2xl: 34px; --jui-s-3xl: 43px;  --jui-s-4xl: 58px;
+    --_jui-tab-icon-size: 26px;
+  }
+  :where([data-text-scale="xl"]) {
+    --jui-s-xs: 18px;  --jui-s-sm: 19px;  --jui-s-base: 20px; --jui-s-md: 23px; --jui-s-lg: 27px;
+    --jui-s-xl: 32px;  --jui-s-2xl: 38px; --jui-s-3xl: 48px;  --jui-s-4xl: 64px;
+    --_jui-tab-icon-size: 28px;
+  }
+}

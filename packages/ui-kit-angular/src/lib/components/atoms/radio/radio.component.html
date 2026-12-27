@@ -1,0 +1,17 @@
+<label class="jui-radio">
+  <input
+    type="radio"
+    class="jui-radio__input"
+    [attr.name]="nativeName()"
+    [attr.value]="value()"
+    [checked]="active()"
+    [attr.checked]="active() ? '' : null"
+    [disabled]="disabled()"
+    (change)="onNativeChange($event)"
+  />
+  <span class="jui-radio__dot" aria-hidden="true"></span>
+  @if (label()) {
+    <span class="jui-radio__label">{{ label() }}</span>
+  }
+  <ng-content />
+</label>

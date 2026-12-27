@@ -1,0 +1,172 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    height: 100%;
+    background: var(--jui-c-surface);
+    border-right: 1px solid var(--jui-c-border);
+    padding: var(--jui-sp-5) 0;
+    overflow: hidden;
+  }
+
+  .jui-sidebar__brand {
+    padding: 0 var(--jui-sp-5) var(--jui-sp-4);
+    border-bottom: 1px solid var(--jui-c-border);
+    margin-bottom: var(--jui-sp-3);
+    flex-shrink: 0;
+  }
+
+  .jui-sidebar__brand-row {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+  }
+
+  .jui-sidebar__brand-icon {
+    --jui-icon-size: 32px;
+    width: 32px;
+    height: 32px;
+    background: var(--jui-g-hero);
+    border-radius: var(--jui-r-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--jui-f-display);
+    font-weight: 900;
+    font-size: 14px;
+    color: var(--jui-c-text-on-hero);
+    box-shadow: var(--jui-glow-hero-themed);
+    flex-shrink: 0;
+  }
+
+  // An image logo is its own icon: no gradient plate.
+  .jui-sidebar__brand-icon--image {
+    background: none;
+    box-shadow: none;
+  }
+
+  .jui-sidebar__brand-name {
+    font-family: var(--jui-f-display);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -0.025em;
+    background: var(--jui-g-hero);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .jui-sidebar__brand-version {
+    font-size: 9px;
+    color: var(--jui-c-text-muted);
+    font-family: var(--jui-f-mono);
+    margin-top: 1px;
+  }
+
+  .jui-sidebar__nav {
+    padding: 0 var(--jui-sp-2);
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .jui-sidebar__section {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--jui-c-text-muted);
+    padding: var(--jui-sp-4) var(--jui-sp-2) var(--jui-sp-1);
+    font-family: var(--jui-f-mono);
+    font-weight: 600;
+  }
+
+  .jui-sidebar__link {
+    display: flex;
+    align-items: center;
+    font-size: var(--jui-s-sm);
+    font-weight: 500;
+    color: var(--jui-c-text-primary);
+    text-decoration: none;
+    padding: 6px var(--jui-sp-2);
+    border-radius: var(--jui-r-xs);
+    transition-property: background-color, color;
+    transition-duration: var(--jui-dur-fast);
+    transition-timing-function: var(--jui-ease-std);
+    margin-bottom: 1px;
+    gap: 8px;
+  }
+
+  .jui-sidebar__link:hover {
+    color: var(--jui-c-brand-text);
+    background: var(--jui-c-brand-subtle);
+  }
+
+  // Doubled so the active link keeps its weight under the pointer.
+  .jui-sidebar__link.jui-sidebar__link--active {
+    color: var(--jui-c-brand-text);
+    background: var(--jui-c-brand-subtle);
+    font-weight: 600;
+  }
+
+  // An item without href is text, not a link: no pointer feedback.
+  .jui-sidebar__link--static {
+    cursor: default;
+  }
+
+  .jui-sidebar__link--static:not(.jui-sidebar__link--active):hover {
+    color: var(--jui-c-text-primary);
+    background: none;
+  }
+
+  .jui-sidebar__footer {
+    padding: var(--jui-sp-4) var(--jui-sp-5) 0;
+    border-top: 1px solid var(--jui-c-border);
+    margin-top: var(--jui-sp-3);
+    flex-shrink: 0;
+  }
+
+  .jui-sidebar--collapsed {
+    width: 64px;
+
+    .jui-sidebar__brand-name,
+    .jui-sidebar__brand-version {
+      display: none;
+    }
+
+    .jui-sidebar__brand-row {
+      justify-content: center;
+    }
+
+    .jui-sidebar__section {
+      display: none;
+    }
+
+    .jui-sidebar__link {
+      position: relative;
+      justify-content: center;
+      padding: var(--jui-sp-2);
+
+      // Visually hidden: the label stays the accessible name.
+      .jui-sidebar__link-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .jui-sidebar__link-icon {
+        font-size: var(--jui-s-lg);
+      }
+    }
+
+    .jui-sidebar__footer {
+      padding: var(--jui-sp-3) var(--jui-sp-2) 0;
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

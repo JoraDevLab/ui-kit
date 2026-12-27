@@ -1,0 +1,111 @@
+// `--jui-bottom-sheet-offset`: room the consumer keeps at the bottom, e.g. for a tab bar.
+@use '../layers';
+
+@layer jui.components {
+  @keyframes jui-bs-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes jui-bs-slide-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+
+  .jui-bottom-sheet {
+    display: contents;
+  }
+
+  .jui-bottom-sheet__backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--jui-c-overlay);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    z-index: 900;
+    animation: jui-bs-fade-in var(--jui-dur-std) var(--jui-ease-std);
+  }
+
+  .jui-bottom-sheet__sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--jui-bottom-sheet-offset, 0);
+    border-radius: var(--jui-r-xl) var(--jui-r-xl) 0 0;
+    background: var(--jui-c-surface);
+    border: 1px solid var(--jui-c-border);
+    border-bottom: none;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- sheet shadow, no matching --jui-shadow-* token
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.18);
+    z-index: 901;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: jui-bs-slide-up var(--jui-dur-slow) var(--jui-ease-smooth);
+  }
+
+  .jui-bottom-sheet__sheet--50 { max-height: 50vh; }
+  .jui-bottom-sheet__sheet--75 { max-height: 75vh; }
+  .jui-bottom-sheet__sheet--90 { max-height: 90vh; }
+
+  .jui-bottom-sheet__handle {
+    width: 36px;
+    height: 4px;
+    background: var(--jui-c-border-med);
+    border-radius: var(--jui-r-pill);
+    margin: var(--jui-sp-3) auto 0;
+    flex-shrink: 0;
+  }
+
+  .jui-bottom-sheet__header {
+    padding: var(--jui-sp-4) var(--jui-sp-5);
+    border-bottom: 1px solid var(--jui-c-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .jui-bottom-sheet__title {
+    font-family: var(--jui-f-display);
+    font-weight: 700;
+    font-size: var(--jui-s-lg);
+  }
+
+  .jui-bottom-sheet__close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--jui-c-brand-subtle);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--jui-c-text-muted);
+    font-size: 16px;
+    transition: background var(--jui-dur-fast) var(--jui-ease-std);
+  }
+
+  .jui-bottom-sheet__close:hover {
+    background: var(--jui-c-brand-hover);
+    color: var(--jui-c-text-primary);
+  }
+
+  .jui-bottom-sheet__content {
+    padding: var(--jui-sp-3) var(--jui-sp-4);
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .jui-bottom-sheet__footer {
+    flex-shrink: 0;
+
+    // No empty bordered bar when nothing is in the [footer] slot.
+    &:has(*) {
+      padding: var(--jui-sp-4) var(--jui-sp-5);
+      border-top: 1px solid var(--jui-c-border);
+      background: var(--jui-c-surface);
+    }
+  }
+}

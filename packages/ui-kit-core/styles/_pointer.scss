@@ -1,0 +1,6 @@
+/// Hover styles for devices with a real pointer only: on touch, `:hover` sticks after a tap.
+@mixin hover {
+  @media (hover: hover) {
+    @content;
+  }
+}

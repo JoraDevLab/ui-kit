@@ -1,0 +1,91 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-theme-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-3);
+    padding: var(--jui-sp-2) var(--jui-sp-5);
+    background: var(--jui-c-card);
+    border-bottom: 1px solid var(--jui-c-border);
+    flex-wrap: wrap;
+  }
+
+  .jui-theme-controls__group {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    padding-right: var(--jui-sp-3);
+    border-right: 1px solid var(--jui-c-border);
+
+    &:last-child { border-right: none; }
+  }
+
+  .jui-theme-controls__label {
+    font-size: 9px;
+    color: var(--jui-c-text-muted);
+    font-family: var(--jui-f-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-right: 2px;
+  }
+
+  .jui-theme-controls__state {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .jui-theme-controls__mode {
+    display: flex;
+    align-items: center;
+    background: var(--jui-c-brand-subtle);
+    border: 1px solid var(--jui-c-brand-border);
+    border-radius: var(--jui-r-pill);
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .jui-theme-controls__btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--jui-r-pill);
+    font-size: var(--jui-s-xs);
+    font-weight: 600;
+    font-family: var(--jui-f-body);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--jui-c-text-muted);
+    transition-property: color, box-shadow;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+  }
+
+  .jui-theme-controls__btn--active {
+    background: var(--jui-g-hero);
+    color: var(--jui-c-text-on-hero);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--jui-c-primary) 35%, transparent);
+  }
+
+  .jui-theme-controls__swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition-property: border-color, transform;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    background: var(--_jui-g-primary);
+
+    &:hover { transform: scale(1.1); }
+  }
+
+  .jui-theme-controls__swatch--active {
+    border-color: var(--jui-c-text-primary);
+    transform: scale(1.15);
+  }
+}

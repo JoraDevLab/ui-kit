@@ -1,0 +1,30 @@
+# Build output and caches
+**/node_modules/
+**/dist/
+**/storybook-static/
+**/test-results/
+**/.angular/
+**/documentation/
+documentation.json
+docs-site/.astro/
+.release/
+.release-*/
+packages/ui-kit-core/css/
+packages/ui-kit-core/js/*.min.js
+
+# Written by tools: reformatting them would fail their freshness checks
+package-lock.json
+packages/ui-kit-core/tokens.json
+packages/ui-kit-core/e2e/__tokens__/
+
+# Hand-written prose and pages Prettier cannot parse without plugins
+*.md
+*.mdx
+*.astro
+
+# Static HTML served to the prose stories (fixture content, compared in screenshots)
+packages/ui-kit-angular/src/lib/prose/fixtures/
+
+# SCSS is checked by stylelint. Prettier drops the trailing comma of one-element Sass lists
+# (`((sel: ...),)`), turning a list of maps into a map and breaking the build.
+*.scss

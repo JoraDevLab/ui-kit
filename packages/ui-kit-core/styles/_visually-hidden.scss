@@ -1,0 +1,15 @@
+/// Hides a native input inside its `<label>`: still focusable and announced, and on top, so a
+/// click aimed at the input itself lands on it.
+@mixin input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  opacity: 0;
+}

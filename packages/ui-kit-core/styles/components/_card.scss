@@ -1,0 +1,47 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-card {
+    display: block;
+    background: var(--jui-c-card);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-lg);
+    padding: var(--jui-sp-5);
+    box-shadow: var(--jui-shadow-sm);
+  }
+
+  .jui-card--sm {
+    padding: var(--jui-sp-3) var(--jui-sp-4);
+  }
+
+  .jui-card--glass {
+    background: var(--jui-c-card-glass);
+    -webkit-backdrop-filter: var(--jui-glass-blur);
+    backdrop-filter: var(--jui-glass-blur);
+    border-color: var(--jui-c-border-med);
+  }
+
+  .jui-card--tinted {
+    background: var(--_jui-g-primary-soft);
+    border-color: var(--jui-c-brand-border);
+  }
+
+  .jui-card--hero {
+    background: var(--jui-g-hero);
+    border: none;
+    color: var(--jui-c-text-on-hero);
+    box-shadow: var(--jui-glow-hero-themed);
+  }
+
+  .jui-card--ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .jui-card--primary {
+    background: var(--_jui-g-primary-soft);
+    border: 1px solid var(--jui-c-brand-border);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--jui-c-primary) 10%, transparent);
+  }
+}

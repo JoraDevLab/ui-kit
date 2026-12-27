@@ -1,0 +1,8 @@
+---
+/** Starlight's hero, except on the home page, which draws its own. */
+import Default from '@astrojs/starlight/components/Hero.astro';
+
+const isHome = Astro.locals.starlightRoute.id === '';
+---
+
+{!isHome && <Default />}

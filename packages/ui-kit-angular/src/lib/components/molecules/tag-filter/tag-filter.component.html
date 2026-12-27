@@ -1,0 +1,67 @@
+<button
+  #trigger
+  class="jui-tag-filter__trigger"
+  [class.jui-tag-filter__trigger--open]="isOpen()"
+  [attr.aria-expanded]="isOpen()"
+  (click)="toggleOpen()"
+  type="button"
+>
+  <span class="jui-tag-filter__label">{{ triggerLabel() }}</span>
+  @if (selectedCount() > 0) {
+    <span class="jui-tag-filter__badge">{{ selectedCount() }}</span>
+  }
+  <span class="jui-tag-filter__chevron" [class.jui-tag-filter__chevron--open]="isOpen()">▾</span>
+</button>
+
+<ng-template #listContent>
+  <div class="jui-tag-filter__search">
+    <jui-input
+      [placeholder]="labels.tagFilterSearchPlaceholder"
+      [ariaLabel]="labels.tagFilterSearchLabel"
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+    />
+  </div>
+  <div class="jui-tag-filter__list">
+    @for (tag of filteredTags(); track tag) {
+      <!-- The row widens the hit area; the keyboard uses the checkbox. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+      <div class="jui-tag-filter__row" (click)="toggleTag(tag)">
+        <!-- Only stops the row click; the checkbox inside handles the keyboard. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <span class="jui-tag-filter__check" (click)="$event.stopPropagation()">
+          <jui-checkbox [ariaLabel]="tag" [ngModel]="selectedSet().has(tag)" (ngModelChange)="toggleTag(tag)" />
+        </span>
+        <span class="jui-tag-filter__name">{{ tag }}</span>
+      </div>
+    }
+    @if (filteredTags().length === 0) {
+      <div class="jui-tag-filter__empty">{{ labels.tagFilterEmpty }}</div>
+    }
+  </div>
+</ng-template>
+
+@if (!isMobile() && isOpen()) {
+  <!-- Backdrop: pointer-only by design, the keyboard closes the panel with Escape. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+  <div class="jui-tag-filter__backdrop" (click)="close()"></div>
+  <div class="jui-tag-filter__panel">
+    <ng-container [ngTemplateOutlet]="listContent" />
+    @if (selectedCount() > 0) {
+      <div class="jui-tag-filter__footer">
+        <button juiButton variant="ghost" size="sm" (click)="clearAll()">{{ labels.tagFilterClearAll }}</button>
+      </div>
+    }
+  </div>
+}
+
+@if (isMobile()) {
+  <jui-bottom-sheet [open]="isOpen()" [title]="labels.tagFilterTrigger" height="75" (closed)="close()">
+    <ng-container [ngTemplateOutlet]="listContent" />
+    @if (selectedCount() > 0) {
+      <div footer class="jui-tag-filter__sheet-footer">
+        <button juiButton variant="ghost" size="sm" (click)="clearAll()">{{ labels.tagFilterClearAll }}</button>
+      </div>
+    }
+  </jui-bottom-sheet>
+}

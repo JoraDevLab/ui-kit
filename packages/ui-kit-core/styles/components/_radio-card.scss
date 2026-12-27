@@ -1,0 +1,114 @@
+// A card-sized <label> around a visually hidden radio; the card reads its state with `:has()`.
+@use '../layers';
+@use '../visually-hidden';
+@use '../fill';
+@use '../pointer';
+
+@layer jui.components {
+  /* Angular host: the card fills it, so cards in a row are equally tall. */
+  jui-radio-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  jui-radio-card > .jui-radio-card {
+    flex: 1 1 auto;
+  }
+
+  .jui-radio-card {
+    /* Ionic's normalize resets the line-height of a <label>. */
+    line-height: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: var(--jui-sp-2);
+    background: var(--jui-c-card);
+    border: 2px solid var(--jui-c-border);
+    border-radius: var(--jui-r-lg);
+    padding: var(--jui-sp-4) var(--jui-sp-5);
+    cursor: pointer;
+    transition-property: background-color, border-color, box-shadow;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    position: relative;
+    overflow: hidden;
+  }
+
+  @include pointer.hover {
+    .jui-radio-card:hover {
+      border-color: var(--jui-c-brand-border);
+      background: var(--jui-c-brand-subtle);
+    }
+  }
+
+  .jui-radio-card__input {
+    @include visually-hidden.input;
+  }
+
+  .jui-radio-card:has(> .jui-radio-card__input:focus-visible) {
+    outline: 2px solid var(--jui-c-brand);
+    outline-offset: 2px;
+  }
+
+  .jui-radio-card:has(> .jui-radio-card__input:checked) {
+    border-color: var(--jui-c-brand);
+    background: var(--jui-c-brand-subtle);
+    box-shadow: 0 0 0 1px var(--jui-c-brand), var(--jui-shadow-md);
+  }
+
+  .jui-radio-card:has(> .jui-radio-card__input:checked)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--jui-g-hero);
+  }
+
+  .jui-radio-card__check {
+    position: absolute;
+    top: var(--jui-sp-3);
+    right: var(--jui-sp-3);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--jui-c-border-med);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: transparent;
+    transition-property: border-color, color;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+  }
+
+  .jui-radio-card__input:checked ~ .jui-radio-card__check {
+    @include fill.gradient(var(--jui-g-hero));
+    border-color: transparent;
+    color: var(--jui-c-text-on-hero);
+  }
+
+  .jui-radio-card__icon {
+    font-size: 24px;
+    margin-bottom: var(--jui-sp-1);
+    transition: color var(--jui-dur-std) var(--jui-ease-std);
+  }
+
+  /* Line icons (masks) follow the selection; emoji ignore colour. */
+  .jui-radio-card__input:checked ~ .jui-radio-card__icon {
+    color: var(--jui-c-brand-glyph);
+  }
+
+  .jui-radio-card__title {
+    font-family: var(--jui-f-display);
+    font-weight: 700;
+    font-size: var(--jui-s-md);
+  }
+
+  .jui-radio-card__desc {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-muted);
+    line-height: 1.5;
+  }
+}

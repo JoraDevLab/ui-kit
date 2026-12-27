@@ -1,0 +1,85 @@
+@use '../layers';
+@use '../pointer';
+
+@layer jui.components {
+  .jui-avatar-item {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-3);
+    padding: var(--jui-sp-3) var(--jui-sp-4);
+    background: var(--jui-c-card);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-md);
+    cursor: pointer;
+    transition-property: background-color, border-color, box-shadow, transform;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    box-shadow: var(--jui-shadow-sm);
+  }
+
+  @include pointer.hover {
+    .jui-avatar-item:hover {
+      border-color: var(--jui-c-brand-border);
+      background: var(--jui-c-brand-subtle);
+      box-shadow: var(--jui-shadow-md);
+      transform: translateX(2px);
+    }
+  }
+
+  .jui-avatar-item__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--jui-r-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--jui-f-display);
+    font-weight: 800;
+    font-size: 11px;
+    color: var(--jui-c-text-on-hero);
+    flex-shrink: 0;
+  }
+
+  .jui-avatar-item__info { min-width: 0; flex: 1; }
+
+  .jui-avatar-item__name { font-weight: 600; font-size: var(--jui-s-sm); }
+
+  .jui-avatar-item__meta { font-size: var(--jui-s-xs); color: var(--jui-c-text-muted); }
+
+  .jui-avatar-item__tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    margin-top: 3px;
+  }
+
+  .jui-avatar-item__tag {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-muted);
+    background: var(--jui-c-brand-subtle);
+    border-radius: var(--jui-r-pill);
+    padding: 1px 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .jui-avatar-item__tag--more { color: var(--jui-c-brand-text); }
+
+  .jui-avatar-item__rank {
+    margin-left: auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--jui-f-display);
+    font-weight: 800;
+    font-size: var(--jui-s-xs);
+    background: var(--jui-c-brand-subtle);
+    color: var(--jui-c-brand-text);
+    border: 1px solid var(--jui-c-brand-border);
+    flex-shrink: 0;
+  }
+}

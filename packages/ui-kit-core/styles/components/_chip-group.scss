@@ -1,0 +1,9 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-chip-group {
+    display: flex;
+    gap: var(--jui-sp-2);
+    flex-wrap: wrap;
+  }
+}

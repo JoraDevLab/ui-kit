@@ -1,0 +1,103 @@
+<!-- Reference output of a CommonMark + GFM renderer with the admonition directive
+     (no syntax highlighter). -->
+<article class="jui-prose">
+<h1>Prose kitchen sink</h1>
+<p>Every element CommonMark and GFM produce, rendered by the kit’s <code>.jui-prose</code>. Text has
+<strong>strong</strong>, <em>emphasis</em>, <del>strikethrough</del>, <code>inline code</code>, a <a href="#lists">link</a> and a
+keyboard shortcut <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+<h2>Headings</h2>
+<h3>Third level</h3>
+<h4>Fourth level</h4>
+<h5>Fifth level</h5>
+<h6>Sixth level</h6>
+<p>A paragraph after the headings, to show the rhythm between a heading and its text.</p>
+<h2>Lists</h2>
+<ul>
+<li>Backlog</li>
+<li>In progress
+<ul>
+<li>In review</li>
+<li>Ready to ship</li>
+</ul>
+</li>
+<li>Done</li>
+</ul>
+<ol>
+<li>Plan the sprint</li>
+<li>Build the features</li>
+<li>Ship the release</li>
+</ol>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Members invited</li>
+<li class="task-list-item"><input type="checkbox" disabled> Release scheduled</li>
+</ul>
+<h2>Quote and rule</h2>
+<blockquote>
+<p>A release is the moment everyone waits for. Make it small, make it often,
+and make it boring.</p>
+</blockquote>
+<hr>
+<h2>Code</h2>
+<pre><code class="language-ts">// Split the backlog into sprints of four tasks.
+const batches = chunk(tasks, { size: 4 });
+export function plan(batches: Task[][]): Sprint[] {
+  return batches.map((b, i) =&gt; ({ name: `Sprint ${i + 1}`, tasks: sort(b) }));
+}
+</code></pre>
+<h2>Table</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Project</th>
+<th style="text-align: right">Open</th>
+<th style="text-align: right">Δ</th>
+<th style="text-align: right">Done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Alpha</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">+5</td>
+<td style="text-align: right">9</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bravo</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">+1</td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Charlie</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">-2</td>
+<td style="text-align: right">3</td>
+</tr>
+</tbody>
+</table>
+<h2>Admonitions</h2>
+<aside class="jui-admonition jui-admonition--note" aria-label="Note"><p class="jui-admonition__title">Note</p><div class="jui-admonition__body"><p>Notes carry neutral, useful context.</p></div></aside>
+<aside class="jui-admonition jui-admonition--tip" aria-label="Labels"><p class="jui-admonition__title">Labels</p><div class="jui-admonition__body"><p>Use <strong>labels</strong> to keep related tasks together.</p></div></aside>
+<aside class="jui-admonition jui-admonition--caution" aria-label="Caution"><p class="jui-admonition__title">Caution</p><div class="jui-admonition__body"><p>A release cannot be undone once the first user updates.</p></div></aside>
+<aside class="jui-admonition jui-admonition--danger" aria-label="Deleting a project"><p class="jui-admonition__title">Deleting a project</p><div class="jui-admonition__body"><p>This removes every task and comment. Members keep their accounts.</p></div></aside>
+<h2>Components inside prose</h2>
+<p>Kit components keep their own look: <button type="button" class="jui-btn jui-btn--secondary">Edit</button>
+<a class="jui-btn jui-btn--ghost" href="#table">Jump to the table</a></p>
+<div class="jui-not-prose">
+<h3>Outside prose</h3>
+<p>Nothing inside <code>.jui-not-prose</code> gets prose styles.</p>
+</div>
+<details>
+<summary>Details and definitions</summary>
+<dl>
+<dt>Sprint</dt>
+<dd>A fixed stretch of time in which the team finishes a set of tasks.</dd>
+<dt>Milestone</dt>
+<dd>A date that groups the tasks one release depends on.</dd>
+</dl>
+</details>
+</article>

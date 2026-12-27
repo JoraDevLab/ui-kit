@@ -1,0 +1,141 @@
+// The error state is the native `aria-invalid="true"` on the field, not a class.
+@use '../layers';
+
+@layer jui.components {
+  jui-input {
+    display: block;
+    width: 100%;
+  }
+
+  .jui-input {
+    display: flex;
+    flex-direction: column;
+    gap: var(--jui-sp-1);
+  }
+
+  .jui-input__label {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .jui-input__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .jui-input__icon {
+    position: absolute;
+    left: var(--jui-sp-3);
+    font-size: var(--jui-s-sm);
+    color: var(--jui-c-text-muted);
+    pointer-events: none;
+  }
+
+  .jui-input__field {
+    background: var(--_jui-input-bg);
+    border: 1px solid var(--jui-c-border-med);
+    border-radius: var(--jui-r-md);
+    padding: 9px var(--jui-sp-3);
+    color: var(--jui-c-text-primary);
+    font-family: var(--jui-f-body);
+    font-size: var(--jui-s-sm);
+    outline: none;
+    transition-property: background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    width: 100%;
+    box-shadow: var(--jui-shadow-sm);
+  }
+
+  .jui-input__field:focus {
+    border-color: var(--jui-c-brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--jui-c-primary) 12%, transparent);
+  }
+
+  .jui-input__field::placeholder {
+    color: var(--jui-c-text-muted);
+  }
+
+  .jui-input__field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .jui-input__icon + .jui-input__field {
+    padding-left: calc(var(--jui-sp-3) + 20px);
+  }
+
+  .jui-input__field[aria-invalid='true'] {
+    border-color: var(--jui-c-danger);
+    background: var(--jui-c-danger-bg);
+  }
+
+  .jui-input__field[aria-invalid='true']:focus {
+    border-color: var(--jui-c-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--jui-c-danger) 12%, transparent);
+  }
+
+  /* Clearable (`clearable` on <jui-input>): a × inside the field while it has a value. */
+  .jui-input__row--clearable .jui-input__field {
+    padding-right: 40px;
+  }
+
+  .jui-input__field[type='search'] {
+    appearance: none;
+  }
+
+  /* The browser's own search clear button would duplicate the kit's. */
+  .jui-input__row--clearable .jui-input__field[type='search']::-webkit-search-cancel-button,
+  .jui-input__row--clearable .jui-input__field[type='search']::-webkit-search-decoration {
+    appearance: none;
+    display: none;
+  }
+
+  .jui-input__clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--jui-c-brand-subtle);
+    color: var(--jui-c-text-muted);
+    cursor: pointer;
+    transition-property: background, color;
+    transition-duration: var(--jui-dur-fast);
+    transition-timing-function: var(--jui-ease-std);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .jui-input__clear[hidden] {
+    display: none;
+  }
+
+  /* 44px hit area around the 28px disc. */
+  .jui-input__clear::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
+  .jui-input__clear:focus-visible {
+    outline: 2px solid var(--jui-c-brand);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .jui-input__clear:hover {
+      background: var(--jui-c-brand-hover);
+      color: var(--jui-c-text-primary);
+    }
+  }
+}

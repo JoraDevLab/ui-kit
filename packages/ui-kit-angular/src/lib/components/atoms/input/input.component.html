@@ -1,0 +1,41 @@
+<div class="jui-input">
+  @if (label()) {
+    <label class="jui-input__label" [for]="inputId()">{{ label() }}</label>
+  }
+  <div class="jui-input__row" [class.jui-input__row--clearable]="clearable()">
+    @if (icon()) {
+      <span class="jui-input__icon"><jui-icon [value]="icon()" /></span>
+    }
+    <input
+      #field
+      class="jui-input__field"
+      [id]="inputId()"
+      [type]="type()"
+      [placeholder]="placeholder()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [attr.enterkeyhint]="type() === 'search' ? 'search' : null"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-describedby]="ariaDescribedby() || null"
+      [attr.aria-invalid]="error() || controlInvalid() || null"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+      (keydown.escape)="onEscape($event)"
+    />
+    @if (clearable()) {
+      <!-- mousedown is cancelled so the field keeps the focus (and the on-screen keyboard). -->
+      <button
+        type="button"
+        class="jui-input__clear"
+        [attr.aria-label]="clearLabel() ?? labels.clear"
+        [hidden]="!value() || disabled()"
+        (mousedown)="$event.preventDefault()"
+        (click)="clear()"
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+        </svg>
+      </button>
+    }
+  </div>
+</div>

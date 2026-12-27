@@ -1,0 +1,91 @@
+// A <label> around a visually hidden native radio; the dot mirrors its state.
+@use '../layers';
+@use '../visually-hidden';
+@use '../pointer';
+
+@layer jui.components {
+  /* Angular host: the label fills it, so the whole host is clickable. */
+  jui-radio {
+    display: flex;
+  }
+
+  jui-radio > .jui-radio {
+    flex: 1 1 auto;
+  }
+
+  .jui-radio {
+    /* Ionic's normalize resets the line-height of a <label>. */
+    line-height: inherit;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-3);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    min-height: 44px;
+    padding: var(--jui-sp-2) var(--jui-sp-3);
+    border-radius: var(--jui-r-md);
+    transition: background var(--jui-dur-fast) var(--jui-ease-std);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @include pointer.hover {
+    .jui-radio:hover {
+      background: var(--jui-c-brand-subtle);
+    }
+  }
+
+  .jui-radio__input {
+    @include visually-hidden.input;
+  }
+
+  .jui-radio__input:focus-visible ~ .jui-radio__dot {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--jui-c-primary) 35%, transparent);
+  }
+
+  .jui-radio__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .jui-radio__input:disabled ~ * {
+    opacity: 0.5;
+  }
+
+  .jui-radio__dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--jui-c-border-med);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition-property: border-color, box-shadow, opacity;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    flex-shrink: 0;
+  }
+
+  .jui-radio__dot::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background var(--jui-dur-std) var(--jui-ease-std);
+  }
+
+  .jui-radio__input:checked ~ .jui-radio__dot {
+    border-color: var(--jui-c-brand);
+  }
+
+  .jui-radio__input:checked ~ .jui-radio__dot::after {
+    background: var(--jui-g-hero);
+  }
+
+  .jui-radio__label {
+    font-size: var(--jui-s-sm);
+    font-weight: 500;
+    color: var(--jui-c-text-primary);
+  }
+}

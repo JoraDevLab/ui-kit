@@ -1,0 +1,31 @@
+/* Spacing, radii & glass tokens */
+
+@layer jui.tokens.base {
+  :where(:root) {
+    /* Border radius */
+    --jui-r-xs:   6px;
+    --jui-r-sm:   10px;
+    --jui-r-md:   14px;
+    --jui-r-lg:   18px;
+    --jui-r-xl:   24px;
+    --jui-r-2xl:  32px;
+    --jui-r-pill: 100px;
+
+    /* Spacing scale */
+    --jui-sp-1:  4px;
+    --jui-sp-2:  8px;
+    --jui-sp-3:  12px;
+    --jui-sp-4:  16px;
+    --jui-sp-5:  20px;
+    --jui-sp-6:  24px;
+    --jui-sp-8:  32px;
+    --jui-sp-10: 40px;
+
+    /* Layout heights: space a host app reserves at the bottom of the screen (e.g. a mobile tab bar). */
+    --jui-tab-bar-height: 0px;
+
+    /* Glass blur */
+    --jui-glass-blur:    blur(20px);
+    --jui-glass-blur-sm: blur(10px);
+  }
+}

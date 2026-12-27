@@ -1,0 +1,57 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--jui-sp-2) var(--jui-sp-8);
+    // A floor, not a height: the text grows with `data-text-scale`.
+    min-height: 60px;
+    flex-shrink: 0;
+    background: var(--jui-c-surface);
+    border-bottom: 1px solid var(--jui-c-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--jui-shadow-sm);
+  }
+
+  .jui-topbar__left {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-3);
+    min-width: 0;
+  }
+
+  .jui-topbar__text {
+    min-width: 0;
+  }
+
+  .jui-topbar__title {
+    font-family: var(--jui-f-display);
+    font-weight: 900;
+    font-size: var(--jui-s-2xl);
+    letter-spacing: -0.035em;
+    background: var(--jui-g-hero);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .jui-topbar__subtitle {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-muted);
+    margin-top: 1px;
+  }
+
+  .jui-topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    flex-shrink: 0;
+  }
+}

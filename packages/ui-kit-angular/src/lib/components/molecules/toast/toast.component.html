@@ -1,0 +1,12 @@
+<div class="jui-toast__icon" aria-hidden="true">
+  <jui-icon [name]="type()" />
+</div>
+<div class="jui-toast__body">
+  @if (title()) {
+    <div class="jui-toast__title">{{ title() }}</div>
+  }
+  @if (description()) {
+    <div class="jui-toast__desc">{{ description() }}</div>
+  }
+  <ng-content />
+</div>

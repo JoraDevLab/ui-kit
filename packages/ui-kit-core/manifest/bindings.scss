@@ -1,0 +1,6 @@
+// Public tokens set from markup (`[style.--jui-icon-src]`) that no stylesheet declares.
+// Read only by scripts/tokens.mjs for tokens.json; not published.
+
+$set-from-markup: (
+  --jui-icon-src,
+);

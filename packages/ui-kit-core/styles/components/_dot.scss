@@ -1,0 +1,17 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .jui-dot--success { background: var(--jui-c-success); }
+  .jui-dot--warning { background: var(--jui-c-warning); }
+  .jui-dot--danger  { background: var(--jui-c-danger); }
+  .jui-dot--info    { background: var(--jui-c-info); }
+  .jui-dot--brand   { background: var(--jui-c-brand); }
+}

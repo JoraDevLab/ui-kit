@@ -1,0 +1,23 @@
+<div class="jui-avatar-item__avatar" [style.background]="avatarGradient()">
+  {{ initials() }}
+</div>
+<div class="jui-avatar-item__info">
+  <div class="jui-avatar-item__name">{{ name() }}</div>
+  @if (meta()) {
+    <div class="jui-avatar-item__meta">{{ meta() }}</div>
+  }
+  @if (tags().length) {
+    <div class="jui-avatar-item__tags">
+      @for (tag of displayTags(); track tag) {
+        <span class="jui-avatar-item__tag">{{ tag }}</span>
+      }
+      @if (extraTagCount() > 0) {
+        <span class="jui-avatar-item__tag jui-avatar-item__tag--more">+{{ extraTagCount() }}</span>
+      }
+    </div>
+  }
+</div>
+@if (rank() !== null) {
+  <div class="jui-avatar-item__rank">{{ rank() }}</div>
+}
+<ng-content />

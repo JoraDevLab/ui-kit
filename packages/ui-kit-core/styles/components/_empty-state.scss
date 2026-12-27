@@ -1,0 +1,31 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-empty-state {
+    display: block;
+    text-align: center;
+    padding: var(--jui-sp-8) var(--jui-sp-5);
+  }
+
+  .jui-empty-state__icon {
+    font-size: 48px;
+    margin-bottom: var(--jui-sp-4);
+    opacity: 0.5;
+  }
+
+  .jui-empty-state__title {
+    font-family: var(--jui-f-display);
+    font-weight: 700;
+    font-size: var(--jui-s-lg);
+    margin-bottom: var(--jui-sp-2);
+    color: var(--jui-c-text-primary);
+  }
+
+  .jui-empty-state__description {
+    font-size: var(--jui-s-sm);
+    color: var(--jui-c-text-muted);
+    max-width: 280px;
+    margin: 0 auto var(--jui-sp-4);
+    line-height: 1.5;
+  }
+}

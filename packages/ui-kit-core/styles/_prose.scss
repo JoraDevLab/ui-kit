@@ -1,0 +1,203 @@
+// `.jui-prose`: typography for rendered markdown/HTML. Optional entry, not in `styles/_index.scss`.
+// The prose layer beats jui.components, so it skips elements with a `jui-*` class and anything
+// inside `.jui-not-prose`; only the flow spacing applies to every child.
+
+@use 'layers';
+
+// Elements prose never styles.
+$skip: '[class^="jui-"], [class*=" jui-"], .jui-not-prose, .jui-not-prose *';
+
+// `el('a')` emits `:where(.jui-prose) :where(a):not(:where(<skip>))`, specificity (0,0,0).
+@mixin el($selector) {
+  :where(.jui-prose) :where(#{$selector}):not(:where(#{$skip})) {
+    @content;
+  }
+}
+
+@layer jui.prose {
+  :where(.jui-prose) {
+    // Private knobs, not a public API.
+    --_jui-prose-max-width: 70ch;
+    --_jui-prose-flow: 1em;
+
+    max-width: var(--_jui-prose-max-width);
+    color: var(--jui-c-text-secondary);
+    font-family: var(--jui-f-body);
+    font-size: var(--jui-s-base);
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+
+  // Flow: vertical rhythm. `_base` zeroes every margin, prose restores it.
+  :where(.jui-prose) > :where(* + *),
+  :where(.jui-prose) :where(blockquote, li, dd, details, figure) > :where(* + *) {
+    margin-block-start: var(--_jui-prose-flow);
+  }
+
+  :where(.jui-prose) > :where(* + h1, * + h2) { margin-block-start: 2em; }
+  :where(.jui-prose) > :where(* + h3, * + h4, * + h5, * + h6) { margin-block-start: 1.6em; }
+  :where(.jui-prose) > :where(h1, h2, h3, h4, h5, h6) + :where(*) { margin-block-start: 0.6em; }
+  :where(.jui-prose) > :where(* + hr),
+  :where(.jui-prose) > :where(hr + *) { margin-block-start: 2em; }
+
+  // Headings
+  @include el('h1, h2, h3, h4, h5, h6') {
+    color: var(--jui-c-text-primary);
+    font-family: var(--jui-f-display);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  @include el('h1') { font-size: var(--jui-s-3xl); font-weight: 800; letter-spacing: -0.02em; }
+  @include el('h2') { font-size: var(--jui-s-2xl); }
+  @include el('h3') { font-size: var(--jui-s-xl); }
+  @include el('h4') { font-size: var(--jui-s-lg); }
+  @include el('h5') { font-size: var(--jui-s-md); }
+  @include el('h6') {
+    font-size: var(--jui-s-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--jui-c-text-muted);
+  }
+
+  // Inline
+  @include el('a') {
+    color: var(--jui-c-brand-text);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--jui-c-primary) 45%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--jui-dur-fast) var(--jui-ease-std);
+  }
+  @include el('a:hover') { text-decoration-color: currentColor; }
+  @include el('a:focus-visible') {
+    outline: 2px solid var(--jui-c-primary);
+    outline-offset: 2px;
+    border-radius: var(--jui-r-xs);
+  }
+  @include el('strong, b') { color: var(--jui-c-text-primary); font-weight: 650; }
+  @include el('mark') {
+    background: var(--jui-c-warning-bg);
+    color: var(--jui-c-text-primary);
+    border-radius: 0.2em;
+    padding-inline: 0.15em;
+  }
+  @include el('del, s') { color: var(--jui-c-text-muted); }
+
+  @include el(':not(pre) > code') {
+    font-family: var(--jui-f-mono);
+    font-size: 0.875em;
+    color: var(--jui-c-text-primary);
+    background: var(--jui-c-surface-recess);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-xs);
+    padding: 0.1em 0.4em;
+  }
+
+  @include el('kbd') {
+    font-family: var(--jui-f-mono);
+    font-size: 0.8125em;
+    color: var(--jui-c-text-primary);
+    background: var(--jui-c-surface);
+    border: 1px solid var(--jui-c-border-med);
+    border-bottom-width: 2px;
+    border-radius: var(--jui-r-xs);
+    padding: 0.05em 0.4em;
+  }
+
+  // Code blocks: the box and base text only; syntax colours stay the highlighter's.
+  @include el('pre') {
+    font-family: var(--jui-f-mono);
+    font-size: 0.875em;
+    line-height: 1.6;
+    color: var(--jui-c-text-primary);
+    background: var(--jui-c-surface-recess);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-md);
+    padding: var(--jui-sp-4);
+    overflow-x: auto;
+    tab-size: 2;
+  }
+  @include el('pre code') {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  // Lists
+  @include el('ul, ol') { padding-inline-start: 1.5em; }
+  @include el('ul') { list-style: disc; }
+  @include el('ol') { list-style: decimal; }
+  @include el('li + li, li > ul, li > ol') { margin-block-start: 0.35em; }
+  // A pseudo-element cannot sit inside :where(), so this one is spelled out.
+  :where(.jui-prose) :where(li):not(:where(#{$skip}))::marker { color: var(--jui-c-text-muted); }
+  // GFM task list: the checkbox replaces the bullet.
+  @include el('li:has(> input[type="checkbox"])') { list-style: none; }
+  @include el('li > input[type="checkbox"]') {
+    margin-inline: -1.4em 0.5em;
+    vertical-align: middle;
+    accent-color: var(--jui-c-primary);
+  }
+
+  // Blocks
+  @include el('blockquote') {
+    color: var(--jui-c-text-secondary);
+    border-inline-start: 3px solid var(--jui-c-border-med);
+    padding-inline-start: 1em;
+  }
+  @include el('hr') {
+    border: 0;
+    border-block-start: 1px solid var(--jui-c-border);
+  }
+  @include el('img, video') {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--jui-r-md);
+  }
+  @include el('figcaption') {
+    color: var(--jui-c-text-muted);
+    font-size: 0.875em;
+    text-align: center;
+  }
+
+  // Tables
+  @include el('table') {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375em;
+    line-height: 1.5;
+  }
+  @include el('th, td') {
+    padding: 0.55em 0.8em;
+    border-block-end: 1px solid var(--jui-c-border);
+    text-align: start;
+    vertical-align: top;
+  }
+  @include el('th') {
+    color: var(--jui-c-text-primary);
+    font-weight: 600;
+    border-block-end-color: var(--jui-c-border-med);
+  }
+  @include el('th[align="center"], td[align="center"]') { text-align: center; }
+  @include el('th[align="right"], td[align="right"]') { text-align: end; }
+
+  // Definition lists, disclosure
+  @include el('dt') { color: var(--jui-c-text-primary); font-weight: 600; }
+  @include el('dt + dt, dd + dt') { margin-block-start: 0.75em; }
+  @include el('dd') { margin-block-start: 0.25em; margin-inline-start: 1.25em; }
+
+  @include el('details') {
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-md);
+    padding: 0.75em 1em;
+  }
+  @include el('summary') {
+    color: var(--jui-c-text-primary);
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

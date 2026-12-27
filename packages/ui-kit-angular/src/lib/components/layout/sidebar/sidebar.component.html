@@ -1,0 +1,55 @@
+<div class="jui-sidebar__brand">
+  <div class="jui-sidebar__brand-row">
+    <div class="jui-sidebar__brand-icon" [class.jui-sidebar__brand-icon--image]="brandIconIsImage()">
+      <jui-icon [value]="brandIcon()" />
+    </div>
+    <div>
+      <div class="jui-sidebar__brand-name">{{ brandName() }}</div>
+      @if (brandVersion()) {
+        <div class="jui-sidebar__brand-version">{{ brandVersion() }}</div>
+      }
+    </div>
+  </div>
+</div>
+<nav class="jui-sidebar__nav" [attr.aria-label]="navLabel() || null">
+  @for (section of resolvedSections(); track section.title) {
+    <div class="jui-sidebar__section" [id]="section.titleId">{{ section.title }}</div>
+    <div class="jui-sidebar__links" role="group" [attr.aria-labelledby]="section.titleId">
+      @for (item of section.links; track item.link.label) {
+        @if (item.link.href) {
+          <a
+            class="jui-sidebar__link"
+            [attr.href]="item.link.href"
+            [attr.title]="collapsed() ? item.link.label : null"
+            [class.jui-sidebar__link--active]="item.isActive"
+            [attr.aria-current]="item.isActive ? 'page' : null"
+            (click)="onLinkClick($event, item.link)"
+          >
+            <ng-container *ngTemplateOutlet="content; context: { $implicit: item.link }" />
+          </a>
+        } @else {
+          <!-- No href: text, not a link, so it is not announced or focused as one. -->
+          <span
+            class="jui-sidebar__link jui-sidebar__link--static"
+            [attr.title]="collapsed() ? item.link.label : null"
+            [class.jui-sidebar__link--active]="item.isActive"
+            [attr.aria-current]="item.isActive ? 'page' : null"
+          >
+            <ng-container *ngTemplateOutlet="content; context: { $implicit: item.link }" />
+          </span>
+        }
+      }
+    </div>
+  }
+  <ng-content />
+</nav>
+
+<ng-template #content let-link>
+  @if (link.icon) {
+    <span class="jui-sidebar__link-icon"><jui-icon [value]="link.icon" /></span>
+  }
+  <span class="jui-sidebar__link-label">{{ link.label }}</span>
+</ng-template>
+<div class="jui-sidebar__footer">
+  <ng-content select="[footer]" />
+</div>

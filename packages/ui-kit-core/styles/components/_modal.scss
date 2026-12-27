@@ -1,0 +1,169 @@
+// The block is the panel: inside `.jui-modal-backdrop` in Angular, a <dialog> in plain markup.
+@use '../layers';
+
+$mobile: 767px;
+// Room for a mobile tab bar under 768px: `--jui-tab-bar-height`, safe-area inset included.
+$tab-bar: var(--jui-tab-bar-height, 0px);
+
+@layer jui.components {
+  // Angular host (<jui-modal>): no box of its own.
+  .jui-modal-host {
+    display: contents;
+  }
+
+  .jui-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--jui-c-overlay);
+    -webkit-backdrop-filter: var(--jui-glass-blur);
+    backdrop-filter: var(--jui-glass-blur);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--jui-sp-4);
+
+    @media (max-width: $mobile) {
+      bottom: $tab-bar;
+    }
+  }
+
+  .jui-modal {
+    background: var(--jui-c-surface);
+    border: 1px solid var(--jui-c-border-med);
+    border-radius: var(--jui-r-xl);
+    width: 100%;
+    max-width: 400px;
+    max-height: calc(100dvh - var(--jui-sp-8, 32px));
+    box-shadow: var(--jui-shadow-lg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    @media (max-width: $mobile) {
+      max-height: calc(100dvh - var(--jui-sp-8, 32px) - #{$tab-bar} - var(--jui-sp-8, 32px));
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--jui-g-hero);
+      z-index: 1;
+    }
+  }
+
+  .jui-modal--sm { max-width: 320px; }
+  .jui-modal--md { max-width: 400px; }
+  .jui-modal--lg { max-width: 560px; }
+  .jui-modal--full {
+    max-width: calc(100vw - var(--jui-sp-8, 32px));
+    height: calc(100dvh - var(--jui-sp-8, 32px));
+
+    @media (max-width: $mobile) {
+      height: calc(100dvh - var(--jui-sp-8, 32px) - #{$tab-bar} - var(--jui-sp-8, 32px));
+    }
+  }
+
+  // <dialog>: no UA box; fixed and centred, with the side gutter of the Angular backdrop.
+  dialog.jui-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    color: inherit;
+    width: calc(100% - 2 * var(--jui-sp-4));
+  }
+
+  // The panel sets display: flex; a closed <dialog> must stay hidden.
+  dialog.jui-modal:not([open]) {
+    display: none;
+  }
+
+  // Older engines do not pass custom properties to ::backdrop: literal fallbacks.
+  .jui-modal::backdrop {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- fallback of the --jui-c-overlay token
+    background: var(--jui-c-overlay, rgb(0 0 0 / 0.6));
+    -webkit-backdrop-filter: var(--jui-glass-blur, blur(8px));
+    backdrop-filter: var(--jui-glass-blur, blur(8px));
+  }
+
+  .jui-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--jui-sp-5) var(--jui-sp-6) var(--jui-sp-3);
+    flex-shrink: 0;
+  }
+
+  .jui-modal__title {
+    font-family: var(--jui-f-display);
+    font-size: var(--jui-s-xl);
+    font-weight: 700;
+    padding-right: var(--jui-sp-4);
+  }
+
+  .jui-modal__desc {
+    font-size: var(--jui-s-sm);
+    color: var(--jui-c-text-secondary);
+    padding: 0 var(--jui-sp-6) var(--jui-sp-4);
+    flex-shrink: 0;
+  }
+
+  .jui-modal__close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--jui-c-brand-subtle);
+    color: var(--jui-c-text-muted);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--jui-dur-fast) var(--jui-ease-std);
+
+    &:hover {
+      background: var(--jui-c-brand-hover);
+      color: var(--jui-c-text-primary);
+    }
+  }
+
+  .jui-modal__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--jui-sp-2) var(--jui-sp-6) var(--jui-sp-4);
+    min-height: 0;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb { background: var(--jui-c-border-med); border-radius: 2px; }
+  }
+
+  // Footer row: padding and divider only when something is in it.
+  .jui-modal__footer {
+    flex-shrink: 0;
+
+    &:has(*) {
+      display: flex;
+      gap: var(--jui-sp-3);
+      padding: var(--jui-sp-4) var(--jui-sp-6);
+      border-top: 1px solid var(--jui-c-border);
+    }
+  }
+
+  .jui-confirmation-modal__text {
+    color: var(--jui-c-text-secondary);
+    margin: 0 0 var(--jui-sp-4);
+  }
+
+  .jui-confirmation-modal__actions {
+    display: flex;
+    gap: var(--jui-sp-3);
+    margin-top: var(--jui-sp-4);
+  }
+}

@@ -1,0 +1,470 @@
+/* Decoration and motion of the home page; behaviour in fx.js. Without JS every block shows its
+   final frame; nothing moves with reduced motion. */
+
+.fx-kicker {
+  font: 600 11px/1.2 var(--jui-f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jui-c-text-muted);
+}
+
+/* Positioning context for decorative layers. */
+.fx-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Aurora mesh: three soft blobs from the role colours of the current theme.
+   Tune with --fx-aurora-strength (share of colour in each blob, default 40%). */
+.fx-aurora {
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  pointer-events: none;
+  --_s: var(--fx-aurora-strength, 40%);
+  background:
+    radial-gradient(38% 46% at 18% 24%, color-mix(in oklab, var(--jui-c-hero) var(--_s), transparent), transparent 70%),
+    radial-gradient(
+      34% 42% at 82% 18%,
+      color-mix(in oklab, var(--jui-c-support) calc(var(--_s) * 0.85), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      44% 40% at 62% 88%,
+      color-mix(in oklab, var(--jui-c-brand) calc(var(--_s) * 0.7), transparent),
+      transparent 72%
+    );
+  /* No filter: blur. The gradients already fade out, and a blur over a hero-sized, drifting
+     layer is repainted on every frame and makes fast scrolling stutter. */
+  opacity: var(--fx-aurora-opacity, 0.9);
+  transition: opacity 0.4s ease;
+}
+:root[data-mode='light'] .fx-aurora {
+  --fx-aurora-opacity: 0.7;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode]) .fx-aurora {
+    --fx-aurora-opacity: 0.7;
+  }
+}
+:root[data-contrast='high'] .fx-aurora {
+  --fx-aurora-opacity: 0.25;
+}
+
+@keyframes fx-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) rotate(8deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2%, 2%, 0) rotate(-6deg) scale(1);
+  }
+}
+/* Two slow passes, then the mesh rests. */
+.fx-aurora--drift {
+  animation: fx-drift 16s ease-in-out 2 alternate;
+}
+/* Set by the page while the stage is scrolled out of view: no work for an unseen layer. */
+.fx-aurora--drift[data-fx-offscreen] {
+  animation-play-state: paused;
+}
+
+/* Grid or dots that fade out from the centre. --fx-grid-size, --fx-grid-at. */
+.fx-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --_line: color-mix(in oklab, var(--jui-c-text-primary) 9%, transparent);
+  --_size: var(--fx-grid-size, 36px);
+  background-image:
+    linear-gradient(to right, var(--_line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--_line) 1px, transparent 1px);
+  background-size: var(--_size) var(--_size);
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at var(--fx-grid-at, 50% 35%), black 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 65% 60% at var(--fx-grid-at, 50% 35%), black 10%, transparent 75%);
+}
+.fx-grid--dots {
+  --_line: color-mix(in oklab, var(--jui-c-text-primary) 20%, transparent);
+  background-image: radial-gradient(circle at 1px 1px, var(--_line) 1.2px, transparent 1.6px);
+  --_size: var(--fx-grid-size, 22px);
+}
+:root[data-contrast='high'] .fx-grid {
+  opacity: 0.6;
+}
+
+/* Halo: the hero gradient, blurred, behind a component composition. */
+.fx-halo {
+  position: absolute;
+  inset: 2% -4%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--jui-g-hero);
+  /* A soft edge from a static mask: filter: blur() is far costlier to paint and is repainted
+     while scrolling. */
+  -webkit-mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
+  mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
+  opacity: var(--fx-halo-opacity, 0.42);
+  transition: opacity 0.4s ease;
+}
+:root[data-mode='light'] .fx-halo {
+  --fx-halo-opacity: 0.38;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode]) .fx-halo {
+    --fx-halo-opacity: 0.38;
+  }
+}
+:root[data-contrast='high'] .fx-halo {
+  display: none;
+}
+
+/* Two layers: tokens -> .jui-* classes -> Angular components. */
+.fx-layers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fx-layer;
+}
+.fx-layers__node {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 16px;
+  background: var(--jui-c-card);
+  border: 1px solid var(--jui-c-border-med);
+  border-radius: var(--jui-r-lg);
+  box-shadow: var(--jui-shadow-sm);
+}
+.fx-layers__node::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 3px;
+  border-radius: var(--jui-r-lg) var(--jui-r-lg) 0 0;
+  background: var(--jui-g-hero);
+}
+.fx-layers__title {
+  font: 600 17px/1.25 var(--jui-f-display);
+  margin: 0;
+}
+.fx-layers__pkg {
+  font: 12px/1.4 var(--jui-f-mono);
+  color: var(--jui-c-brand-text);
+}
+.fx-layers__node p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--jui-c-text-secondary);
+}
+.fx-layers__node code {
+  font: 12.5px/1.5 var(--jui-f-mono);
+}
+/* Connector to the next node; its arrow head is the .fx-layers__arrow span. */
+.fx-layers__node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--jui-c-hero), var(--jui-c-support));
+}
+.fx-layers__node:not(:last-child) > .fx-layers__arrow {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(100% + 20px);
+  width: 0;
+  height: 0;
+  border-block: 6px solid transparent;
+  border-inline-start: 8px solid var(--jui-c-support);
+  z-index: 1;
+}
+.fx-swatches {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fx-swatches > span {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid var(--jui-c-border-med);
+}
+@media (max-width: 760px) {
+  .fx-layers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .fx-layers__node:not(:last-child)::after {
+    top: 100%;
+    left: 32px;
+    width: 2px;
+    height: 26px;
+    background: linear-gradient(180deg, var(--jui-c-hero), var(--jui-c-support));
+  }
+  .fx-layers__node:not(:last-child) > .fx-layers__arrow {
+    top: calc(100% + 18px);
+    left: 28px;
+    border-inline: 5px solid transparent;
+    border-block: 8px solid var(--jui-c-support);
+    border-block-end: 0;
+  }
+}
+
+/* Twin: the same button written two ways, one rendered result. */
+.fx-twin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.fx-twin__label {
+  display: block;
+  margin-bottom: 6px;
+}
+.fx-twin__result {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: var(--jui-r-lg);
+  border: 1px dashed var(--jui-c-border-med);
+}
+@media (max-width: 760px) {
+  .fx-twin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Theme matrix: every tile is its own theme scope (mode, palette, variant, contrast
+   attributes on the tile), so it shows the real tokens of that combination. */
+.fx-matrix {
+  display: grid;
+  grid-template-columns: auto repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  align-items: stretch;
+  font-family: var(--jui-f-body);
+}
+.fx-matrix__head {
+  font: 600 11px/1.2 var(--jui-f-mono);
+  color: var(--jui-c-text-muted);
+  align-self: end;
+  text-align: center;
+  padding-bottom: 4px;
+}
+.fx-matrix__row {
+  font: 600 11px/1.3 var(--jui-f-mono);
+  color: var(--jui-c-text-muted);
+  align-self: center;
+  padding-inline-end: 6px;
+  white-space: nowrap;
+}
+.fx-matrix__tile {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  min-height: 64px;
+  border-radius: var(--jui-r-sm);
+  background: var(--jui-c-bg);
+  color: var(--jui-c-text-primary);
+  border: 1.5px solid var(--jui-c-border-med);
+  cursor: pointer;
+  font: 600 12px/1 var(--jui-f-display);
+  transition:
+    transform var(--jui-t-fast, 0.15s ease),
+    box-shadow var(--jui-t-fast, 0.15s ease);
+}
+.fx-matrix__tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--jui-shadow-md);
+}
+.fx-matrix__tile:focus-visible {
+  outline: 2px solid var(--jui-c-brand-text);
+  outline-offset: 2px;
+}
+.fx-matrix__tile[aria-pressed='true'] {
+  outline: 2px solid var(--jui-c-text-primary);
+  outline-offset: 2px;
+}
+.fx-matrix__bar {
+  height: 14px;
+  border-radius: var(--jui-r-pill);
+  background: var(--jui-g-hero);
+  box-shadow: var(--jui-glow-hero-themed);
+}
+.fx-matrix__ink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.fx-matrix__ink i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--jui-g-support);
+}
+@media (max-width: 760px) {
+  /* 8 columns do not fit: tiles flow 4 per row, the axis labels go into the tile. */
+  .fx-matrix {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fx-matrix__head,
+  .fx-matrix__row {
+    display: none;
+  }
+  .fx-matrix__tile {
+    min-height: 56px;
+  }
+}
+
+/* Facts strip. Numbers stay plain text colour (gradient text fails contrast in
+   accented + light); the gradient is the bar under each number. */
+.fx-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--jui-c-border-med);
+  border-radius: var(--jui-r-lg);
+  background: var(--jui-c-card-glass);
+  overflow: hidden;
+}
+.fx-facts > div {
+  padding: 16px 18px;
+  border-inline-end: 1px solid var(--jui-c-border);
+  border-block-end: 1px solid var(--jui-c-border);
+  margin-block-end: -1px;
+}
+.fx-facts dd {
+  margin: 0;
+  font: 700 clamp(28px, 3.4vw, 40px)/1 var(--jui-f-display);
+  color: var(--jui-c-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.fx-facts dd::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--jui-g-hero);
+}
+.fx-facts dt {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--jui-c-text-secondary);
+  order: 2;
+}
+.fx-facts > div {
+  display: flex;
+  flex-direction: column;
+}
+.fx-facts small {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--jui-c-text-secondary);
+}
+
+/* Reveal on scroll, CSS only. Longhands: the minifier would fold them into a shorthand Chrome
+   rejects. No ancestor may have overflow: hidden|auto (use clip), or view() tracks it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-reveal--stagger > * {
+      animation-name: fx-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .fx-reveal--stagger > :nth-child(2) {
+      animation-range: entry 8% entry 88%;
+    }
+    .fx-reveal--stagger > :nth-child(3) {
+      animation-range: entry 16% entry 96%;
+    }
+    .fx-reveal--stagger > :nth-child(n + 4) {
+      animation-range: entry 24% cover 30%;
+    }
+  }
+}
+@keyframes fx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Shine: one sweep of light across a hero button on hover / keyboard focus. */
+.fx-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fx-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    color-mix(in oklab, var(--jui-c-text-on-hero) 28%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+}
+.fx-shine:is(:hover, :focus-visible)::after {
+  transition: transform 0.7s ease;
+  transform: translateX(110%);
+}
+.fx-shine > * {
+  position: relative;
+}
+
+/* Lift: card rises and picks up the themed glow on hover / focus-within. */
+.fx-lift {
+  transition:
+    transform var(--jui-t-std, 0.2s ease),
+    box-shadow var(--jui-t-std, 0.2s ease),
+    border-color var(--jui-t-std, 0.2s ease);
+}
+.fx-lift:is(:hover, :focus-within) {
+  transform: translateY(-3px);
+  border-color: var(--jui-c-border-hover);
+  box-shadow:
+    var(--jui-shadow-md),
+    0 10px 40px color-mix(in oklab, var(--jui-c-hero) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='fx-'],
+  [class*='fx-'] *,
+  [class*='fx-']::before,
+  [class*='fx-']::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+  .fx-shine::after {
+    display: none;
+  }
+}

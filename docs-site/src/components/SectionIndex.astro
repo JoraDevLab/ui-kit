@@ -1,0 +1,23 @@
+---
+/** Link cards for every page of a docs section: <SectionIndex section="components" />. */
+import { getCollection } from 'astro:content';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+interface Props {
+  /** Folder under src/content/docs/, without slashes. */
+  section: string;
+}
+
+const { section } = Astro.props;
+// The section's own index.mdx has the id `components`, not `components/`, so
+// the prefix match already leaves it out.
+const pages = (await getCollection('docs', ({ id }) => id.startsWith(`${section}/`))).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<CardGrid>
+  {
+    pages.map((page) => (
+      <LinkCard title={page.data.title} description={page.data.description} href={`/${page.id}/`} />
+    ))
+  }
+</CardGrid>

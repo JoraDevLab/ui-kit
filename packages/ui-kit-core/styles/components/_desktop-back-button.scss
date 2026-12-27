@@ -1,0 +1,21 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-back-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    background: none;
+    border: none;
+    color: var(--jui-c-brand-text);
+    font-size: var(--jui-s-sm);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity var(--jui-dur-fast) var(--jui-ease-std);
+
+    &:hover { opacity: 0.75; }
+
+    .jui-icon { --jui-icon-size: 16px; }
+  }
+}

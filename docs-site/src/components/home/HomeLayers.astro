@@ -1,0 +1,62 @@
+---
+/** Two layers: tokens -> .jui-* classes -> Angular components, and one button in both notations. */
+import { facts } from './facts';
+---
+
+<section class="home-section fx-stage home-layers" aria-labelledby="home-layers-h">
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="home-wrap">
+    <h2 class="home-h2" id="home-layers-h">Use the CSS anywhere. Add Angular where you have it.</h2>
+    <p class="home-sub">
+      Same classes, same tokens, same look. The Angular package needs exactly the same version of{' '}
+      <code>@joradev/ui-kit-core</code>.
+    </p>
+    <ol class="fx-layers fx-reveal--stagger home-layers__list" aria-label="How JoraDev UI is layered">
+      <li class="fx-layers__node">
+        <span class="fx-kicker">Foundation</span>
+        <p class="fx-layers__title">Design tokens</p>
+        <span class="fx-layers__pkg">tokens.css · tokens.json</span>
+        <p>{facts.tokens} public custom properties. The theme is four attributes on <code>&lt;html&gt;</code>.</p>
+        <div class="fx-swatches" aria-hidden="true">
+          <span style="background:var(--jui-g-hero)"></span><span style="background:var(--jui-g-support)"></span><span
+            style="background:var(--jui-c-card)"></span><span style="background:var(--jui-c-bg)"></span><span
+            style="background:var(--jui-c-text-primary)"></span>
+        </div>
+        <span class="fx-layers__arrow" aria-hidden="true"></span>
+      </li>
+      <li class="fx-layers__node">
+        <span class="fx-kicker">Any stack</span>
+        <p class="fx-layers__title">CSS classes</p>
+        <span class="fx-layers__pkg">@joradev/ui-kit-core</span>
+        <p>Plain HTML, Astro or any framework. Optional <code>jui.js</code> for dialogs, toasts and theme buttons.</p>
+        <code>.jui-btn .jui-btn--hero</code>
+        <span class="fx-layers__arrow" aria-hidden="true"></span>
+      </li>
+      <li class="fx-layers__node">
+        <span class="fx-kicker">Angular</span>
+        <p class="fx-layers__title">Components</p>
+        <span class="fx-layers__pkg">@joradev/ui-kit-angular</span>
+        <p>Standalone components with signal inputs, on the same classes.</p>
+        <code>&lt;button juiButton&gt;</code>
+      </li>
+    </ol>
+    <div class="fx-twin">
+      <div>
+        <span class="fx-kicker fx-twin__label">HTML · ui-kit-core</span>
+        <pre class="home-code"><span class="t">&lt;button</span> class=<span class="s">"jui-btn jui-btn--hero"</span><span class="t">&gt;</span>
+  Save
+<span class="t">&lt;/button&gt;</span></pre>
+      </div>
+      <div class="fx-twin__result">
+        <span class="fx-kicker">Same output</span>
+        <button type="button" class="jui-btn jui-btn--hero">Save</button>
+      </div>
+      <div>
+        <span class="fx-kicker fx-twin__label">Angular · ui-kit-angular</span>
+        <pre class="home-code"><span class="t">&lt;button</span> juiButton variant=<span class="s">"hero"</span><span class="t">&gt;</span>
+  Save
+<span class="t">&lt;/button&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+</section>

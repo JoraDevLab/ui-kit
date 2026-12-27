@@ -1,0 +1,56 @@
+---
+import { facts } from './facts';
+
+const CLAIMS = [
+  {
+    title: 'Docs generated from source',
+    html: "API tables come from the components' JSDoc. The build fails if a public export has no documentation.",
+    href: '/components/button/',
+  },
+  {
+    title: 'Typed, signal-based API',
+    html: 'Every input is a typed <code>input()</code>, variants are string unions, and there is no decorator-era <code>@Input</code>.',
+    href: '/guides/getting-started/',
+  },
+  {
+    title: 'Machine-readable tokens',
+    html: `<code>tokens.json</code> lists every public <code>--jui-*</code> token, ${facts.tokens} in this release.`,
+    href: '/guides/theming/',
+  },
+  {
+    title: 'Theme as data',
+    html: 'Four attributes on <code>&lt;html&gt;</code>. An agent changes one attribute, not a stylesheet.',
+    href: '/guides/theme-service/',
+  },
+  {
+    title: 'Copyable demos',
+    html: 'The Code tab shows the exact source of every demo, using only kit components.',
+    href: '/components/',
+  },
+];
+---
+
+<section class="home-section home-agent" aria-labelledby="home-agent-h">
+  <div class="home-wrap home-agent__grid">
+    <div>
+      <h2 class="home-h2" id="home-agent-h">Built to be read by people and by coding agents.</h2>
+      <p class="home-sub">
+        Predictable names, typed inputs and a theme that is plain data. Every claim here points at the page that
+        proves it.
+      </p>
+    </div>
+    <dl class="home-ledger">
+      {
+        CLAIMS.map((claim) => (
+          <div>
+            <dt>{claim.title}</dt>
+            <dd set:html={claim.html} />
+            <dd class="home-ledger__src">
+              <a href={claim.href}>{claim.href.replace(/^\/|\/$/g, '')}</a>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

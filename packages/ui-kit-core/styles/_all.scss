@@ -1,0 +1,4 @@
+// `styles/index` + `styles/components` in one import; the optional entries are not included.
+
+@forward 'index';
+@use 'components';

@@ -1,0 +1,24 @@
+<div class="jui-select">
+  @if (label()) {
+    <label class="jui-select__label" [for]="selectId()">{{ label() }}</label>
+  }
+  <select
+    class="jui-select__field"
+    [id]="selectId()"
+    [value]="value()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-describedby]="ariaDescribedby() || null"
+    [attr.aria-invalid]="invalid() || null"
+    (change)="onSelect($event)"
+    (blur)="onBlur()"
+  >
+    <!-- `selected` in markup too, so the same HTML works without the `value` property. -->
+    @if (placeholderText()) {
+      <option value="" disabled [attr.selected]="value() === '' ? '' : null">{{ placeholderText() }}</option>
+    }
+    @for (opt of options(); track opt.value) {
+      <option [value]="opt.value" [attr.selected]="opt.value === value() ? '' : null">{{ opt.label }}</option>
+    }
+  </select>
+</div>

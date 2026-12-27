@@ -1,0 +1,61 @@
+---
+/** The home page: splash layout without sidebar or header; `hero` only selects the layout. */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import config from 'virtual:starlight/user-config';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomeFacts from '../components/home/HomeFacts.astro';
+import HomeThemes from '../components/home/HomeThemes.astro';
+import HomeLayers from '../components/home/HomeLayers.astro';
+import HomeInstall from '../components/home/HomeInstall.astro';
+import HomeComponents from '../components/home/HomeComponents.astro';
+import HomeAgents from '../components/home/HomeAgents.astro';
+import HomeGuides from '../components/home/HomeGuides.astro';
+import HomeFooter from '../components/home/HomeFooter.astro';
+import '../components/home/fx.css';
+import '../components/home/home.css';
+
+const githubHref = config.social?.find((link) => link.icon === 'github')?.href;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'JoraDev UI',
+    description:
+      'JoraDev UI is a themeable UI kit: design tokens and .jui-* CSS classes for any stack, plus signal-based Angular components built on the same classes.',
+    template: 'splash',
+    hero: { title: 'JoraDev UI' },
+    editUrl: false,
+    // The page is a front door; search results should land on the docs themselves.
+    pagefind: false,
+    head: [{ tag: 'title', content: 'JoraDev UI: framework-agnostic UI kit with Angular components' }],
+  }}
+>
+  {/* Without JS the wrapper carries the site theme, matching Starlight's dark violet header; the
+      inline script removes it so the user's theme on <html> applies. */}
+  <div
+    class="home not-content"
+    data-mode="dark"
+    data-palette="violet"
+    data-variant="standard"
+    data-contrast="normal"
+  >
+    <script is:inline>
+      ['data-mode', 'data-palette', 'data-variant', 'data-contrast'].forEach(function (name) {
+        document.currentScript.parentElement.removeAttribute(name);
+      });
+    </script>
+    <HomeHero githubHref={githubHref} />
+    <HomeFacts />
+    <HomeThemes />
+    <HomeLayers />
+    <HomeInstall />
+    <HomeComponents />
+    <HomeAgents />
+    <HomeGuides />
+    <HomeFooter githubHref={githubHref} />
+  </div>
+</StarlightPage>
+
+<script>
+  import '../components/home/home.ts';
+</script>

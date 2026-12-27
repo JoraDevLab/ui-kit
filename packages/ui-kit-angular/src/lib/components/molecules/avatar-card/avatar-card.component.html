@@ -1,0 +1,149 @@
+<!-- Avatar content shared by both layouts: both are rendered, CSS picks one. -->
+<ng-template #avatarBody>
+  @switch (avatarContent()) {
+    @case ('media') {
+      @if (avatarMedia(); as media) {
+        <span class="jui-avatar-card__media"><ng-container *ngTemplateOutlet="media" /></span>
+      }
+    }
+    @case ('initials-badge') {
+      {{ initials() }}
+      @if (avatarBadge(); as badge) {
+        <span class="jui-avatar-card__badge"><ng-container *ngTemplateOutlet="badge" /></span>
+      }
+    }
+    @default {
+      {{ initials() }}
+    }
+  }
+</ng-template>
+
+<div
+  class="jui-avatar-card__list"
+  [attr.role]="selectable() ? 'checkbox' : null"
+  [attr.tabindex]="selectable() && !disabled() ? 0 : null"
+  [attr.aria-checked]="selectable() ? checked() : null"
+  [attr.aria-disabled]="selectable() && disabled() ? true : null"
+  [attr.aria-label]="selectable() ? name() || null : null"
+  (click)="onCardClick()"
+  (keydown)="onCardKeydown($event)"
+>
+  <div class="jui-avatar-card__avatar" [style.background]="avatarGradient()">
+    <ng-container *ngTemplateOutlet="avatarBody" />
+  </div>
+  <div class="jui-avatar-card__info">
+    <div class="jui-avatar-card__name">{{ name() }}</div>
+    @if (displayTags().length) {
+      <div class="jui-avatar-card__tags">
+        @for (tag of displayTags(); track tag) {
+          <span class="jui-avatar-card__tag">{{ tag }}</span>
+        }
+        @if (extraTagCount() > 0) {
+          <span class="jui-avatar-card__tag jui-avatar-card__tag--more">+{{ extraTagCount() }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  @switch (mode()) {
+    @case ('editable') {
+      <button
+        class="jui-avatar-card__action jui-avatar-card__edit"
+        (click)="onEdit($event)"
+        [attr.aria-label]="editLabel() ?? labels.edit"
+        type="button"
+      >
+        <jui-icon [name]="'edit'" />
+      </button>
+    }
+    @case ('removable') {
+      <button
+        class="jui-avatar-card__action jui-avatar-card__remove"
+        (click)="onRemove($event)"
+        [attr.aria-label]="removeLabel() ?? labels.remove"
+        type="button"
+      >
+        <span aria-hidden="true">X</span>
+      </button>
+    }
+    @case ('selectable') {
+      <div class="jui-avatar-card__check" [class.jui-avatar-card__check--checked]="checked()" aria-hidden="true">
+        @if (checked()) {
+          <span class="jui-avatar-card__check-mark" aria-hidden="true">&check;</span>
+        }
+      </div>
+    }
+  }
+</div>
+
+<div
+  class="jui-avatar-card__card"
+  [attr.role]="selectable() ? 'checkbox' : null"
+  [attr.tabindex]="selectable() && !disabled() ? 0 : null"
+  [attr.aria-checked]="selectable() ? checked() : null"
+  [attr.aria-disabled]="selectable() && disabled() ? true : null"
+  [attr.aria-label]="selectable() ? name() || null : null"
+  (click)="onCardClick()"
+  (keydown)="onCardKeydown($event)"
+>
+  <div class="jui-avatar-card__card-top">
+    <div class="jui-avatar-card__avatar jui-avatar-card__avatar--lg" [style.background]="avatarGradient()">
+      <ng-container *ngTemplateOutlet="avatarBody" />
+    </div>
+
+    @switch (mode()) {
+      @case ('editable') {
+        <div class="jui-avatar-card__card-actions">
+          <button
+            class="jui-avatar-card__icon-btn"
+            (click)="onEdit($event)"
+            [attr.aria-label]="editLabel() ?? labels.edit"
+            type="button"
+          >
+            <jui-icon [name]="'edit'" />
+          </button>
+          <button
+            class="jui-avatar-card__icon-btn jui-avatar-card__icon-btn--danger"
+            (click)="onDelete($event)"
+            [attr.aria-label]="deleteLabel() ?? labels.delete"
+            type="button"
+          >
+            <jui-icon [name]="'delete'" />
+          </button>
+        </div>
+      }
+      @case ('removable') {
+        <button
+          class="jui-avatar-card__icon-btn jui-avatar-card__remove"
+          (click)="onRemove($event)"
+          [attr.aria-label]="removeLabel() ?? labels.remove"
+          type="button"
+        >
+          <span aria-hidden="true">X</span>
+        </button>
+      }
+      @case ('selectable') {
+        <div class="jui-avatar-card__check" [class.jui-avatar-card__check--checked]="checked()" aria-hidden="true">
+          @if (checked()) {
+            <span class="jui-avatar-card__check-mark" aria-hidden="true">&check;</span>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <div class="jui-avatar-card__card-name">{{ name() }}</div>
+  @if (shortName()) {
+    <div class="jui-avatar-card__card-short">{{ shortName() }}</div>
+  }
+  @if (displayTags().length) {
+    <div class="jui-avatar-card__card-tags">
+      @for (tag of displayTags(); track tag) {
+        <span class="jui-avatar-card__tag">{{ tag }}</span>
+      }
+      @if (extraTagCount() > 0) {
+        <span class="jui-avatar-card__tag jui-avatar-card__tag--more">+{{ extraTagCount() }}</span>
+      }
+    </div>
+  }
+</div>

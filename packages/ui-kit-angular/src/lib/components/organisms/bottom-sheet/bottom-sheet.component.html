@@ -1,0 +1,36 @@
+@if (open()) {
+  <!-- Backdrop: pointer-only by design, the keyboard closes the sheet with Escape. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+  <div class="jui-bottom-sheet__backdrop" (click)="closed.emit()"></div>
+  <div
+    class="jui-bottom-sheet__sheet"
+    [class]="'jui-bottom-sheet__sheet--' + height()"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="title() ? titleId : null"
+    [attr.aria-label]="title() ? null : ariaLabel() || null"
+  >
+    <div class="jui-bottom-sheet__handle"></div>
+    @if (title()) {
+      <div class="jui-bottom-sheet__header">
+        <span [id]="titleId" class="jui-bottom-sheet__title">{{ title() }}</span>
+        <button
+          class="jui-bottom-sheet__close"
+          (click)="closed.emit()"
+          type="button"
+          [attr.aria-label]="closeLabel() ?? labels.close"
+        >
+          <span aria-hidden="true">X</span>
+        </button>
+      </div>
+    }
+    <div class="jui-bottom-sheet__content">
+      <ng-content />
+    </div>
+    <div class="jui-bottom-sheet__footer">
+      <ng-content select="[footer]" />
+    </div>
+  </div>
+}

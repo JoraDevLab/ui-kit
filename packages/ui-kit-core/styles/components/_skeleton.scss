@@ -1,0 +1,46 @@
+@use '../layers';
+
+@layer jui.components {
+  @keyframes jui-skeleton-shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  .jui-skeleton {
+    display: block;
+    border-radius: var(--jui-r-sm);
+    background: var(--_jui-skeleton-bg);
+    background-size: 200% 100%;
+    animation: jui-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jui-skeleton {
+      animation: none;
+    }
+  }
+
+  .jui-skeleton--text {
+    height: 12px;
+    margin-bottom: 6px;
+  }
+
+  .jui-skeleton--title {
+    height: 20px;
+    margin-bottom: 8px;
+  }
+
+  .jui-skeleton--circle {
+    border-radius: 50%;
+  }
+
+  .jui-skeleton--card {
+    border-radius: var(--jui-r-lg);
+  }
+
+  .jui-skeleton--badge {
+    height: 22px;
+    border-radius: var(--jui-r-pill);
+    width: 72px;
+  }
+}

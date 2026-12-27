@@ -1,0 +1,19 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "experimentalDecorators": false,
+    "useDefineForClassFields": false,
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "paths": {
+      "@joradev/ui-kit-angular": ["../packages/ui-kit-angular/src/public-api.ts"]
+    }
+  },
+  "include": [".astro/types.d.ts", "src/**/*", "../packages/ui-kit-angular/src/**/*"],
+  "exclude": ["dist", "node_modules"],
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  }
+}

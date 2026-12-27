@@ -1,0 +1,20 @@
+<label class="jui-radio-card">
+  <input
+    type="radio"
+    class="jui-radio-card__input"
+    [attr.name]="nativeName()"
+    [attr.value]="value()"
+    [checked]="selected()"
+    [attr.checked]="selected() ? '' : null"
+    (change)="onNativeChange($event)"
+  />
+  <span class="jui-radio-card__check" aria-hidden="true">✓</span>
+  @if (icon()) {
+    <span class="jui-radio-card__icon"><jui-icon [value]="icon()" /></span>
+  }
+  <span class="jui-radio-card__title">{{ title() }}</span>
+  @if (description()) {
+    <span class="jui-radio-card__desc">{{ description() }}</span>
+  }
+  <ng-content />
+</label>

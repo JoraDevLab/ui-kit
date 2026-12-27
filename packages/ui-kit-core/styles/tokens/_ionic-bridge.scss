@@ -1,0 +1,40 @@
+/* Optional Ionic bridge: maps kit tokens onto Ionic's custom properties and text sizes. */
+
+:root {
+  --ion-font-family: var(--jui-f-body);
+
+  --ion-color-primary: var(--jui-c-brand);
+  --ion-color-primary-rgb: var(--_jui-c-brand-rgb);
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: var(--jui-c-brand-dark);
+  --ion-color-primary-tint: var(--jui-c-brand);
+
+  --ion-background-color: var(--jui-c-bg);
+  --ion-text-color: var(--jui-c-text-primary);
+  --ion-toolbar-background: var(--jui-c-surface);
+  --ion-tab-bar-background: var(--jui-c-surface);
+  --ion-item-background: var(--jui-c-card);
+  --ion-border-color: var(--jui-c-border);
+}
+
+/* Ionic sizes are fixed px: map them to the text-scale tokens. */
+ion-tab-button ion-icon  { font-size: var(--_jui-tab-icon-size, 24px); }
+/* !important: Ionic scoped CSS (.sc-ion-label-md-h, 0,1,0) beats our (0,0,2). */
+ion-tab-button ion-label { font-size: var(--jui-s-xs) !important; }
+
+ion-label h3 { font-size: var(--jui-s-base); }
+ion-label p  { font-size: var(--jui-s-sm); }
+
+ion-note { font-size: var(--jui-s-xs); }
+
+ion-segment-button { font-size: var(--jui-s-sm); }
+
+/* Fixed-height Ionic containers grow with the text. */
+html[data-text-scale="l"] {
+  ion-tab-bar { --height: 60px; }
+  ion-item    { --min-height: 52px; }
+}
+html[data-text-scale="xl"] {
+  ion-tab-bar { --height: 64px; }
+  ion-item    { --min-height: 56px; }
+}

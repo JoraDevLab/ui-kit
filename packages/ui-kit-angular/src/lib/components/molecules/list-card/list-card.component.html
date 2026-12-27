@@ -1,0 +1,43 @@
+<div class="jui-list-card__icon" [style.background]="iconBg()" [style.color]="iconColor() || null">
+  <jui-icon [value]="icon()" />
+</div>
+
+<div class="jui-list-card__body">
+  <div class="jui-list-card__top">
+    <span class="jui-list-card__name">{{ name() }}</span>
+    <span class="jui-list-card__badges">
+      @if (secondaryBadgeText()) {
+        <jui-badge [variant]="secondaryBadgeVariant()">{{ secondaryBadgeText() }}</jui-badge>
+      }
+      @if (badgeText()) {
+        <jui-badge [variant]="badgeVariant()">
+          @if (badgeIcon(); as badgeIconTpl) {
+            <ng-container *ngTemplateOutlet="badgeIconTpl" />
+          }
+          {{ badgeText() }}
+        </jui-badge>
+      }
+    </span>
+  </div>
+
+  @if (meta()) {
+    <div class="jui-list-card__meta">{{ meta() }}</div>
+  }
+
+  @if (progressValue() !== null) {
+    <div class="jui-list-card__progress">
+      <jui-progress
+        [value]="progressValue()!"
+        [label]="progressLabel()"
+        [detail]="progressDetail()"
+        [variant]="progressVariant()"
+      />
+    </div>
+  }
+</div>
+
+<div class="jui-list-card__arrow">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</div>

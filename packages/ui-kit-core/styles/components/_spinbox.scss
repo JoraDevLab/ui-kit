@@ -1,0 +1,114 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-spinbox {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--jui-c-border-med);
+    border-radius: var(--jui-r-md);
+    overflow: hidden;
+    background: var(--jui-c-card);
+  }
+
+  .jui-spinbox__btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    border: none;
+    background: var(--jui-c-brand-subtle);
+    font-size: var(--jui-s-lg);
+    font-weight: 700;
+    color: var(--jui-c-text-primary);
+    cursor: pointer;
+    transition: background var(--jui-dur-fast) var(--jui-ease-std);
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+
+    &:hover:not(:disabled) { background: var(--jui-c-brand-border); }
+    &:active:not(:disabled) { background: var(--jui-c-brand-hover); }
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  .jui-spinbox__val {
+    flex: 1;
+    min-width: 52px;
+    text-align: center;
+    font-family: var(--jui-f-display);
+    font-weight: 800;
+    font-size: var(--jui-s-xl);
+    color: var(--jui-c-text-primary);
+    padding: var(--jui-sp-2) var(--jui-sp-2);
+    background: var(--jui-c-card);
+    border: none;
+    border-left: 1px solid var(--jui-c-border);
+    border-right: 1px solid var(--jui-c-border);
+    outline: none;
+
+    // No native spinner arrows.
+    appearance: textfield;
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      // stylelint-disable-next-line property-no-vendor-prefix -- inside a WebKit-only pseudo-element; autoprefixer does not touch it
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &:focus {
+      background: var(--jui-c-brand-subtle);
+      color: var(--jui-c-brand-text);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  .jui-spinbox--sm .jui-spinbox__btn {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: var(--jui-s-base);
+  }
+
+  .jui-spinbox--sm .jui-spinbox__val {
+    font-size: var(--jui-s-base);
+    font-weight: 700;
+    min-width: 36px;
+    padding: var(--jui-sp-1) var(--jui-sp-1);
+  }
+
+  .jui-spinbox--lg .jui-spinbox__btn {
+    min-width: 56px;
+    min-height: 56px;
+    font-size: var(--jui-s-xl);
+  }
+
+  .jui-spinbox--lg .jui-spinbox__val {
+    font-size: var(--jui-s-3xl);
+    min-width: 72px;
+  }
+
+  /* A number input is ~168px wide by default: two lg spinboxes overflow a phone row. */
+  @media (max-width: 767px) {
+    .jui-spinbox--lg { flex: 0 0 auto; }
+
+    .jui-spinbox--lg .jui-spinbox__btn {
+      min-width: 44px;
+      min-height: 48px;
+      font-size: var(--jui-s-lg);
+    }
+
+    .jui-spinbox--lg .jui-spinbox__val {
+      flex: 0 0 56px;
+      width: 56px;
+      min-width: 0;
+      font-size: var(--jui-s-2xl);
+    }
+  }
+}

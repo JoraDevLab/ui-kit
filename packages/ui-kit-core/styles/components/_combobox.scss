@@ -1,0 +1,187 @@
+// The list opens in the flow under the field, so a scrolling container never clips it.
+@use '../layers';
+
+$chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+$check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+
+@layer jui.components {
+  jui-combobox {
+    display: block;
+    width: 100%;
+  }
+
+  .jui-combobox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--jui-sp-1);
+  }
+
+  .jui-combobox__label {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .jui-combobox__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .jui-combobox__field {
+    background: var(--_jui-select-bg);
+    border: 1px solid var(--jui-c-border-med);
+    border-radius: var(--jui-r-md);
+    padding: 9px calc(var(--jui-sp-3) + 20px) 9px var(--jui-sp-3);
+    color: var(--jui-c-text-primary);
+    font-family: var(--jui-f-body);
+    font-size: var(--jui-s-sm);
+    outline: none;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    cursor: pointer;
+    appearance: none;
+    box-shadow: var(--jui-shadow-sm);
+    text-overflow: ellipsis;
+    transition-property: background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+  }
+
+  .jui-combobox--open .jui-combobox__field {
+    cursor: text;
+  }
+
+  .jui-combobox__field::placeholder {
+    color: var(--jui-c-text-muted);
+    opacity: 1;
+  }
+
+  /* While open, the placeholder is the picked label: a hint of what is there now. */
+  .jui-combobox--open .jui-combobox__field::placeholder {
+    color: var(--jui-c-text-secondary);
+  }
+
+  .jui-combobox__field:focus,
+  .jui-combobox--open .jui-combobox__field {
+    border-color: var(--jui-c-brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--jui-c-primary) 12%, transparent);
+  }
+
+  .jui-combobox__field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .jui-combobox__field[aria-invalid='true'] {
+    border-color: var(--jui-c-danger);
+    background: var(--jui-c-danger-bg);
+  }
+
+  /* The prefix of the picked option sits over the field's left padding. */
+  .jui-combobox--has-prefix .jui-combobox__field {
+    padding-left: calc(var(--jui-sp-3) + 24px + var(--jui-sp-2));
+  }
+
+  .jui-combobox__control > .jui-combobox__prefix {
+    position: absolute;
+    left: var(--jui-sp-3);
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .jui-combobox__prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: 24px;
+    line-height: 1;
+  }
+
+  .jui-combobox__chevron {
+    position: absolute;
+    right: var(--jui-sp-3);
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    background: var(--jui-c-text-muted);
+    mask: $chevron center / contain no-repeat;
+    pointer-events: none;
+    transition: transform var(--jui-dur-std) var(--jui-ease-std);
+  }
+
+  .jui-combobox--open .jui-combobox__chevron {
+    transform: rotate(180deg);
+  }
+
+  .jui-combobox__list {
+    position: relative; /* offsetTop of the options is measured from the list */
+    list-style: none;
+    margin: 0;
+    padding: var(--jui-sp-1);
+    max-height: 280px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--_jui-select-bg);
+    border: 1px solid var(--jui-c-border-med);
+    border-radius: var(--jui-r-md);
+    box-shadow: var(--jui-shadow-md);
+    scroll-padding-block: var(--jui-sp-1);
+  }
+
+  .jui-combobox__list:empty {
+    display: none;
+  }
+
+  .jui-combobox__option {
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    min-height: 40px;
+    padding: var(--jui-sp-2) var(--jui-sp-3);
+    border-radius: var(--jui-r-sm);
+    color: var(--jui-c-text-primary);
+    font-family: var(--jui-f-body);
+    font-size: var(--jui-s-sm);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .jui-combobox__option--active {
+    background: color-mix(in srgb, var(--jui-c-primary) 12%, transparent);
+  }
+
+  .jui-combobox__option[aria-selected='true'] {
+    font-weight: 600;
+  }
+
+  .jui-combobox__option-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .jui-combobox__check {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background: var(--jui-c-brand);
+    mask: $check center / contain no-repeat;
+  }
+
+  .jui-combobox__empty {
+    padding: var(--jui-sp-3);
+    border: 1px dashed var(--jui-c-border-med);
+    border-radius: var(--jui-r-md);
+    color: var(--jui-c-text-muted);
+    font-size: var(--jui-s-sm);
+    text-align: center;
+  }
+}

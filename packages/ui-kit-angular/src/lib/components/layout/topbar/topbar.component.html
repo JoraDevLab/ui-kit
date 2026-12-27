@@ -1,0 +1,15 @@
+<div class="jui-topbar__left">
+  <ng-content select="[leading]" />
+  <div class="jui-topbar__text">
+    @if (title()) {
+      <div class="jui-topbar__title">{{ title() }}</div>
+    }
+    @if (subtitle()) {
+      <div class="jui-topbar__subtitle">{{ subtitle() }}</div>
+    }
+  </div>
+</div>
+<div class="jui-topbar__actions">
+  <ng-content select="[actions]" />
+  <ng-content />
+</div>

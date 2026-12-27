@@ -1,0 +1,42 @@
+@if (open()) {
+  <!-- Backdrop: pointer-only by design, the keyboard closes the modal with Escape. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+  <div class="jui-modal-backdrop" (click)="closed.emit()">
+    <!-- Only stops the click from reaching the backdrop. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
+    <div
+      class="jui-modal"
+      [class]="'jui-modal--' + size()"
+      (click)="$event.stopPropagation()"
+      cdkTrapFocus
+      [cdkTrapFocusAutoCapture]="true"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="title() ? titleId : null"
+      [attr.aria-describedby]="description() ? descId : null"
+    >
+      <div class="jui-modal__header">
+        @if (title()) {
+          <div [id]="titleId" class="jui-modal__title">{{ title() }}</div>
+        }
+        <button
+          class="jui-modal__close"
+          (click)="closed.emit()"
+          type="button"
+          [attr.aria-label]="closeLabel() ?? labels.close"
+        >
+          <span aria-hidden="true">X</span>
+        </button>
+      </div>
+      @if (description()) {
+        <div [id]="descId" class="jui-modal__desc">{{ description() }}</div>
+      }
+      <div class="jui-modal__body">
+        <ng-content />
+      </div>
+      <div class="jui-modal__footer">
+        <ng-content select="[footer]" />
+      </div>
+    </div>
+  </div>
+}

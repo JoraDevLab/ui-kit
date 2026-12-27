@@ -1,0 +1,189 @@
+---
+/** Home hero with a bench of plain .jui-* markup; its theme controls recolour the whole site. */
+import { facts, THEME_AXES } from './facts';
+
+interface Props {
+  githubHref: string | undefined;
+}
+const { githubHref } = Astro.props;
+
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+---
+
+<section class="home-hero fx-stage" aria-labelledby="home-h1">
+  <div class="fx-aurora fx-aurora--drift" aria-hidden="true"></div>
+  <div class="fx-grid fx-grid--dots home-hero__dots" aria-hidden="true"></div>
+  <div class="home-wrap home-hero__grid">
+    <div class="home-hero__text">
+      <p class="home-version">
+        {facts.prerelease && <span class="jui-badge jui-badge--warning">{facts.prerelease}</span>}
+        <code>v{facts.version}</code>
+        <span>{facts.license} license</span>
+      </p>
+      <div class="home-hero__title">
+        <h1 id="home-h1">JoraDev&nbsp;UI</h1>
+        <p class="home-tagline">
+          <span>Framework-agnostic UI&nbsp;kit.</span>
+          <span>Angular components on&nbsp;top.</span>
+        </p>
+      </div>
+      <p class="home-lead">
+        JoraDev UI is a small, token-driven UI kit. <code>@joradev/ui-kit-core</code> ships design
+        tokens and <code>.jui-*</code> classes for plain HTML, Astro or any framework;{' '}
+        <code>@joradev/ui-kit-angular</code> adds {facts.components} standalone Angular components
+        on the same classes.
+      </p>
+      <div class="home-actions">
+        <a class="jui-btn jui-btn--hero jui-btn--lg fx-shine" href="/guides/getting-started/">Get started</a>
+        <a class="jui-btn jui-btn--secondary jui-btn--lg" href="/components/">Browse components</a>
+        {
+          githubHref && (
+            <a class="jui-btn jui-btn--ghost home-gh" href={githubHref}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3" />
+              </svg>
+              GitHub
+            </a>
+          )
+        }
+      </div>
+      <div class="home-cmd home-hero__cmd">
+        <code>npm install <span class="home-pkg">@joradev/ui-kit-core</span></code>
+        <button
+          type="button"
+          class="jui-btn jui-btn--ghost jui-btn--sm home-copy"
+          data-copy="npm install @joradev/ui-kit-core"
+          aria-label="Copy install command"><span data-copy-label>Copy</span></button
+        >
+      </div>
+    </div>
+
+    <div class="home-bench" role="region" aria-label="Live components. The theme controls recolour them and the whole page">
+      <div class="fx-halo" aria-hidden="true"></div>
+      <div class="home-bench__bar">
+        <p class="home-bench__hint">Every component below is live kit CSS. Change the theme:</p>
+        <div class="jui-theme-controls home-controls">
+          <div class="jui-theme-controls__group" role="group" aria-label="Mode">
+            <span class="jui-theme-controls__label">Mode</span>
+            <div class="jui-theme-controls__mode">
+              <button type="button" class="jui-theme-controls__btn" aria-pressed="false" data-jui-theme="mode" value="light">
+                <span class="jui-icon" aria-hidden="true"><span class="jui-icon__glyph jui-icon__glyph--text">☀️</span></span> Light
+              </button>
+              <button type="button" class="jui-theme-controls__btn" aria-pressed="false" data-jui-theme="mode" value="dark">
+                <span class="jui-icon" aria-hidden="true"><span class="jui-icon__glyph jui-icon__glyph--text">🌙</span></span> Dark
+              </button>
+            </div>
+          </div>
+          <div class="jui-theme-controls__group" role="group" aria-label="Palette">
+            <span class="jui-theme-controls__label">Palette</span>
+            {
+              THEME_AXES.palette.map((palette) => (
+                <button
+                  type="button"
+                  class="jui-theme-controls__swatch"
+                  data-palette={palette}
+                  title={cap(palette)}
+                  aria-label={`${cap(palette)} palette`}
+                  aria-pressed="false"
+                  data-jui-theme="palette"
+                  value={palette}
+                />
+              ))
+            }
+          </div>
+          <div class="jui-theme-controls__group" role="group" aria-label="Variant">
+            <span class="jui-theme-controls__label">Variant</span>
+            {
+              THEME_AXES.variant.map((variant) => (
+                <button type="button" class="jui-theme-controls__btn" aria-pressed="false" data-jui-theme="variant" value={variant}>
+                  {cap(variant)}
+                </button>
+              ))
+            }
+          </div>
+          <div class="jui-theme-controls__group" role="group" aria-label="Contrast">
+            <span class="jui-theme-controls__label">Contrast</span>
+            <button type="button" class="jui-theme-controls__btn" aria-pressed="false" data-jui-theme="contrast" value="high">High</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-bench__grid">
+        <div class="jui-card home-project">
+          <div class="home-row home-row--between">
+            <p class="home-card-title">New project</p>
+            <span class="jui-badge jui-badge--brand"><span class="jui-badge__dot"></span>Draft</span>
+          </div>
+          <div class="jui-stepper" aria-label="Setup steps">
+            <div class="jui-stepper__step jui-stepper__step--done"><div class="jui-stepper__circle">✓</div><div class="jui-stepper__label">Details</div></div>
+            <div class="jui-stepper__line jui-stepper__line--done"></div>
+            <div class="jui-stepper__step jui-stepper__step--active"><div class="jui-stepper__circle">2</div><div class="jui-stepper__label">Theme</div></div>
+            <div class="jui-stepper__line jui-stepper__line--active"></div>
+            <div class="jui-stepper__step"><div class="jui-stepper__circle">3</div><div class="jui-stepper__label">Invite</div></div>
+          </div>
+          <div class="jui-input">
+            <label class="jui-input__label" for="home-project-name">Project name</label>
+            <div class="jui-input__row"><input class="jui-input__field" id="home-project-name" type="text" value="Atlas" /></div>
+          </div>
+          <div class="jui-chip-group" role="group" aria-label="Tags">
+            <button type="button" class="jui-chip" aria-pressed="false">Design</button>
+            <button type="button" class="jui-chip jui-chip--active" aria-pressed="true">Frontend</button>
+            <button type="button" class="jui-chip" aria-pressed="false">QA</button>
+          </div>
+          <div class="home-row">
+            <button type="button" class="jui-btn jui-btn--hero jui-btn--sm" data-jui-open="home-dialog">Create project</button>
+            <button type="button" class="jui-btn jui-btn--secondary jui-btn--sm">Save draft</button>
+          </div>
+        </div>
+
+        <div class="home-side">
+          <div class="jui-stat-card jui-stat-card--tinted">
+            <div class="jui-stat-card__label">Tasks done</div>
+            <div class="jui-stat-card__value">128</div>
+            <div class="jui-stat-card__sub"><span class="jui-stat-card__delta jui-stat-card__delta--up">+12</span> this week</div>
+          </div>
+          <div class="jui-card jui-card--sm home-stack">
+            <div class="jui-progress">
+              <div class="jui-progress__header"><span>Sprint 14</span><span>72%</span></div>
+              <div class="jui-progress__track" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Sprint 14">
+                <div class="jui-progress__fill jui-progress__fill--hero" style="width: 72%"></div>
+              </div>
+            </div>
+            <label class="jui-toggle">
+              <input type="checkbox" role="switch" class="jui-toggle__input" checked />
+              <span class="jui-toggle__track" aria-hidden="true"><span class="jui-toggle__thumb"></span></span>
+              <span class="jui-toggle__text"><span class="jui-toggle__label">Email updates</span></span>
+            </label>
+            <label class="jui-checkbox">
+              <input type="checkbox" class="jui-checkbox__input" />
+              <span class="jui-checkbox__box" aria-hidden="true">✓</span>
+              <span class="jui-checkbox__label">Make public</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="jui-toast jui-toast--success home-toast">
+          <div class="jui-toast__icon" aria-hidden="true"><span class="jui-icon"><span class="jui-icon__glyph jui-icon__glyph--text">✅</span></span></div>
+          <div class="jui-toast__body">
+            <div class="jui-toast__title">Theme saved</div>
+            <div class="jui-toast__desc">Four attributes on &lt;html&gt;, nothing rebuilt.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="jui-modal" id="home-dialog" aria-labelledby="home-dialog-title">
+  <div class="jui-modal__header">
+    <div class="jui-modal__title" id="home-dialog-title">Create “Atlas”?</div>
+    <button type="button" class="jui-modal__close" aria-label="Close" data-jui-close><span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="jui-modal__body">
+    <p>This dialog is a native &lt;dialog&gt; with .jui-modal classes, opened by the optional jui.js. No framework involved.</p>
+  </div>
+  <div class="jui-modal__footer">
+    <button type="button" class="jui-btn jui-btn--ghost" data-jui-close>Cancel</button>
+    <button type="button" class="jui-btn jui-btn--hero" data-jui-close value="create">Create project</button>
+  </div>
+</dialog>

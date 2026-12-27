@@ -1,0 +1,75 @@
+// `.jui-toast-stack`: the plain-markup container; jui.js makes it a popover, above a modal <dialog>.
+@use '../layers';
+
+@layer jui.components {
+  .jui-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--jui-sp-3);
+    padding: var(--jui-sp-3) var(--jui-sp-4);
+    border-radius: var(--jui-r-md);
+    border-left: 3px solid;
+    -webkit-backdrop-filter: var(--jui-glass-blur-sm);
+    backdrop-filter: var(--jui-glass-blur-sm);
+    box-shadow: var(--jui-shadow-md);
+  }
+
+  .jui-toast--success {
+    border-color: var(--jui-c-success);
+    background: var(--jui-c-success-bg);
+  }
+
+  .jui-toast--warning {
+    border-color: var(--jui-c-warning);
+    background: var(--jui-c-warning-bg);
+  }
+
+  .jui-toast--error {
+    border-color: var(--jui-c-danger);
+    background: var(--jui-c-danger-bg);
+  }
+
+  .jui-toast--info {
+    border-color: var(--jui-c-info);
+    background: var(--jui-c-info-bg);
+  }
+
+  .jui-toast__icon {
+    font-size: var(--jui-s-md);
+    flex-shrink: 0;
+  }
+
+  .jui-toast__body {
+    min-width: 0;
+  }
+
+  .jui-toast__title {
+    font-size: var(--jui-s-sm);
+    font-weight: 600;
+  }
+
+  .jui-toast__desc {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-secondary);
+    margin-top: 2px;
+  }
+
+  .jui-toast-stack {
+    // Undo the UA [popover] box: no border, padding, background or centring margin.
+    position: fixed;
+    inset: auto auto var(--jui-sp-5) 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: var(--jui-sp-2);
+    width: min(420px, calc(100% - 2 * var(--jui-sp-4)));
+    z-index: 9999;
+    pointer-events: none;
+  }
+}

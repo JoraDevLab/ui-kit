@@ -1,0 +1,74 @@
+@use '../layers';
+
+@layer jui.components {
+  // The lowest opacity keeps the overtime digits at WCAG AA contrast (3:1 for large text).
+  @keyframes jui-timer-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.75; }
+  }
+
+  .jui-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    position: relative;
+  }
+
+  .jui-timer__digits {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .jui-timer__digit {
+    font-family: var(--jui-f-mono);
+    font-weight: 700;
+    font-size: var(--jui-s-3xl);
+    line-height: 1;
+    padding: var(--jui-sp-2);
+    background: var(--jui-c-card);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-sm);
+    min-width: 44px;
+    text-align: center;
+    color: var(--jui-c-text-primary);
+    box-shadow: var(--jui-shadow-sm);
+    transition: color var(--jui-dur-std) var(--jui-ease-std);
+  }
+
+  .jui-timer__sep {
+    font-family: var(--jui-f-mono);
+    font-weight: 700;
+    font-size: var(--jui-s-3xl);
+    color: var(--jui-c-text-muted);
+    padding: 0 2px;
+  }
+
+  .jui-timer--running .jui-timer__digit { color: var(--jui-c-success-text); }
+  .jui-timer--paused .jui-timer__digit { color: var(--jui-c-warning-text); }
+  .jui-timer--overtime .jui-timer__digit {
+    color: var(--jui-c-danger-text);
+    animation: jui-timer-pulse 1s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jui-timer--overtime .jui-timer__digit {
+      animation: none;
+    }
+  }
+
+  .jui-timer--lg .jui-timer__digit {
+    font-size: var(--jui-s-4xl);
+    min-width: 56px;
+    padding: var(--jui-sp-3);
+  }
+
+  .jui-timer__caption {
+    font-size: var(--jui-s-xs);
+    font-family: var(--jui-f-mono);
+    color: var(--jui-c-text-muted);
+    text-align: center;
+  }
+}

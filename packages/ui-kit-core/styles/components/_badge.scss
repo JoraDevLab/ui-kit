@@ -1,0 +1,65 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--jui-s-xs);
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--jui-r-pill);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .jui-badge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .jui-badge--success {
+    background: var(--jui-c-success-bg);
+    color: var(--jui-c-success-text);
+    border: 1px solid color-mix(in srgb, var(--jui-c-success) 30%, transparent);
+  }
+
+  .jui-badge--warning {
+    background: var(--jui-c-warning-bg);
+    color: var(--jui-c-warning-text);
+    border: 1px solid color-mix(in srgb, var(--jui-c-warning) 30%, transparent);
+  }
+
+  .jui-badge--danger {
+    background: var(--jui-c-danger-bg);
+    color: var(--jui-c-danger-text);
+    border: 1px solid color-mix(in srgb, var(--jui-c-danger) 30%, transparent);
+  }
+
+  .jui-badge--info {
+    background: var(--jui-c-info-bg);
+    color: var(--jui-c-info-text);
+    border: 1px solid color-mix(in srgb, var(--jui-c-info) 30%, transparent);
+  }
+
+  .jui-badge--brand {
+    background: var(--jui-c-brand-subtle);
+    color: var(--jui-c-brand-text);
+    border: 1px solid var(--jui-c-brand-border);
+  }
+
+  .jui-badge--hero {
+    background: var(--jui-g-hero);
+    color: var(--jui-c-text-on-hero);
+    border: none;
+  }
+
+  .jui-badge--neutral {
+    background: var(--jui-c-brand-subtle);
+    color: var(--jui-c-text-muted);
+    border: 1px solid var(--jui-c-border-med);
+  }
+}

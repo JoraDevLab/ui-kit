@@ -1,0 +1,108 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-stat-card {
+    display: block;
+    background: var(--jui-c-card);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-lg);
+    padding: var(--jui-sp-4) var(--jui-sp-5);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--jui-shadow-sm);
+  }
+
+  .jui-stat-card--hero {
+    background: var(--jui-g-hero);
+    border: none;
+    color: var(--jui-c-text-on-hero);
+    box-shadow: var(--jui-glow-hero-themed);
+  }
+
+  .jui-stat-card--tinted {
+    background: var(--_jui-g-primary-soft);
+    border-color: var(--jui-c-brand-border);
+  }
+
+  .jui-stat-card__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--jui-r-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    margin-bottom: var(--jui-sp-3);
+    background: var(--jui-c-brand-subtle);
+    color: var(--jui-c-brand-glyph);
+    --jui-icon-size: 16px;
+  }
+
+  .jui-stat-card--hero .jui-stat-card__icon {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- overlay on the hero gradient, no matching token
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--jui-c-text-on-hero);
+  }
+
+  .jui-stat-card__label {
+    /* Capped at 14px so the label does not wrap in a narrow two-column grid at L/XL. */
+    font-size: clamp(10px, var(--jui-s-xs), 14px);
+    color: var(--jui-c-text-muted);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: var(--jui-sp-2);
+  }
+
+  .jui-stat-card--hero .jui-stat-card__label {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- overlay on the hero gradient, no matching token
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .jui-stat-card__value {
+    font-family: var(--jui-f-display);
+    font-size: var(--jui-s-3xl);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--jui-c-text-primary);
+  }
+
+  .jui-stat-card__value--gradient {
+    background: var(--jui-g-hero);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .jui-stat-card--hero .jui-stat-card__value {
+    color: var(--jui-c-text-on-hero);
+    -webkit-text-fill-color: var(--jui-c-text-on-hero);
+  }
+
+  .jui-stat-card__sub {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-muted);
+    margin-top: var(--jui-sp-2);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .jui-stat-card--hero .jui-stat-card__sub {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- overlay on the hero gradient, no matching token
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .jui-stat-card__delta {
+    font-size: var(--jui-s-xs);
+    font-weight: 700;
+  }
+
+  .jui-stat-card__delta--up { color: var(--jui-c-success-text); }
+  .jui-stat-card__delta--down { color: var(--jui-c-danger-text); }
+
+  .jui-stat-card--hero .jui-stat-card__delta--up {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- overlay on the hero gradient, no matching token
+    color: rgba(255, 255, 255, 0.92);
+  }
+}

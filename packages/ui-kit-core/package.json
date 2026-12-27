@@ -1,0 +1,92 @@
+{
+  "name": "@joradev/ui-kit-core",
+  "version": "0.1.0-alpha.2",
+  "description": "Framework-free design tokens, themes and .jui-* component CSS: SCSS sources, compiled CSS, and a tiny optional jui.js.",
+  "keywords": [
+    "css",
+    "scss",
+    "design-tokens",
+    "design-system",
+    "themes",
+    "ui-kit"
+  ],
+  "author": "dyadyaJora <idyadyajora@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://ui-kit.jora.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoraDevLab/ui-kit.git",
+    "directory": "packages/ui-kit-core"
+  },
+  "bugs": {
+    "url": "https://github.com/JoraDevLab/ui-kit/issues"
+  },
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "sass": ">=1.71.0"
+  },
+  "peerDependenciesMeta": {
+    "sass": {
+      "optional": true
+    }
+  },
+  "files": [
+    "styles",
+    "css",
+    "js",
+    "snippets",
+    "tokens.json",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.scss",
+    "**/*.css",
+    "./js/jui.js",
+    "./js/jui.min.js"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./styles": {
+      "sass": "./styles/_index.scss",
+      "default": "./styles/_index.scss"
+    },
+    "./styles/*": {
+      "sass": "./styles/*",
+      "default": "./styles/*"
+    },
+    "./css/*": "./css/*",
+    "./jui.js": {
+      "types": "./js/jui.d.ts",
+      "default": "./js/jui.js"
+    },
+    "./jui.min.js": {
+      "types": "./js/jui.d.ts",
+      "default": "./js/jui.min.js"
+    },
+    "./snippets/*": "./snippets/*",
+    "./tokens.json": "./tokens.json"
+  },
+  "style": "./css/all.css",
+  "unpkg": "./css/all.min.css",
+  "jsdelivr": "./css/all.min.css",
+  "browserslist": [
+    "Chrome >=111",
+    "Firefox >=121",
+    "Edge >=111",
+    "Safari >=16.2",
+    "iOS >=16.2"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:css": "node scripts/build-css.mjs",
+    "build:js": "node scripts/build-js.mjs",
+    "prepack": "node scripts/build.mjs && node -e \"require('fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
+    "prepublishOnly": "node ../../scripts/refuse-folder-publish.mjs",
+    "test": "npm run lint:css && playwright test",
+    "test:update": "cross-env TOKENS_ACCEPT=1 playwright test",
+    "lint:css": "stylelint \"styles/**/*.scss\""
+  }
+}

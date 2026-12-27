@@ -1,0 +1,13 @@
+# LF in the working tree on every OS: Prettier requires it.
+* text=auto eol=lf
+
+# Screenshot baselines and other binaries: never touch line endings, no text diffs.
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# Screenshot baselines are stored in Git LFS (git-lfs must be installed before cloning).
+packages/ui-kit-angular/e2e/__screenshots__/**/*.png filter=lfs diff=lfs merge=lfs -text

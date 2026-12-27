@@ -1,0 +1,105 @@
+---
+title: JuiTextScaleService
+description: A saved text size preference with four steps, applied to every component through the type scale tokens.
+---
+
+{/* covers: JuiTextScaleService */}
+
+`JuiTextScaleService` lets users pick the size of the app's text. Text size is an
+accessibility setting, independent of the theme, so it is separate from
+[`JuiThemeService`](/guides/theme-service/).
+
+The service writes `data-text-scale` on `<html>`. The attribute selects a set of
+`--jui-s-*` tokens, and components size their text from those tokens.
+
+## API
+
+| Member | Type | Description |
+| ------ | ---- | ----------- |
+| `scale` | `WritableSignal<JuiTextScale>` | The current step, `'m'` until something is saved |
+| `setScale(scale)` | `(scale: JuiTextScale) => void` | Sets the step, writes the attribute and saves it |
+
+Use `setScale()`. Writing to the `scale` signal changes neither the page nor the storage.
+
+### `JuiTextScale`
+
+`'s' | 'm' | 'l' | 'xl'`, from smallest to largest.
+
+## The ramps
+
+| Token | `s` | `m` | `l` | `xl` |
+| ----- | --- | --- | --- | ---- |
+| `--jui-s-xs` | 10px | 14px | 16px | 18px |
+| `--jui-s-sm` | 12px | 15px | 17px | 19px |
+| `--jui-s-base` | 14px | 16px | 18px | 20px |
+| `--jui-s-md` | 16px | 18px | 20px | 23px |
+| `--jui-s-lg` | 18px | 21px | 24px | 27px |
+| `--jui-s-xl` | 22px | 25px | 28px | 32px |
+| `--jui-s-2xl` | 28px | 31px | 34px | 38px |
+| `--jui-s-3xl` | 36px | 39px | 43px | 48px |
+| `--jui-s-4xl` | 52px | 54px | 58px | 64px |
+
+Your own styles follow the setting when they use these tokens instead of fixed sizes:
+
+```scss
+.task-title {
+  font-size: var(--jui-s-md);
+}
+```
+
+## Startup and storage
+
+The service reads the saved step when it is first injected and writes the attribute at once.
+It overwrites a `data-text-scale` that is already on `<html>`: without a saved value the
+attribute becomes `m`. Inject the service in the root component so the saved size applies
+at startup.
+
+The key is the [storage prefix](/guides/theme-service/#storage-keys) followed by
+`text-scale`, by default `jui-text-scale`. The
+[theme snippet](/guides/theming/#theme-before-the-first-paint) reads the same key, so the
+right size is there before the first paint.
+
+On the server the service touches neither the DOM nor storage. In a browser that blocks
+storage access it throws, like `JuiThemeService`.
+
+## A size picker
+
+```ts
+import { Component, inject } from '@angular/core';
+import { JuiRadioComponent, JuiRadioGroupComponent, JuiTextScale, JuiTextScaleService } from '@joradev/ui-kit-angular';
+
+@Component({
+  selector: 'app-text-size',
+  imports: [JuiRadioComponent, JuiRadioGroupComponent],
+  template: `
+    <jui-radio-group aria-label="Text size">
+      @for (option of options; track option.value) {
+        <jui-radio
+          [value]="option.value"
+          [label]="option.label"
+          [active]="textScale.scale() === option.value"
+          (selected)="pick(option.value)"
+        />
+      }
+    </jui-radio-group>
+  `,
+})
+export class TextSizeComponent {
+  protected readonly textScale = inject(JuiTextScaleService);
+  protected readonly options: { value: JuiTextScale; label: string }[] = [
+    { value: 's', label: 'Small' },
+    { value: 'm', label: 'Default' },
+    { value: 'l', label: 'Large' },
+    { value: 'xl', label: 'Extra large' },
+  ];
+
+  protected pick(scale: JuiTextScale): void {
+    this.textScale.setScale(scale);
+  }
+}
+```
+
+## Layout at large sizes
+
+Test your screens at `xl`. Containers with a fixed height are the usual problem: prefer
+`min-height`, and let rows wrap.

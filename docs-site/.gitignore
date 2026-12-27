@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.playwright-mcp/
+
+# Component pages, generated from the kit sources by scripts/component-docs.mjs
+src/content/docs/components/*.mdx
+!src/content/docs/components/index.mdx

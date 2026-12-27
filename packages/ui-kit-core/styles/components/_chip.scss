@@ -1,0 +1,49 @@
+@use '../layers';
+@use '../fill';
+@use '../pointer';
+
+@layer jui.components {
+  .jui-chip {
+    /* Native <button> defaults, so every host renders the same box. */
+    appearance: none;
+    margin: 0;
+    font: inherit;
+    text-align: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    padding: 6px var(--jui-sp-3);
+    border-radius: var(--jui-r-pill);
+    font-size: var(--jui-s-xs);
+    font-weight: 600;
+    border: 1px solid var(--jui-c-border-med);
+    background: var(--jui-c-card);
+    color: var(--jui-c-text-secondary);
+    cursor: pointer;
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    min-height: 32px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @include pointer.hover {
+    .jui-chip:hover {
+      border-color: var(--jui-c-brand-border);
+      background: var(--jui-c-brand-subtle);
+    }
+  }
+
+  .jui-chip:focus-visible {
+    outline: 2px solid var(--jui-c-brand);
+    outline-offset: 2px;
+  }
+
+  /* Doubled class: an active chip keeps its fill under :hover. */
+  .jui-chip.jui-chip--active {
+    @include fill.gradient(var(--jui-g-hero));
+    color: var(--jui-c-text-on-hero);
+    border-color: transparent;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--jui-c-hero) 30%, transparent);
+  }
+}

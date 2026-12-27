@@ -1,0 +1,69 @@
+// Angular: a button, `__body` and `--open`, animated height. Plain markup: <details>, no animation.
+@use '../layers';
+
+@layer jui.components {
+  .jui-expandable {
+    display: block;
+  }
+
+  .jui-expandable__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--jui-sp-3) var(--jui-sp-4);
+    background: var(--jui-c-surface-elevated);
+    border: 1px solid var(--jui-c-border);
+    border-radius: var(--jui-r-md);
+    cursor: pointer;
+    transition: background var(--jui-dur-fast) var(--jui-ease-std);
+
+    &:hover {
+      background: var(--jui-c-surface-hover);
+    }
+  }
+
+  // <summary>: display:flex already drops the list-item marker; Safari needs this too.
+  summary.jui-expandable__trigger {
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+  }
+
+  .jui-expandable__label {
+    font-size: var(--jui-s-base);
+    font-weight: 600;
+    color: var(--jui-c-text-primary);
+  }
+
+  .jui-expandable__chevron {
+    font-size: var(--jui-s-sm);
+    color: var(--jui-c-text-secondary);
+    transition: transform var(--jui-dur-std) var(--jui-ease-std);
+  }
+
+  .jui-expandable--open > .jui-expandable__trigger > .jui-expandable__chevron,
+  .jui-expandable[open] > .jui-expandable__trigger > .jui-expandable__chevron {
+    transform: rotate(90deg);
+  }
+
+  .jui-expandable__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--jui-dur-std) var(--jui-ease-std);
+  }
+
+  .jui-expandable--open > .jui-expandable__body {
+    grid-template-rows: 1fr;
+  }
+
+  .jui-expandable__content {
+    overflow: hidden;
+    padding: 0 var(--jui-sp-1);
+  }
+
+  .jui-expandable--open > .jui-expandable__body > .jui-expandable__content,
+  .jui-expandable[open] > .jui-expandable__content {
+    padding-top: var(--jui-sp-3);
+  }
+}

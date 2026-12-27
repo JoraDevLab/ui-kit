@@ -1,0 +1,53 @@
+// Callout for markdown renderers; no Angular component.
+@use '../layers';
+
+@layer jui.components {
+  .jui-admonition {
+    --_jui-admonition-c: var(--jui-c-info);
+    --_jui-admonition-text: var(--jui-c-info-text);
+    --_jui-admonition-bg: var(--jui-c-info-bg);
+
+    display: block;
+    color: var(--jui-c-text-primary);
+    background: var(--_jui-admonition-bg);
+    border: 1px solid color-mix(in srgb, var(--_jui-admonition-c) 30%, transparent);
+    border-inline-start: 3px solid var(--_jui-admonition-c);
+    border-radius: var(--jui-r-md);
+    padding: var(--jui-sp-3) var(--jui-sp-4);
+  }
+
+  .jui-admonition--tip {
+    --_jui-admonition-c: var(--jui-c-success);
+    --_jui-admonition-text: var(--jui-c-success-text);
+    --_jui-admonition-bg: var(--jui-c-success-bg);
+  }
+
+  .jui-admonition--caution {
+    --_jui-admonition-c: var(--jui-c-warning);
+    --_jui-admonition-text: var(--jui-c-warning-text);
+    --_jui-admonition-bg: var(--jui-c-warning-bg);
+  }
+
+  .jui-admonition--danger {
+    --_jui-admonition-c: var(--jui-c-danger);
+    --_jui-admonition-text: var(--jui-c-danger-text);
+    --_jui-admonition-bg: var(--jui-c-danger-bg);
+  }
+
+  .jui-admonition__title {
+    color: var(--_jui-admonition-text);
+    font-family: var(--jui-f-display);
+    font-size: 0.875em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+
+  .jui-admonition__body {
+    margin-block-start: var(--jui-sp-1);
+  }
+
+  .jui-admonition__body > * + * {
+    margin-block-start: 0.6em;
+  }
+}

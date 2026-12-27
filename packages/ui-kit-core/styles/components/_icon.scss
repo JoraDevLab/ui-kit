@@ -1,0 +1,54 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--jui-icon-size, 1em);
+    block-size: var(--jui-icon-size, 1em);
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .jui-icon__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Monochrome: the artwork is a mask, the colour is the surrounding text colour. */
+  .jui-icon__glyph--mask {
+    background-color: currentColor;
+    -webkit-mask: var(--jui-icon-src) center / contain no-repeat;
+    mask: var(--jui-icon-src) center / contain no-repeat;
+  }
+
+  .jui-icon__glyph--svg svg,
+  svg.jui-icon__glyph--svg {
+    inline-size: 100%;
+    block-size: 100%;
+    fill: currentColor;
+  }
+
+  /* Full-colour artwork by URL: sized by the box, not painted with currentColor. */
+  .jui-icon__glyph--image {
+    object-fit: contain;
+  }
+
+  /* Text glyphs follow the font size; the box grows with a colour emoji wider than 1em. */
+  .jui-icon:has(> .jui-icon__glyph--text) {
+    inline-size: auto;
+    min-inline-size: var(--jui-icon-size, 1em);
+  }
+
+  .jui-icon__glyph--text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: auto;
+    font-size: inherit;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}

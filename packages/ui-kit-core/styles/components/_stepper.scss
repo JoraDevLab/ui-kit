@@ -1,0 +1,74 @@
+@use '../layers';
+@use '../fill';
+
+@layer jui.components {
+  .jui-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: var(--jui-sp-4) var(--jui-sp-1);
+  }
+
+  .jui-stepper__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--jui-sp-2);
+    position: relative;
+    z-index: 1;
+  }
+
+  .jui-stepper__circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--jui-f-display);
+    font-weight: 800;
+    font-size: var(--jui-s-sm);
+    border: 2px solid var(--jui-c-border-med);
+    color: var(--jui-c-text-muted);
+    background: var(--jui-c-card);
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: var(--jui-dur-slow);
+    transition-timing-function: var(--jui-ease-smooth);
+  }
+
+  .jui-stepper__step--active .jui-stepper__circle {
+    @include fill.gradient(var(--jui-g-hero));
+    border-color: transparent;
+    color: var(--jui-c-text-on-hero);
+    box-shadow: var(--jui-glow-hero-themed);
+  }
+
+  .jui-stepper__step--done .jui-stepper__circle {
+    background: var(--jui-c-success);
+    border-color: transparent;
+    color: var(--jui-c-text-on-hero);
+  }
+
+  .jui-stepper__label {
+    font-size: var(--jui-s-xs);
+    font-weight: 600;
+    color: var(--jui-c-text-muted);
+    white-space: nowrap;
+  }
+
+  .jui-stepper__step--active .jui-stepper__label { color: var(--jui-c-brand-text); }
+  .jui-stepper__step--done .jui-stepper__label { color: var(--jui-c-success-text); }
+
+  .jui-stepper__line {
+    flex: 1;
+    height: 2px;
+    background: var(--jui-c-border-med);
+    margin: 0 var(--jui-sp-2);
+    margin-bottom: var(--jui-sp-5);
+    transition: background var(--jui-dur-slow) var(--jui-ease-smooth);
+    min-width: 24px;
+  }
+
+  .jui-stepper__line--done { background: var(--jui-c-success); }
+  .jui-stepper__line--active { background: var(--jui-g-hero); }
+}

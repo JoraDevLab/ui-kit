@@ -1,0 +1,57 @@
+---
+title: Localization
+description: Translate the strings the kit ships with, for the whole app or for a single component.
+---
+
+{/* covers: JuiLabels, JUI_LABELS, JUI_DEFAULT_LABELS, provideJuiLabels */}
+
+A few strings live inside components: the accessible names of icon buttons ("Close", "Clear",
+"Edit"), the placeholder of `jui-select`, and the texts of `jui-combobox` and `jui-tag-filter`. They are English by
+default and can be replaced in two ways.
+
+## For the whole app
+
+`provideJuiLabels` takes any subset of `JuiLabels` and sets the `JUI_LABELS` token. Keys you leave out keep their current value; `JUI_DEFAULT_LABELS` holds the English defaults.
+
+```ts
+import { provideJuiLabels } from '@joradev/ui-kit-angular';
+
+bootstrapApplication(App, {
+  providers: [
+    provideJuiLabels({
+      close: 'Закрыть',
+      loading: 'Загрузка',
+      tagFilterTriggerSelected: (count) => `Теги: ${count}`,
+    }),
+  ],
+});
+```
+
+Listing it in a component's `providers` changes the labels for that component's subtree only,
+on top of whatever was provided above it.
+
+## For one component
+
+Components with a matching input take it first: `closeLabel` on `jui-modal` and
+`jui-bottom-sheet`, `incrementLabel` and `decrementLabel` on `jui-spinbox`, `clearLabel` on
+`jui-input`, `placeholder` on `jui-select`, `placeholder`, `searchPlaceholder` and `emptyText`
+on `jui-combobox`, `label` on `jui-skeleton`, and `editLabel`,
+`deleteLabel` and `removeLabel` on `jui-avatar-card`. An input always wins over the token.
+
+## Keys
+
+| Key | Used by |
+| --- | --- |
+| `decrement`, `increment` | `jui-spinbox` buttons |
+| `loading` | `jui-skeleton` |
+| `clear` | `jui-input` clear button |
+| `selectPlaceholder` | `jui-select` first option |
+| `comboboxPlaceholder`, `comboboxSearchPlaceholder`, `comboboxEmpty` | `jui-combobox` closed field, search field and no-match text |
+| `close` | `jui-modal`, `jui-bottom-sheet` close button |
+| `edit`, `delete`, `remove` | `jui-avatar-card` buttons |
+| `tagFilterTrigger`, `tagFilterTriggerSelected(count)` | `jui-tag-filter` trigger and sheet title |
+| `tagFilterSearchPlaceholder`, `tagFilterSearchLabel` | `jui-tag-filter` search field |
+| `tagFilterEmpty`, `tagFilterClearAll` | `jui-tag-filter` empty state and reset button |
+
+Other components take their text through
+inputs (`confirmLabel`, `cancelLabel`, the theme controls' `labels`) and are not part of this token.

@@ -1,0 +1,181 @@
+---
+title: Icons
+description: How to give the kit your own icon set with provideJuiIcons, the five kinds of icon value and their security rules.
+---
+
+{/* covers: provideJuiIcons, JUI_ICONS, JUI_DEFAULT_ICONS, juiIconSet, juiMask, juiSvg, juiSprite, juiImage */}
+
+The kit ships no icon dependency. Its components ask for icons by **role** ("delete",
+"back"), and your app decides what each role looks like. The
+[`jui-icon`](/components/icon/) component draws them, and you can use it for your own
+icons too.
+
+## Roles
+
+`JuiIconName` is a closed list. Until you provide a set, each role is an emoji, so no
+component renders an empty box.
+
+| Role | Default | Asked for by |
+| ---- | ------- | ------------ |
+| `success` | ✅ | toast |
+| `warning` | ⚠️ | toast |
+| `error` | ❌ | toast |
+| `info` | ℹ️ | toast |
+| `back` | ← | back button |
+| `edit` | ✏️ | avatar card |
+| `delete` | 🗑️ | avatar card |
+| `light` | ☀️ | theme controls |
+| `dark` | 🌙 | theme controls |
+
+A few glyphs inside components are fixed text and are not roles: the close "X" of the
+modal and the bottom sheet, the chevrons and the check marks.
+
+## Register a set
+
+Call `provideJuiIcons` once at bootstrap. `juiIconSet` turns a map of sources into mask
+icons, which take the colour of the surrounding text. That suits monochrome sets:
+
+```ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { juiIconSet, provideJuiIcons } from '@joradev/ui-kit-angular';
+import { arrowBackOutline, createOutline, trashOutline } from 'ionicons/icons';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideJuiIcons(
+      juiIconSet({
+        back: arrowBackOutline,
+        edit: createOutline,
+        delete: trashOutline,
+      }),
+    ),
+  ],
+});
+```
+
+Roles you leave out keep their defaults. `ionicons` is only an example: any source of SVG
+works.
+
+### Override part of the tree
+
+The set is merged onto the one from the parent injector, so a lazy route or a component can
+replace a single role:
+
+```ts
+export const routes: Routes = [
+  {
+    path: 'trash',
+    providers: [provideJuiIcons({ delete: '🔥' })],
+    loadComponent: () => import('./trash.component').then((m) => m.TrashComponent),
+  },
+];
+```
+
+Two rules follow from how injectors work:
+
+- Call `provideJuiIcons` once per `providers` array and put every role in that call. With
+  two calls in one array, the second replaces the first.
+- A CDK overlay resolves providers from the injector it was created with, so a set
+  registered on a lazy route may not reach a dialog opened from that route by an overlay
+  service.
+
+## Value kinds
+
+`JuiIconValue` is what a role or the `value` input of `jui-icon` can hold:
+
+| Value | Renders as | Colour | Use for |
+| ----- | ---------- | ------ | ------- |
+| a string | text | font colour; emoji keep their own | emoji, characters, letters |
+| `juiMask(src)` | CSS mask | `currentColor` | monochrome icons |
+| `juiSvg(source)` | inline SVG | as written in the markup | multi-colour SVG you control |
+| `juiSprite(href)` | `<svg><use href></svg>` | `currentColor` fill | symbols of an SVG sprite |
+| `juiImage(url)` | `<img>` | as in the file | raster images and brand marks |
+
+```ts
+import { juiImage, juiMask, juiSprite, juiSvg, provideJuiIcons } from '@joradev/ui-kit-angular';
+
+provideJuiIcons({
+  back: '←',
+  delete: juiMask('/assets/icons/trash.svg'),
+  success: juiSvg('<svg viewBox="0 0 24 24">…</svg>'),
+  info: juiSprite('#icon-info'),
+  error: juiImage('/assets/error.png'),
+});
+```
+
+`juiMask` and `juiIconSet` accept a data URI, raw SVG source starting with `<svg`, or a URL.
+
+## Security
+
+:::caution[Only pass trusted markup to `juiSvg`]
+`juiSvg` inserts its source into the page as markup, without sanitising it. Use it only for
+sources that are part of your application, never for content from users or an API.
+:::
+
+A plain string is always rendered as text. An icon value that arrives from a backend as a
+string therefore cannot inject HTML.
+
+## Glyphs that come from data
+
+A role is part of a component's contract. A glyph that differs from record to record is
+data: pass it through `value`.
+
+```html
+<jui-icon [value]="project.emoji" [label]="project.name" />
+```
+
+Inputs such as `icon` on [list cards](/components/list-card/) and
+[empty states](/components/empty-state/) accept the same values:
+
+```ts
+readonly icon = juiMask('/assets/icons/folder.svg');
+```
+
+```html
+<jui-empty-state [icon]="icon" title="No files" />
+```
+
+## Reference
+
+| Export | What it is |
+| ------ | ---------- |
+| `provideJuiIcons(set)` | Provider that merges `set` onto the set above it |
+| `JUI_ICONS` | Injection token holding the active set |
+| `JUI_DEFAULT_ICONS` | The emoji set used when nothing is provided |
+| `juiIconSet(sources)` | Wraps every source of a map in `juiMask` |
+| `juiMask`, `juiSvg`, `juiSprite`, `juiImage` | Build one value of the matching kind |
+
+### `JuiIconValue`
+
+```ts
+type JuiIconValue =
+  | string
+  | { kind: 'mask'; url: string }
+  | { kind: 'svg'; source: string }
+  | { kind: 'sprite'; href: string }
+  | { kind: 'image'; url: string };
+```
+
+### `JuiIconName`
+
+```ts
+type JuiIconName = 'success' | 'warning' | 'error' | 'info' | 'back' | 'edit' | 'delete' | 'light' | 'dark';
+```
+
+### `JuiIconSet`
+
+A complete set, with a value for every role: `Record<JuiIconName, JuiIconValue>`.
+
+### `JuiIconSetOverride`
+
+A partial set, the argument of `provideJuiIcons`: `Partial<JuiIconSet>`.
+
+## In tests
+
+A component under test uses the emoji defaults unless the test provides a set:
+
+```ts
+TestBed.configureTestingModule({
+  providers: [provideJuiIcons({ delete: 'x' })],
+});
+```

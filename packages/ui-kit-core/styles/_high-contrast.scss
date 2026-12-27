@@ -1,0 +1,34 @@
+@use 'theme-scope' as theme;
+
+/* High contrast: [data-contrast="high"] overrides tokens only. */
+
+@layer jui.tokens.contrast {
+  @include theme.theme($contrast: 'high') {
+    --jui-shadow-hero:       none;
+    --jui-glow-hero-themed:  none;
+    --jui-glow-hero:         none;
+    --jui-glow-support:      none;
+    --_jui-bg-radial-1:       none;
+    --_jui-bg-radial-2:       none;
+
+    --jui-c-text-secondary:  rgba(15, 13, 28, 0.85);
+    --jui-c-text-muted:      rgba(15, 13, 28, 0.72);
+
+    --jui-c-border:          rgba(0, 0, 0, 0.20);
+    --jui-c-border-med:      rgba(0, 0, 0, 0.32);
+    --jui-c-border-hover:    rgba(0, 0, 0, 0.55);
+
+    --jui-backdrop-blur:     none;
+    --jui-glass-blur-sm:     none;
+  }
+}
+
+@layer jui.tokens.contrast-mode {
+  @include theme.theme($mode: 'dark', $contrast: 'high') {
+    --jui-c-text-secondary:  rgba(255, 255, 255, 0.90);
+    --jui-c-text-muted:      rgba(255, 255, 255, 0.75);
+    --jui-c-border:          rgba(255, 255, 255, 0.26);
+    --jui-c-border-med:      rgba(255, 255, 255, 0.40);
+    --jui-c-border-hover:    rgba(255, 255, 255, 0.65);
+  }
+}

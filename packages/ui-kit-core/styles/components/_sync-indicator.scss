@@ -1,0 +1,84 @@
+@use '../layers';
+
+@layer jui.components {
+  @keyframes jui-sync-pulse-ok {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--jui-c-success) 50%, transparent); }
+    60% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--jui-c-success) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--jui-c-success) 0%, transparent); }
+  }
+
+  @keyframes jui-sync-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes jui-sync-pulse-err {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .jui-sync-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: var(--jui-s-xs);
+    font-weight: 600;
+    color: var(--jui-c-text-muted);
+    padding: 3px 8px;
+    border-radius: var(--jui-r-pill);
+    border: 1px solid transparent;
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .jui-sync-indicator__icon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: background var(--jui-dur-std) var(--jui-ease-std);
+  }
+
+  .jui-sync-indicator--synced { color: var(--jui-c-success-text); }
+  .jui-sync-indicator--synced .jui-sync-indicator__icon {
+    background: var(--jui-c-success);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--jui-c-success) 50%, transparent);
+    animation: jui-sync-pulse-ok 2.5s ease-out infinite;
+  }
+
+  .jui-sync-indicator--local { color: var(--jui-c-warning-text); }
+  .jui-sync-indicator--local .jui-sync-indicator__icon { background: var(--jui-c-warning); }
+
+  .jui-sync-indicator--syncing { color: var(--jui-c-info-text); }
+  .jui-sync-indicator--syncing .jui-sync-indicator__icon {
+    background: transparent;
+    border: 2px solid var(--jui-c-info);
+    border-top-color: transparent;
+    animation: jui-sync-spin 0.7s linear infinite;
+  }
+
+  .jui-sync-indicator--error {
+    color: var(--jui-c-danger-text);
+    border-color: color-mix(in srgb, var(--jui-c-danger) 25%, transparent);
+    background: var(--jui-c-danger-bg);
+  }
+  .jui-sync-indicator--error .jui-sync-indicator__icon {
+    background: var(--jui-c-danger);
+    animation: jui-sync-pulse-err 1.2s ease-in-out infinite;
+  }
+
+  .jui-sync-indicator__label {
+    white-space: nowrap;
+  }
+
+  // The 8px spinner keeps turning: it shows that work is still going on. The pulses stop.
+  @media (prefers-reduced-motion: reduce) {
+    .jui-sync-indicator--synced .jui-sync-indicator__icon,
+    .jui-sync-indicator--error .jui-sync-indicator__icon {
+      animation: none;
+    }
+  }
+}

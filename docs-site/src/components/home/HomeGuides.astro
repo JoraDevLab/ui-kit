@@ -1,0 +1,30 @@
+---
+/** Guide cards, from the guides' own frontmatter (title and description). */
+import { getEntry } from 'astro:content';
+
+const SLUGS = ['getting-started', 'theming', 'theme-service', 'text-scale', 'icons', 'localization'];
+
+const guides = await Promise.all(
+  SLUGS.map(async (slug) => {
+    const entry = await getEntry('docs', `guides/${slug}`);
+    if (!entry) throw new Error(`[home] no guide page for "${slug}"`);
+    return { slug, title: entry.data.title, description: entry.data.description };
+  }),
+);
+---
+
+<section class="home-section home-guides" aria-labelledby="home-guides-h">
+  <div class="home-wrap">
+    <h2 class="home-h2" id="home-guides-h">Guides</h2>
+    <ul class="home-guides__grid" role="list">
+      {
+        guides.map((guide) => (
+          <li class="home-tile jui-card fx-lift">
+            <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+            <p>{guide.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

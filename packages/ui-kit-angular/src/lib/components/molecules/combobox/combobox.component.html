@@ -1,0 +1,84 @@
+<div
+  class="jui-combobox"
+  [class.jui-combobox--open]="open()"
+  [class.jui-combobox--disabled]="disabled()"
+  [class.jui-combobox--has-prefix]="!open() && !!selected() && !!optionPrefix()"
+>
+  @if (label()) {
+    <label class="jui-combobox__label" [for]="comboboxId()">{{ label() }}</label>
+  }
+  <div class="jui-combobox__control">
+    @if (!open() && selected(); as option) {
+      @if (optionPrefix(); as prefix) {
+        <span class="jui-combobox__prefix" aria-hidden="true">
+          <ng-container [ngTemplateOutlet]="prefix" [ngTemplateOutletContext]="{ $implicit: option }" />
+        </span>
+      }
+    }
+    <input
+      #field
+      class="jui-combobox__field"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-autocomplete="list"
+      [id]="comboboxId()"
+      [value]="inputText()"
+      [placeholder]="inputPlaceholder()"
+      [disabled]="disabled()"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="open() ? listId() : null"
+      [attr.aria-activedescendant]="activeId()"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-describedby]="ariaDescribedby() || null"
+      [attr.aria-invalid]="invalid() || null"
+      (click)="onInputClick($event)"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (blur)="onBlur()"
+    />
+    <span class="jui-combobox__chevron" aria-hidden="true"></span>
+  </div>
+
+  @if (open()) {
+    <!-- Options never take the focus: the keyboard works from the input (aria-activedescendant). -->
+    <!-- eslint-disable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+    <ul
+      #list
+      class="jui-combobox__list"
+      role="listbox"
+      [id]="listId()"
+      [attr.aria-label]="label() || ariaLabel() || null"
+      (mousedown)="onOptionPointerDown($event)"
+      (pointerdown)="onOptionPointerDown($event)"
+    >
+      @for (option of filtered(); track option.value; let i = $index) {
+        <li
+          class="jui-combobox__option"
+          role="option"
+          [id]="optionId(i)"
+          [class.jui-combobox__option--active]="i === activeIndex()"
+          [attr.aria-selected]="option.value === value()"
+          (pointermove)="onOptionHover(i, $event)"
+          (click)="pick(option)"
+        >
+          @if (optionPrefix(); as prefix) {
+            <span class="jui-combobox__prefix" aria-hidden="true">
+              <ng-container [ngTemplateOutlet]="prefix" [ngTemplateOutletContext]="{ $implicit: option }" />
+            </span>
+          }
+          <span class="jui-combobox__option-label">{{ option.label }}</span>
+          @if (option.value === value()) {
+            <span class="jui-combobox__check" aria-hidden="true"></span>
+          }
+        </li>
+      }
+    </ul>
+    <!-- eslint-enable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+    @if (!filtered().length) {
+      <div class="jui-combobox__empty" role="status">{{ emptyMessage() }}</div>
+    }
+  }
+</div>

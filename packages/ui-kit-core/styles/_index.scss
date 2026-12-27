@@ -1,0 +1,14 @@
+/* Design tokens and the layer order; the only element rule stops transitions during a theme
+   switch. Import once in global styles. */
+
+@forward 'layers';
+@forward 'pointer';
+@forward 'tokens/spacing';
+@forward 'tokens/typography';
+@forward 'tokens/animations';
+@forward 'tokens/semantic';
+@forward 'tokens/palettes';
+@forward 'tokens/variants';
+@forward 'tokens/roles';
+@forward 'tokens/modes';
+@forward 'high-contrast';

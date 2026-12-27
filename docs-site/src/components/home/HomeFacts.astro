@@ -1,0 +1,31 @@
+---
+/** The kit in numbers. Every value comes from facts.ts, computed at build time. */
+import { facts } from './facts';
+
+const items = [
+  { label: 'Angular components with docs', value: facts.components, count: true },
+  { label: 'Public design tokens', value: facts.tokens, count: true },
+  { label: 'Theme combinations', value: facts.themes, count: true },
+  { label: 'Runtime dependencies in core', value: facts.runtimeDeps },
+  facts.cssGzipKb !== null && { label: 'All CSS, gzip', value: `≈${facts.cssGzipKb}`, unit: 'KB' },
+  facts.jsGzipKb !== null && { label: 'Optional jui.js, gzip', value: `≈${facts.jsGzipKb}`, unit: 'KB' },
+].filter(Boolean) as { label: string; value: string | number; unit?: string; count?: boolean }[];
+---
+
+<section class="home-facts" aria-label="The kit in numbers">
+  <div class="home-wrap">
+    <dl class="fx-facts">
+      {
+        items.map((item) => (
+          <div>
+            <dt>{item.label}</dt>
+            <dd data-fx-count={item.count ? '' : undefined}>
+              {item.value}
+              {item.unit && <small> {item.unit}</small>}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

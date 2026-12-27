@@ -21,10 +21,31 @@ coverage/
 # Storybook static build
 storybook-static/
 
-test-results
+# Playwright reports and artifacts
+test-results/
+
+# Local baselines (not part of the repository)
 .baseline/
+
+# Release tarballs (scripts/release.mjs)
 .release/
 .release-*/
 *.tgz
+
+# Screenshot baselines of local (non-Docker) browsers: kept on disk for debugging, never committed.
+# Only lin/ (Docker) is the shared reference.
 packages/ui-kit-angular/e2e/__screenshots__/win/
 packages/ui-kit-angular/e2e/__screenshots__/mac/
+
+# Logs
+*.log
+
+# Agent tooling: Playwright MCP output, personal Claude Code settings
+.playwright-mcp/
+.claude/settings.local.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

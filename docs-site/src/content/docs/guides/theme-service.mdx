@@ -1,0 +1,182 @@
+---
+title: JuiThemeService
+description: The Angular service that holds the four theme axes, writes them to the html element and saves the user's choice.
+---
+
+{/* covers: JuiThemeService, JUI_STORAGE_PREFIX, JUI_DEFAULT_STORAGE_PREFIX, juiStorageKey */}
+
+`JuiThemeService` is the Angular side of [theming](/guides/theming/). It keeps mode, palette,
+variant and contrast in signals, mirrors them to `data-*` attributes on `<html>` and saves
+each choice to `localStorage`. It is provided in root.
+
+## Start it once
+
+The service reads the saved theme and applies it when it is first injected. Inject it in
+the root component, so that this happens at startup and not when the settings screen is
+opened for the first time:
+
+```ts
+import { Component, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { JuiThemeService } from '@joradev/ui-kit-angular';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
+})
+export class AppComponent {
+  private readonly theme = inject(JuiThemeService);
+}
+```
+
+## API
+
+### Signals
+
+| Signal | Type | Value before anything is saved |
+| ------ | ---- | ------------------------------ |
+| `mode` | `JuiThemeMode` | `data-mode` already on `<html>`, else the system preference |
+| `palette` | `JuiThemePalette` | `'forest'` |
+| `variant` | `JuiThemeVariant` | `'standard'` |
+| `contrast` | `JuiThemeContrast` | `'normal'` |
+| `label` | `string`, computed | `mode / palette / variant`, plus `/ high-contrast` when it is on |
+
+Change the theme through the methods. Writing to a signal directly updates neither the page
+nor the storage.
+
+### Methods
+
+| Method | Effect |
+| ------ | ------ |
+| `setMode(mode)` | Sets the mode, writes `data-mode`, saves it |
+| `setPalette(palette)` | Sets the palette, writes `data-palette`, saves it |
+| `setVariant(variant)` | Sets the variant, writes `data-variant`, saves it |
+| `setContrast(contrast)` | Sets the contrast and saves it; `data-contrast` is `high` or absent |
+| `toggleMode()` | Switches between `light` and `dark` |
+| `toggleContrast()` | Switches between `normal` and `high` |
+
+## What happens at startup
+
+For the **mode**, the first rule that matches wins:
+
+1. a saved value;
+2. the `data-mode` attribute already on `<html>`, set by your markup or the
+   [theme snippet](/guides/theming/#theme-before-the-first-paint);
+3. the `prefers-color-scheme` media query. In this case no `data-mode` is written, the
+   `mode` signal follows the system while the app runs, and the first `setMode()` ends
+   that.
+
+**Palette, variant and contrast** come from storage, else from the defaults in the table
+above. The service writes them to `<html>`, replacing any value your markup had.
+
+To start with another palette when the user has not chosen one, set it from code.
+`setPalette` also saves the choice:
+
+```ts
+import { Component, inject } from '@angular/core';
+import { JUI_STORAGE_PREFIX, JuiThemeService, juiStorageKey } from '@joradev/ui-kit-angular';
+
+@Component({ /* … */ })
+export class AppComponent {
+  constructor() {
+    const theme = inject(JuiThemeService);
+    const key = juiStorageKey(inject(JUI_STORAGE_PREFIX), 'palette');
+    if (typeof localStorage !== 'undefined' && !localStorage.getItem(key)) {
+      theme.setPalette('ocean');
+    }
+  }
+}
+```
+
+## Storage keys
+
+Each axis has its own key: the prefix followed by `mode`, `palette`, `variant` or
+`contrast`. A saved value that is not one of the built-in ones is ignored.
+
+| Export | What it is |
+| ------ | ---------- |
+| `JUI_STORAGE_PREFIX` | Injection token with the prefix of every key the kit writes |
+| `JUI_DEFAULT_STORAGE_PREFIX` | Its default value, `'jui-'` |
+| `juiStorageKey(prefix, slot)` | Builds a key: `juiStorageKey('jui-', 'mode')` is `'jui-mode'` |
+
+Override the prefix when two apps share an origin, or to keep keys an older version of your
+app wrote:
+
+```ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { JUI_STORAGE_PREFIX } from '@joradev/ui-kit-angular';
+
+bootstrapApplication(AppComponent, {
+  providers: [{ provide: JUI_STORAGE_PREFIX, useValue: 'my-app-' }],
+});
+```
+
+Give the theme snippet the same value in `data-jui-storage-prefix`.
+[`JuiTextScaleService`](/guides/text-scale/) uses the same prefix.
+
+`juiStorageKey` is a plain function, so test setup and scripts can build the same keys
+without Angular's injector.
+
+## Server rendering
+
+On the server the service keeps its defaults in the signals and touches neither the DOM nor
+storage. The browser applies the saved theme after the app starts, so add the theme snippet
+to `<head>` to avoid a flash of the default theme.
+
+In a browser that blocks storage access, reading `localStorage` throws, and the service
+does not catch the error.
+
+## A theme switcher
+
+[`jui-theme-controls`](/components/theme-controls/) binds directly to the signals and
+methods. For a single dark mode switch:
+
+```ts
+@Component({
+  selector: 'app-dark-mode',
+  imports: [JuiToggleComponent, FormsModule],
+  template: `
+    <jui-toggle
+      label="Dark mode"
+      [ngModel]="theme.mode() === 'dark'"
+      (ngModelChange)="theme.setMode($event ? 'dark' : 'light')"
+    />
+  `,
+})
+export class DarkModeComponent {
+  protected readonly theme = inject(JuiThemeService);
+}
+```
+
+## Types
+
+### `JuiThemeMode`
+
+`'light' | 'dark'`
+
+### `JuiThemePalette`
+
+`'violet' | 'ocean' | 'forest' | 'ember'`
+
+### `JuiThemeVariant`
+
+`'standard' | 'accented'`
+
+### `JuiThemeContrast`
+
+`'normal' | 'high'`
+
+### `JuiThemeState`
+
+The four axes in one object, for code that stores or transfers a whole theme. The service
+itself does not take or return it.
+
+```ts
+interface JuiThemeState {
+  mode: JuiThemeMode;
+  palette: JuiThemePalette;
+  variant: JuiThemeVariant;
+  contrast: JuiThemeContrast;
+}
+```

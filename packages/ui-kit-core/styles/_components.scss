@@ -1,0 +1,44 @@
+// Every `.jui-*` component style, in the jui.components layer. Optional entry, not in
+// `styles/_index.scss`; kit components ship no styles of their own.
+
+@use 'layers';
+@use 'components/icon';
+@use 'components/dot';
+@use 'components/button';
+@use 'components/chip';
+@use 'components/card';
+@use 'components/admonition';
+@use 'components/input';
+@use 'components/select';
+@use 'components/checkbox';
+@use 'components/toggle';
+@use 'components/radio';
+@use 'components/radio-group';
+@use 'components/radio-card';
+@use 'components/radio-card-group';
+@use 'components/settings-group';
+@use 'components/badge';
+@use 'components/skeleton';
+@use 'components/progress';
+@use 'components/sync-indicator';
+@use 'components/empty-state';
+@use 'components/stat-card';
+@use 'components/avatar-card';
+@use 'components/avatar-item';
+@use 'components/list-card';
+@use 'components/chip-group';
+@use 'components/topbar';
+@use 'components/sidebar';
+@use 'components/desktop-back-button';
+// Angular-only
+@use 'components/spinbox';
+@use 'components/stepper';
+@use 'components/timer';
+@use 'components/tag-filter';
+@use 'components/combobox';
+@use 'components/bottom-sheet';
+// Different root element in Angular and in plain markup
+@use 'components/toast';
+@use 'components/theme-controls';
+@use 'components/expandable';
+@use 'components/modal';

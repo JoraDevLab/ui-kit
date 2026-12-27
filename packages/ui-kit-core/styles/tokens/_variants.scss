@@ -1,0 +1,26 @@
+@use '../theme-scope' as theme;
+
+/* Which palette gradient fills --jui-g-hero and --jui-g-support. Default: standard. */
+
+@layer jui.tokens.variant {
+  /* Standard */
+  @include theme.theme($variant: 'standard') {
+    --jui-g-hero:          var(--_jui-g-primary);
+    --jui-g-support:       var(--_jui-g-accent);
+    --jui-glow-hero:       var(--_jui-glow-primary);
+    --jui-glow-support:    var(--_jui-glow-accent);
+    --_jui-c-hero-rgb:      var(--_jui-c-primary-rgb);
+    --_jui-c-support-rgb:   var(--_jui-c-accent-rgb);
+  }
+
+  /* Accented: the aurora stops are too light for white text, so text on hero is dark. */
+  @include theme.theme($variant: 'accented') {
+    --jui-c-text-on-hero:  #0F0D1C;
+    --jui-g-hero:          var(--_jui-g-aurora);
+    --jui-g-support:       var(--_jui-g-primary);
+    --jui-glow-hero:       var(--jui-glow-aurora);
+    --jui-glow-support:    var(--_jui-glow-primary);
+    --_jui-c-hero-rgb:      var(--_jui-c-aurora-rgb);
+    --_jui-c-support-rgb:   var(--_jui-c-primary-rgb);
+  }
+}

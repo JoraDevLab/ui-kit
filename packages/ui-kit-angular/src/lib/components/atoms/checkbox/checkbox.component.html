@@ -1,0 +1,17 @@
+<label class="jui-checkbox">
+  <input
+    type="checkbox"
+    class="jui-checkbox__input"
+    [attr.aria-label]="ariaLabel() || null"
+    [checked]="checked()"
+    [attr.checked]="checked() ? '' : null"
+    [disabled]="disabled()"
+    (change)="onNativeChange($event)"
+    (blur)="onBlur()"
+  />
+  <span class="jui-checkbox__box" aria-hidden="true">&check;</span>
+  @if (label()) {
+    <span class="jui-checkbox__label">{{ label() }}</span>
+  }
+  <ng-content />
+</label>

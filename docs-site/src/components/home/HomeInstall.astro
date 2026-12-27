@@ -1,0 +1,53 @@
+---
+/** Install: both layers side by side, so neither path hides behind a tab. */
+import { facts, STORYBOOK } from './facts';
+
+const coreCmd = 'npm install @joradev/ui-kit-core';
+const ngCmd = 'npm install @joradev/ui-kit-angular @joradev/ui-kit-core';
+---
+
+<section class="home-section home-install" aria-labelledby="home-install-h">
+  <div class="home-wrap">
+    <h2 class="home-h2" id="home-install-h">Install one layer or both</h2>
+    <p class="home-sub">Both packages ship together, always with the same version.</p>
+    <div class="home-install__grid">
+      <div class="home-install__col">
+        <h3>Any stack (CSS)</h3>
+        <div class="home-cmd">
+          <code>npm install <span class="home-pkg">@joradev/ui-kit-core</span></code>
+          <button type="button" class="jui-btn jui-btn--ghost jui-btn--sm home-copy" data-copy={coreCmd} aria-label={`Copy: ${coreCmd}`}>
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+        <pre class="home-code"><span class="t">&lt;link</span> rel=<span class="s">"stylesheet"</span>
+      href=<span class="s">"…/@joradev/ui-kit-core/css/all.min.css"</span><span class="t">&gt;</span>
+<span class="c">/* or, with Sass */</span>
+@use <span class="s">'@joradev/ui-kit-core/styles/all'</span>;</pre>
+        <p class="home-small">
+          No runtime dependencies. Optional <code>jui.js</code> adds modals, toasts and the theme switch without a framework.
+        </p>
+      </div>
+      <div class="home-install__col">
+        <h3>Angular</h3>
+        <div class="home-cmd">
+          <code>npm install <span class="home-pkg">@joradev/ui-kit-angular</span> <span class="home-pkg">@joradev/ui-kit-core</span></code>
+          <button type="button" class="jui-btn jui-btn--ghost jui-btn--sm home-copy" data-copy={ngCmd} aria-label={`Copy: ${ngCmd}`}>
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+        <pre class="home-code"><span class="t">import</span> {'{'} JuiButtonComponent {'}'} <span class="t">from</span>
+  <span class="s">'@joradev/ui-kit-angular'</span>;
+
+<span class="t">&lt;button</span> juiButton variant=<span class="s">"hero"</span><span class="t">&gt;</span>Save<span class="t">&lt;/button&gt;</span></pre>
+        <p class="home-small">
+          Angular {facts.angularMajor}, standalone components, <code>OnPush</code>. Peers:{' '}
+          {facts.angularPeers.map((peer, i) => (<>{i > 0 && ', '}<code>{peer}</code></>))}. The{' '}
+          <a href="/guides/getting-started/">Getting started</a> guide wires up peers, tokens and icons.
+        </p>
+        <p class="home-small">
+          Every input of every component is a control in <a href={STORYBOOK}>Storybook</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

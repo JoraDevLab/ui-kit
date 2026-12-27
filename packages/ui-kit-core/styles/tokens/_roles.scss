@@ -1,0 +1,18 @@
+/* Role colours from the palette RGB triplets. Re-declared on every theme scope, so a nested
+   [data-palette] recomputes them instead of inheriting :root. */
+
+@layer jui.tokens.base {
+  :where(:root, [data-palette], [data-variant], [data-mode], [data-contrast]) {
+    --jui-c-primary: rgb(var(--_jui-c-primary-rgb));
+    --jui-c-accent:  rgb(var(--_jui-c-accent-rgb));
+    --jui-c-aurora:  rgb(var(--_jui-c-aurora-rgb));
+    --jui-c-hero:    rgb(var(--_jui-c-hero-rgb));
+    --jui-c-support: rgb(var(--_jui-c-support-rgb));
+
+    /* --jui-c-brand is too light for thin icon strokes on light surfaces: mix in the text colour. */
+    --jui-c-brand-glyph: color-mix(in srgb, var(--jui-c-brand) 62%, var(--jui-c-text-primary));
+
+    /* Brand colour for text: 4.5:1 on surfaces in every palette; the share is per mode. */
+    --jui-c-brand-text: color-mix(in srgb, var(--jui-c-brand) var(--_jui-c-brand-text-mix, 45%), var(--jui-c-text-primary));
+  }
+}

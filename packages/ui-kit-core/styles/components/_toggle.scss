@@ -1,0 +1,90 @@
+// A <label> around a visually hidden switch input: the whole row is the hit area.
+@use '../layers';
+@use '../visually-hidden';
+
+@layer jui.components {
+  /* Angular host: the label fills it, so the whole host is clickable. */
+  jui-toggle {
+    display: flex;
+  }
+
+  jui-toggle > .jui-toggle {
+    flex: 1 1 auto;
+  }
+
+  .jui-toggle {
+    /* Ionic's normalize resets the line-height of a <label>. */
+    line-height: inherit;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--jui-sp-3);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .jui-toggle__input {
+    @include visually-hidden.input;
+  }
+
+  .jui-toggle__input:focus-visible ~ .jui-toggle__track {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--jui-c-primary) 35%, transparent);
+  }
+
+  .jui-toggle__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .jui-toggle__input:disabled ~ * {
+    opacity: 0.5;
+  }
+
+  .jui-toggle__track {
+    width: 44px;
+    height: 26px;
+    border-radius: var(--jui-r-pill);
+    background: var(--jui-c-border-med);
+    position: relative;
+    transition: background var(--jui-dur-std) var(--jui-ease-std);
+    flex-shrink: 0;
+  }
+
+  .jui-toggle__input:checked ~ .jui-toggle__track {
+    background: var(--jui-g-hero);
+  }
+
+  .jui-toggle__thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--jui-c-text-on-hero);
+    box-shadow: var(--jui-shadow-sm);
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform var(--jui-dur-slow) var(--jui-ease-smooth);
+  }
+
+  .jui-toggle__input:checked ~ .jui-toggle__track .jui-toggle__thumb {
+    transform: translateX(18px);
+  }
+
+  .jui-toggle__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .jui-toggle__label {
+    font-size: var(--jui-s-sm);
+    font-weight: 500;
+    color: var(--jui-c-text-primary);
+  }
+
+  .jui-toggle__desc {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-muted);
+    margin-top: 1px;
+  }
+}

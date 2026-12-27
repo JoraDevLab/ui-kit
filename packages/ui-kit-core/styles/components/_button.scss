@@ -1,0 +1,143 @@
+@use '../layers';
+@use '../pointer';
+
+@layer jui.components {
+  .jui-btn {
+    /* Native <button>/<a> defaults, so every host renders the same box. */
+    appearance: none;
+    margin: 0;
+    font-style: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--jui-sp-2);
+    font-family: var(--jui-f-body);
+    font-weight: 600;
+    font-size: var(--jui-s-sm);
+    padding: 9px var(--jui-sp-4);
+    border-radius: var(--jui-r-md);
+    border: none;
+    cursor: pointer;
+    transition-property: background-color, border-color, color, filter, opacity, transform;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.005em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .jui-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- overlay on the hero gradient, no matching token
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+    pointer-events: none;
+  }
+
+  .jui-btn--hero {
+    background: var(--jui-g-hero);
+    color: var(--jui-c-text-on-hero);
+    box-shadow: var(--jui-glow-hero-themed);
+  }
+  @include pointer.hover {
+    .jui-btn--hero:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  }
+  .jui-btn--hero:active { transform: translateY(0); filter: brightness(0.96); }
+
+  .jui-btn--support {
+    background: var(--jui-g-support);
+    color: var(--jui-c-text-on-hero);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--jui-c-support) 30%, transparent);
+  }
+  @include pointer.hover {
+    .jui-btn--support:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  }
+
+  .jui-btn--secondary {
+    background: var(--jui-c-brand-subtle);
+    color: var(--jui-c-text-primary);
+    border: 1px solid var(--jui-c-brand-border);
+  }
+  @include pointer.hover {
+    .jui-btn--secondary:hover {
+      background: var(--jui-c-brand-subtle);
+      border-color: var(--jui-c-brand-hover);
+    }
+  }
+
+  .jui-btn--ghost {
+    background: transparent;
+    color: var(--jui-c-text-secondary);
+  }
+  @include pointer.hover {
+    .jui-btn--ghost:hover {
+      background: var(--jui-c-brand-subtle);
+      color: var(--jui-c-text-primary);
+    }
+  }
+
+  .jui-btn--danger {
+    background: var(--jui-g-danger);
+    color: var(--jui-c-text-on-hero);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--jui-c-danger) 30%, transparent);
+  }
+
+  .jui-btn--success {
+    background: var(--jui-g-success);
+    color: var(--jui-c-text-on-hero);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--jui-c-success) 30%, transparent);
+  }
+  @include pointer.hover {
+    .jui-btn--success:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  }
+  .jui-btn--success:active { transform: translateY(0); filter: brightness(0.96); }
+
+  .jui-btn--icon {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: var(--jui-r-sm);
+    background: var(--jui-c-brand-subtle);
+    border: 1px solid var(--jui-c-brand-border);
+    color: var(--jui-c-text-secondary);
+  }
+  @include pointer.hover {
+    .jui-btn--icon:hover {
+      background: var(--jui-c-brand-hover);
+      color: var(--jui-c-text-primary);
+    }
+  }
+
+  .jui-btn--sm {
+    padding: 5px var(--jui-sp-3);
+    font-size: var(--jui-s-xs);
+    border-radius: var(--jui-r-sm);
+  }
+  .jui-btn--lg {
+    padding: var(--jui-sp-3) var(--jui-sp-6);
+    font-size: var(--jui-s-md);
+    border-radius: var(--jui-r-lg);
+  }
+  .jui-btn--pill {
+    border-radius: var(--jui-r-pill);
+  }
+  .jui-btn--touch {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .jui-btn:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .jui-btn:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--jui-c-primary) 45%, transparent);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,288 @@
+---
+title: Theming
+description: The four theming axes (mode, palette, variant and contrast), the CSS custom property layers behind them, and how to override tokens safely.
+---
+
+The kit has no theme objects, no SCSS `@include theme(...)` mixins and no build
+step per theme. Everything is CSS custom properties resolved at runtime, and a
+theme is nothing more than **four attributes on `<html>`**:
+
+```html
+<html data-mode="dark" data-palette="ocean" data-variant="accented" data-contrast="high">
+```
+
+Flip an attribute and the whole UI recolours in the same frame. That is also why
+components must never hardcode a colour: a hex value in a component stylesheet
+is a value that will not follow the theme.
+
+:::tip
+The theme controls in this site's header set exactly these attributes.
+Change them and every demo re-themes live, with no rebuild and no component input.
+:::
+
+## The four axes
+
+| Attribute | Values | Default | What it changes |
+| --------- | ------ | ------- | --------------- |
+| `data-mode` | `light`, `dark` | `dark` | Surfaces, text, borders, shadows |
+| `data-palette` | `violet`, `ocean`, `forest`, `ember` | `forest` | Brand gradients, glows, brand RGB triples |
+| `data-variant` | `standard`, `accented` | `standard` | Which palette gradient fills the `hero` and `support` roles |
+| `data-contrast` | *(absent)*, `high` | absent | Removes decorative glows and shadows, strengthens text and borders |
+
+The axes are orthogonal: 2 × 4 × 2 × 2 = 32 combinations, and every component
+must survive all of them.
+
+`data-contrast` is the odd one out: normal contrast is expressed by **removing**
+the attribute, not by setting it to `normal`. Only `data-contrast="high"` is
+ever written.
+
+## Layer order
+
+`@use '@joradev/ui-kit-core/styles'` forwards these partials, in this order:
+
+```
+layers             @layer order: jui.tokens (+ sub-layers), jui.base, jui.components, jui.prose, jui.theme-switch
+pointer            hover mixin only, emits no CSS
+tokens/spacing     --jui-sp-*, --jui-r-* (radius), --jui-glass-blur, --jui-tab-bar-height
+tokens/typography  --jui-f-*, --jui-s-*, [data-text-scale]
+tokens/animations  --jui-dur-*, --jui-ease-*, --jui-t-*; no transitions during a theme switch
+tokens/semantic    --jui-g-success / --jui-g-danger / --jui-g-warning (palette-independent)
+tokens/palettes    [data-palette="…"] -> --jui-c-brand*, --jui-glow-*
+tokens/variants    [data-variant="…"] -> --jui-g-hero, --jui-g-support
+tokens/roles       --jui-c-primary / -accent / -aurora / -hero / -support (solid colours)
+tokens/modes       [data-mode="…"]    -> --jui-c-bg, --jui-c-card, --jui-c-text-*, --jui-shadow-*
+high-contrast      [data-contrast="high"] overrides
+```
+
+Every token lives in a `jui.tokens.*` cascade sub-layer behind `:where()`, so
+precedence comes from the sub-layer order, never from specificity, and any
+unlayered rule of yours overrides a token outright. Without attributes on
+`<html>` the kit defaults apply: dark (light when the OS prefers light),
+`forest`, `standard`, text scale `m`.
+
+Tokens named `--_jui-*` are private: no compatibility promise, do not use them
+outside the kit. For transparency, mix a public solid colour instead of using an
+RGB triplet: `color-mix(in srgb, var(--jui-c-hero) 30%, transparent)`.
+
+Two page-level layers are opt-in and not part of the entry:
+
+```
+base               reset, body background / colour / font, utility classes
+ambient            fixed body::before radial overlay
+```
+
+Order matters. Palettes define *raw* brand gradients; variants map those raw
+values onto **roles** (`--jui-g-hero`, `--jui-g-support`); components only ever read the
+role. That indirection is what lets `data-variant="accented"` promote the aurora
+gradient to the primary call-to-action without touching a single component.
+
+Only `base` and `ambient` emit page-level styles. The entry itself is
+custom-property declarations under `:root` or an attribute selector, which is
+what makes it safe to drop into a host app that owns its own reset.
+
+## Token groups
+
+### Roles read by components
+
+| Token | Meaning |
+| ----- | ------- |
+| `--jui-g-hero` | Primary call-to-action gradient |
+| `--jui-g-support` | Secondary emphasis gradient |
+| `--jui-glow-hero`, `--jui-glow-hero-themed`, `--jui-glow-support` | Matching glow shadows |
+
+### Surfaces and text (mode-dependent)
+
+| Token | Meaning |
+| ----- | ------- |
+| `--jui-c-bg` | Page background |
+| `--jui-c-surface` | Raised surface (dialogs, sheets) |
+| `--jui-c-card`, `--jui-c-card-glass`, `--jui-c-card-raised` | Card backgrounds |
+| `--jui-c-overlay` | Modal backdrop |
+| `--jui-c-border`, `--jui-c-border-med`, `--jui-c-border-hover` | Border strengths |
+| `--jui-c-text-primary`, `--jui-c-text-secondary`, `--jui-c-text-muted`, `--jui-c-text-disabled` | Text hierarchy |
+| `--jui-c-text-on-hero` | Text on top of a hero gradient |
+| `--jui-shadow-sm`, `--jui-shadow-md`, `--jui-shadow-lg`, `--jui-shadow-hero` | Elevation |
+
+### Brand (palette-dependent)
+
+| Token | Meaning |
+| ----- | ------- |
+| `--jui-c-brand`, `--jui-c-brand-dark` | Solid brand colours |
+| `--jui-c-brand-subtle`, `--jui-c-brand-border`, `--jui-c-brand-hover` | Brand-tinted states |
+| `--jui-c-brand-glyph` | Brand tint for thin line icons on a surface: `--jui-c-brand` mixed with `--jui-c-text-primary`, so it is darker in light mode and lighter in dark mode |
+| `--jui-c-brand-text` | Brand colour for **text** (active links, brand badges, prose links): the same mix with more of the text colour, 4.5:1 on surfaces and brand tints in every palette and mode. Use it instead of `--jui-c-brand` whenever the colour carries text |
+
+The raw palette gradients, the primary tint and the RGB triples behind these roles are private
+`--_jui-*` inputs, set by the palette and variant blocks; they are not part of the public API.
+
+### Semantic (palette-independent)
+
+`--jui-g-success`, `--jui-g-danger`, `--jui-g-warning` plus `--jui-c-success*`, `--jui-c-danger*`,
+`--jui-c-warning*` and their `-bg` companions, and `--jui-c-text-on-warning` for text
+on a `--jui-c-warning` fill (dark in both modes). These do **not**
+move with the palette, so a destructive action does not turn green when someone
+picks the forest palette.
+
+The base colours are fills, dots and borders. For **text** in these colours use
+`--jui-c-success-text`, `--jui-c-warning-text`, `--jui-c-danger-text` and `--jui-c-info-text`:
+in light mode they are darker shades that pass 4.5:1 on surfaces and on their own `-bg` tints
+(`#059669` on white is only 3.8:1); in dark mode they equal the base colours.
+
+### Geometry and motion
+
+| Token | Meaning |
+| ----- | ------- |
+| `--jui-sp-1` … `--jui-sp-6`, `--jui-sp-8`, `--jui-sp-10` | Spacing scale |
+| `--jui-r-xs`, `--jui-r-sm`, `--jui-r-md`, `--jui-r-lg`, `--jui-r-xl`, `--jui-r-2xl`, `--jui-r-pill` | Radius scale |
+| `--jui-s-xs`, `--jui-s-sm`, `--jui-s-base`, `--jui-s-md`, `--jui-s-lg`, `--jui-s-xl` | Type scale |
+| `--jui-f-body`, `--jui-f-display`, `--jui-f-mono` | Font families |
+| `--jui-dur-fast`, `--jui-dur-std`, `--jui-dur-slow`, `--jui-dur-slower` | Durations: 100, 200, 300, 600 ms; `0.01ms` under `prefers-reduced-motion: reduce` |
+| `--jui-ease-std`, `--jui-ease-smooth`, `--jui-ease-spring` | Easings |
+| `--jui-t-fast`, `--jui-t-std`, `--jui-t-smooth`, `--jui-t-spring` | Duration + easing pairs for the `transition` shorthand |
+| `--jui-glass-blur`, `--jui-glass-blur-sm` | Backdrop filters for glass surfaces |
+
+## Switching the theme from code
+
+`JuiThemeService` is provided in root, owns four signals, writes the attributes and
+persists each axis to `localStorage`. It is SSR-safe: on the server it keeps the
+signals but skips DOM writes and storage.
+
+```ts
+import { Component, inject } from '@angular/core';
+import { JuiThemeService } from '@joradev/ui-kit-angular';
+
+@Component({ /* … */ })
+export class HeaderComponent {
+  private readonly theme = inject(JuiThemeService);
+
+  toggle() {
+    this.theme.toggleMode();               // light ⇄ dark
+    this.theme.setPalette('ocean');
+    this.theme.setVariant('accented');
+    this.theme.toggleContrast();           // normal ⇄ high
+  }
+}
+```
+
+Read the current state from the signals: `theme.mode()`, `theme.palette()`,
+`theme.variant()`, `theme.contrast()`, or the composed `theme.label()`.
+
+The [JuiThemeService guide](/guides/theme-service/) covers the startup order, server
+rendering and the storage keys. For text size there is a separate
+[JuiTextScaleService](/guides/text-scale/).
+
+Prefer the service over writing attributes by hand: it is the single place that
+knows about persistence. The keys are `jui-mode`, `jui-palette`, `jui-variant`
+and `jui-contrast`; the `jui-` prefix comes from the `JUI_STORAGE_PREFIX`
+injection token, so two apps on the same origin can be kept from fighting over
+each other's theme.
+
+### Theme before the first paint
+
+The service writes the attributes once Angular runs, so the first frame shows the
+default theme. The kit ships an inline snippet that applies the saved theme before
+that: copy the contents of `@joradev/ui-kit-core/snippets/theme-init.js` into an inline
+`<script>` in `<head>` (a `defer` or `type="module"` script runs too late).
+
+```html
+<script data-jui-storage-prefix="my-app-" data-jui-default-mode="auto">
+  /* contents of snippets/theme-init.js */
+</script>
+```
+
+- `data-jui-storage-prefix`: the same value as `JUI_STORAGE_PREFIX` (default `jui-`).
+- `data-jui-default-mode`: `dark`, `light` or `auto` (default): with `auto` and no saved
+  mode, `data-mode` is left unset and the system preference decides.
+
+It sets `data-mode`, `data-palette`, `data-variant`, `data-text-scale` and
+`data-contrast` from the same `localStorage` keys the services use, ignoring invalid
+values. Keep the copy in sync when you update the kit.
+
+### Without Angular
+
+Pages without Angular switch the theme with the optional `@joradev/ui-kit-core/jui.js`: buttons
+of the theme-controls markup carry
+`data-jui-theme="mode|palette|variant|contrast"` and a `value`, and a click sets the
+attribute on `<html>` and saves it under the same keys the snippet reads. The prefix comes
+from `data-jui-storage-prefix` on the bar (default `jui-`). From code: `setTheme(axis, value,
+{ storagePrefix })`; every change fires `jui:themechange` on `document`.
+
+A theme switch is not animated. `setTheme` and `JuiThemeService` set `data-jui-theme-switching`
+on `<html>` for two frames, and `tokens.css` turns the kit's own transitions off while it is
+there. A switcher of your own calls `suspendTransitions()` from `jui.js` (or sets that attribute
+the same way) right before it changes the theme attributes.
+
+Your unlayered styles keep their transitions. To stop them too, add this rule to your CSS:
+
+```css
+:root[data-jui-theme-switching],
+:root[data-jui-theme-switching] *,
+:root[data-jui-theme-switching] *::before,
+:root[data-jui-theme-switching] *::after {
+  transition: none !important;
+}
+```
+
+## Overriding tokens
+
+Because everything is a custom property, an override is ordinary CSS cascade.
+Set it on the element it should apply to:
+
+```css
+/* Whole app */
+:root {
+  --jui-r-md: 4px; /* squarer corners everywhere */
+}
+
+/* One subtree, e.g. an embedded widget that must stay light */
+.embedded-widget {
+  --jui-c-bg: #ffffff;
+  --jui-c-text-primary: #111111;
+}
+```
+
+:::caution
+Do not target component internals (Angular host elements,
+`::ng-deep`). Those are implementation details and may change in any release;
+the `.jui-*` classes are the public styling surface, and
+overriding a token is the supported extension point; the
+*Styling hooks* table on each component page lists the tokens that component
+reads.
+:::
+
+## Adding a palette
+
+A palette is one selector block. Copy any block from
+`styles/tokens/_palettes.scss`, change the selector and supply the same token
+names; nothing else in the system needs to know it exists. Leave a token out
+and every component that reads it falls back to nothing.
+
+:::note
+A palette block has to set some private `--_jui-*` inputs (the raw
+gradients and RGB triplets the variants are built from). Custom palettes work,
+but those inputs carry no compatibility promise: re-check your block against
+`_palettes.scss` whenever you upgrade the kit.
+:::
+
+```scss
+[data-palette='crimson'] {
+  --_jui-g-primary: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
+  --_jui-g-primary-soft: linear-gradient(135deg, rgba(225, 29, 72, 0.22) 0%, rgba(251, 113, 133, 0.16) 100%);
+  --_jui-c-primary-rgb: 225, 29, 72;
+  --jui-c-brand: #f0455f;
+  --jui-c-brand-dark: #b91c3c;
+  --jui-c-brand-subtle: rgba(225, 29, 72, 0.12);
+  --jui-c-brand-border: rgba(225, 29, 72, 0.24);
+  --jui-c-brand-hover: rgba(225, 29, 72, 0.4);
+  /* …plus --_jui-g-accent, --_jui-g-aurora, --_jui-c-accent-rgb, --_jui-c-aurora-rgb,
+     --_jui-c-brand-rgb and the --jui-glow-* tokens: mirror _palettes.scss. */
+}
+```
+
+Then `<html data-palette="crimson">`. No component changes, no rebuild of the
+library.
+
+The `JuiThemePalette` union is the type-level half of that contract: widen it in
+your app if you route the new value through `JuiThemeService.setPalette`. The
+service only restores the built-in palettes from `localStorage` and does not
+re-apply a custom one after a reload. Persist that choice yourself.

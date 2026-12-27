@@ -1,0 +1,34 @@
+@use '../layers';
+
+@layer jui.components {
+  .jui-progress {
+    display: block;
+  }
+
+  .jui-progress__header {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-muted);
+    margin-bottom: var(--jui-sp-2);
+  }
+
+  .jui-progress__track {
+    height: 5px;
+    background: var(--jui-c-border-med);
+    border-radius: var(--jui-r-pill);
+    overflow: hidden;
+  }
+
+  .jui-progress__fill {
+    height: 100%;
+    border-radius: var(--jui-r-pill);
+    transition: width var(--jui-dur-slower) var(--jui-ease-smooth);
+  }
+
+  .jui-progress__fill--hero    { background: var(--jui-g-hero); }
+  .jui-progress__fill--support { background: var(--jui-g-support); }
+  .jui-progress__fill--success { background: var(--jui-g-success); }
+  .jui-progress__fill--warning { background: var(--jui-c-warning); }
+  .jui-progress__fill--danger  { background: var(--jui-c-danger); }
+}

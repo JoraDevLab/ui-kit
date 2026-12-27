@@ -1,0 +1,47 @@
+/* Storybook only: the kit does not load fonts; @fontsource renders them offline for baselines. */
+
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+@import '@fontsource/outfit/800.css';
+@import '@fontsource/outfit/900.css';
+
+@import '@fontsource/space-grotesk/300.css';
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+/* Glyphs the fonts above lack, so screenshots do not depend on an OS font (see e2e/os-fonts.ts).
+   Only the listed ranges, so emoji stay emoji: extend unicode-range for another glyph. */
+@font-face {
+  font-family: 'Storybook Fallback';
+  font-weight: 100 500;
+  src: url('dejavu-fonts-ttf/ttf/DejaVuSans.ttf') format('truetype');
+  unicode-range: U+0400-04FF, U+2190, U+25BE, U+2713;
+}
+
+@font-face {
+  font-family: 'Storybook Fallback';
+  font-weight: 600 900;
+  src: url('dejavu-fonts-ttf/ttf/DejaVuSans-Bold.ttf') format('truetype');
+  unicode-range: U+0400-04FF, U+2190, U+25BE, U+2713;
+}
+
+/* Unlayered, so it wins over the kit's own tokens. */
+:root {
+  --jui-f-display: 'Outfit', 'Storybook Fallback', sans-serif;
+  --jui-f-body: 'Space Grotesk', 'Storybook Fallback', sans-serif;
+  --jui-f-mono: 'JetBrains Mono', 'Storybook Fallback', monospace;
+}
+
+/* A bare <code> in a story would get the OS monospace font. */
+@layer jui.base {
+  :where(code, kbd, pre, samp) {
+    font-family: var(--jui-f-mono);
+  }
+}

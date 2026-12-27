@@ -1,0 +1,55 @@
+@use '../layers';
+
+@layer jui.components {
+  jui-select {
+    display: block;
+    width: 100%;
+  }
+
+  .jui-select {
+    display: flex;
+    flex-direction: column;
+    gap: var(--jui-sp-1);
+  }
+
+  .jui-select__label {
+    font-size: var(--jui-s-xs);
+    color: var(--jui-c-text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .jui-select__field {
+    background: var(--_jui-select-bg);
+    border: 1px solid var(--jui-c-border-med);
+    border-radius: var(--jui-r-md);
+    padding: 9px var(--jui-sp-3);
+    color: var(--jui-c-text-primary);
+    font-family: var(--jui-f-body);
+    font-size: var(--jui-s-sm);
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+    appearance: none;
+    box-shadow: var(--jui-shadow-sm);
+    // A background image cannot read tokens, and the <select> has no wrapper of its own
+    // that could draw a masked chevron.
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--jui-sp-3) center;
+    padding-right: calc(var(--jui-sp-3) + 20px);
+    transition-property: border-color, box-shadow, opacity;
+    transition-duration: var(--jui-dur-std);
+    transition-timing-function: var(--jui-ease-std);
+  }
+
+  .jui-select__field:focus {
+    border-color: var(--jui-c-brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--jui-c-primary) 12%, transparent);
+  }
+
+  .jui-select__field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

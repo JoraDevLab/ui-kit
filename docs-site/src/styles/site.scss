@@ -1,0 +1,58 @@
+/* Kit tokens and component classes for the demos. Not `base` or `ambient`: their reset and body
+   overlay would break Starlight's pages. */
+@use 'layer-order';
+@use '@joradev/ui-kit-core/styles';
+@use '@joradev/ui-kit-core/styles/components';
+
+/*
+ * Starlight's accent follows the kit palette. Keep the literal fallbacks: an undefined alias makes
+ * the current sidebar link white-on-white. --sl-color-accent-low stays: in dark mode it is the
+ * text of that link.
+ */
+html:root {
+  --sl-color-text-accent: var(--jui-c-brand, #a99bff);
+  --sl-color-accent: var(--jui-c-brand-dark, #6a5acd);
+}
+
+html[data-theme='light']:root {
+  /* On a white surface the darker end of the brand ramp is the readable one. */
+  --sl-color-text-accent: var(--jui-c-brand-dark, #4b3fa8);
+  --sl-color-accent: var(--jui-c-brand-dark, #4b3fa8);
+}
+
+/* The kit stops only its own transitions during a theme switch; the site's stop too. */
+:root[data-jui-theme-switching],
+:root[data-jui-theme-switching] *,
+:root[data-jui-theme-switching] *::before,
+:root[data-jui-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* API tables: a long linked type must wrap. */
+.sl-markdown-content td a > code {
+  overflow-wrap: anywhere;
+}
+
+/* An open demo modal renders in place; lift the isolation that would trap its z-index under the header. */
+.main-pane:has([aria-modal='true'], .jui-tag-filter__panel),
+.jui-demo__stage:has([aria-modal='true'], .jui-tag-filter__panel) {
+  isolation: auto;
+}
+
+/* The stage clips its content; the tag filter's dropdown has to hang out of it. */
+.jui-demo__stage:has(.jui-tag-filter__panel) {
+  overflow: visible;
+}
+
+/* A demo's own paragraphs and lists start flush; kit elements keep their margins. */
+.jui-demo__stage :where(p, ul, ol):where(:not([class*='jui-'])) {
+  margin: 0;
+}
+
+.jui-demo__stage :where(kbd) {
+  font-family: var(--jui-f-mono, monospace);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--jui-c-border-med);
+  border-radius: 4px;
+}

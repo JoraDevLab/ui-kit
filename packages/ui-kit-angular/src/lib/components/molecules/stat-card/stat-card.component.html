@@ -1,0 +1,18 @@
+@if (icon()) {
+  <div class="jui-stat-card__icon"><jui-icon [value]="icon()" /></div>
+}
+<div class="jui-stat-card__label">{{ label() }}</div>
+<div class="jui-stat-card__value" [class.jui-stat-card__value--gradient]="gradientText()">{{ value() }}</div>
+@if (sub() || delta()) {
+  <div class="jui-stat-card__sub">
+    @if (delta()) {
+      <span
+        class="jui-stat-card__delta"
+        [class.jui-stat-card__delta--up]="deltaDirection() === 'up'"
+        [class.jui-stat-card__delta--down]="deltaDirection() === 'down'"
+        >{{ delta() }}</span
+      >
+    }
+    {{ sub() }}
+  </div>
+}

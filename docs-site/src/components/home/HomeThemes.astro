@@ -1,0 +1,83 @@
+---
+/** Every theme combination as a tile that previews it; pressing a tile applies it. */
+import { facts, THEME_AXES } from './facts';
+
+const rows = THEME_AXES.mode.flatMap((mode) => THEME_AXES.contrast.map((contrast) => ({ mode, contrast })));
+const cols = THEME_AXES.palette.flatMap((palette) => THEME_AXES.variant.map((variant) => ({ palette, variant })));
+const short = (variant: string) => variant.slice(0, 3);
+const DEFAULTS = { mode: 'dark', palette: 'violet', variant: 'standard', contrast: 'normal' };
+const defaultAttrs = Object.entries(DEFAULTS).map(([axis, value]) => `data-${axis}="${value}"`);
+const defaultLine = defaultAttrs.join(' ');
+---
+
+<section class="home-section home-themes" aria-labelledby="home-themes-h">
+  <div class="home-wrap home-themes__grid">
+    <div class="home-themes__text">
+      <h2 class="home-h2" id="home-themes-h">Four switches. One attribute each.</h2>
+      <p class="home-sub">
+        Every colour comes from a <code>--jui-*</code> token. Set an attribute on <code>&lt;html&gt;</code> and every
+        component follows: no rebuild, no component overrides.
+      </p>
+      <div class="home-attr">
+        <span class="home-attr__label">Current theme</span>
+        {/* One span per attribute, so a narrow screen breaks between attributes, never inside one. */}
+        <code class="home-attr__line" data-attr-line
+          >&lt;html {defaultAttrs.map((attr, i) => (<>{i > 0 && ' '}<span>{attr}</span></>))}&gt;</code
+        >
+        <button type="button" class="jui-btn jui-btn--secondary jui-btn--sm home-copy" data-copy-attrs data-copy={defaultLine}>
+          <span data-copy-label>Copy attributes</span>
+        </button>
+      </div>
+      <p
+        class="home-equation"
+        aria-label={`${THEME_AXES.palette.length} palettes times ${THEME_AXES.variant.length} variants times ${THEME_AXES.mode.length} modes times ${THEME_AXES.contrast.length} contrast levels equals ${facts.themes} themes`}
+      >
+        <b>{THEME_AXES.palette.length}</b> palettes × <b>{THEME_AXES.variant.length}</b> variants ×{' '}
+        <b>{THEME_AXES.mode.length}</b> modes × <b>{THEME_AXES.contrast.length}</b> contrasts ={' '}
+        <b>{facts.themes}</b> themes
+      </p>
+      <p class="home-small">Pick a tile to apply it to the whole page. The header selects follow.</p>
+    </div>
+    <div class="home-matrix">
+      <div class="fx-matrix" role="group" aria-label={`${facts.themes} theme combinations. Press a tile to apply it to the page`}>
+        <span class="fx-matrix__head" aria-hidden="true"></span>
+        {
+          cols.map(({ palette, variant }) => (
+            <span class="fx-matrix__head" aria-hidden="true">
+              {palette}
+              <br />
+              {short(variant)}
+            </span>
+          ))
+        }
+        {
+          rows.map(({ mode, contrast }) => (
+            <>
+              <span class="fx-matrix__row" aria-hidden="true">
+                {mode} · {contrast}
+              </span>
+              {cols.map(({ palette, variant }) => (
+                <button
+                  type="button"
+                  class="fx-matrix__tile"
+                  data-fx-apply
+                  data-mode={mode}
+                  data-palette={palette}
+                  data-variant={variant}
+                  data-contrast={contrast === 'high' ? 'high' : undefined}
+                  aria-pressed="false"
+                  aria-label={`Apply ${mode}, ${palette}, ${variant}${contrast === 'high' ? ', high contrast' : ''}`}
+                >
+                  <span class="fx-matrix__bar" />
+                  <span class="fx-matrix__ink">
+                    Aa<i />
+                  </span>
+                </button>
+              ))}
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

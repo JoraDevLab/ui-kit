@@ -1,0 +1,10 @@
+// Two columns; set `grid-template-columns` inline for another count.
+@use '../layers';
+
+@layer jui.components {
+  .jui-radio-card-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--jui-sp-3);
+  }
+}

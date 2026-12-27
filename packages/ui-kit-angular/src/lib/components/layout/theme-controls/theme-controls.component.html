@@ -1,0 +1,95 @@
+<div class="jui-theme-controls__group" role="group" [attr.aria-label]="l().mode">
+  <span class="jui-theme-controls__label">{{ l().mode }}</span>
+  <div class="jui-theme-controls__mode">
+    <button
+      class="jui-theme-controls__btn"
+      [class.jui-theme-controls__btn--active]="mode() === 'light'"
+      [attr.aria-pressed]="mode() === 'light'"
+      data-jui-theme="mode"
+      value="light"
+      (click)="modeChange.emit('light')"
+      type="button"
+    >
+      <jui-icon [name]="'light'" /> {{ l().light }}
+    </button>
+    <button
+      class="jui-theme-controls__btn"
+      [class.jui-theme-controls__btn--active]="mode() === 'dark'"
+      [attr.aria-pressed]="mode() === 'dark'"
+      data-jui-theme="mode"
+      value="dark"
+      (click)="modeChange.emit('dark')"
+      type="button"
+    >
+      <jui-icon [name]="'dark'" /> {{ l().dark }}
+    </button>
+  </div>
+</div>
+
+<div class="jui-theme-controls__group" role="group" [attr.aria-label]="l().palette">
+  <span class="jui-theme-controls__label">{{ l().palette }}</span>
+  @for (pal of palettes(); track pal.value) {
+    <button
+      class="jui-theme-controls__swatch"
+      [class.jui-theme-controls__swatch--active]="palette() === pal.value"
+      [attr.data-palette]="pal.value"
+      [title]="pal.label"
+      [attr.aria-label]="pal.label + ' ' + l().paletteSuffix"
+      [attr.aria-pressed]="palette() === pal.value"
+      data-jui-theme="palette"
+      [value]="pal.value"
+      (click)="paletteChange.emit(pal.value)"
+      type="button"
+    ></button>
+  }
+</div>
+
+<div class="jui-theme-controls__group" role="group" [attr.aria-label]="l().variant">
+  <span class="jui-theme-controls__label">{{ l().variant }}</span>
+  <button
+    class="jui-theme-controls__btn"
+    [class.jui-theme-controls__btn--active]="variant() === 'standard'"
+    [attr.aria-pressed]="variant() === 'standard'"
+    data-jui-theme="variant"
+    value="standard"
+    (click)="variantChange.emit('standard')"
+    type="button"
+  >
+    {{ l().standard }}
+  </button>
+  <button
+    class="jui-theme-controls__btn"
+    [class.jui-theme-controls__btn--active]="variant() === 'accented'"
+    [attr.aria-pressed]="variant() === 'accented'"
+    data-jui-theme="variant"
+    value="accented"
+    (click)="variantChange.emit('accented')"
+    type="button"
+  >
+    {{ l().accented }}
+  </button>
+</div>
+
+<div class="jui-theme-controls__group" role="group" [attr.aria-label]="l().contrast">
+  <span class="jui-theme-controls__label">{{ l().contrast }}</span>
+  <button
+    class="jui-theme-controls__btn"
+    [class.jui-theme-controls__btn--active]="contrast() === 'high'"
+    [attr.aria-pressed]="contrast() === 'high'"
+    data-jui-theme="contrast"
+    value="high"
+    (click)="toggleContrast()"
+    type="button"
+  >
+    {{ l().high }}
+  </button>
+</div>
+
+@if (resolvedStateLabel()) {
+  <div
+    class="jui-theme-controls__label jui-theme-controls__state"
+    [attr.data-jui-theme-label]="stateLabel() === null ? l().highContrastSuffix : null"
+  >
+    {{ resolvedStateLabel() }}
+  </div>
+}

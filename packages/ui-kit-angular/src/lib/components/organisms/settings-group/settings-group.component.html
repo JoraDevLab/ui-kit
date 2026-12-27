@@ -1,0 +1,40 @@
+@if (title()) {
+  <div class="jui-settings-group__title">{{ title() }}</div>
+}
+@for (item of items(); track item.itemId ?? item.label) {
+  @if (item.type === 'toggle') {
+    <!-- The switch is the control; the row only lays it out. -->
+    <div class="jui-settings-group__item jui-settings-group__item--toggle">
+      <ng-container *ngTemplateOutlet="row; context: { $implicit: item }" />
+      <jui-toggle
+        [ariaLabel]="item.label"
+        [ngModel]="item.toggleValue ?? false"
+        (ngModelChange)="onToggle(item, $event)"
+      />
+    </div>
+  } @else {
+    <button
+      type="button"
+      class="jui-settings-group__item"
+      [class.jui-settings-group__item--danger]="item.type === 'danger'"
+      (click)="onItemClick(item)"
+    >
+      <ng-container *ngTemplateOutlet="row; context: { $implicit: item }" />
+      <span class="jui-settings-group__chevron" aria-hidden="true">&rsaquo;</span>
+    </button>
+  }
+}
+<ng-content select="[custom-items]" />
+
+<!-- Spans, not divs: the row is a <button> for the clickable items. -->
+<ng-template #row let-item>
+  <span class="jui-settings-group__icon" [style.background]="item.iconBg || 'var(--jui-c-brand-subtle)'">
+    <jui-icon [value]="item.icon" />
+  </span>
+  <span class="jui-settings-group__body">
+    <span class="jui-settings-group__label">{{ item.label }}</span>
+    @if (item.detail) {
+      <span class="jui-settings-group__detail">{{ item.detail }}</span>
+    }
+  </span>
+</ng-template>

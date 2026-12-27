@@ -15,6 +15,8 @@ The rules in AGENTS.md apply. Copy the layout of a similar component instead of 
       `@layer jui.components { … }`. Block `.jui-<name>`, BEM elements and modifiers, tokens only.
 - [ ] `@use 'components/<name>';` in `_components.scss`; under `// Angular-only` when the markup
       exists only in the Angular component.
+- [ ] Transitions list only the properties a state changes, with `--jui-dur-*` / `--jui-ease-*`;
+      an infinite animation stops under `prefers-reduced-motion: reduce`.
 - [ ] A value that differs between light and dark: private token `--_jui-<name>-<prop>` in
       `tokens/_modes.scss`; the component reads only the token.
 - [ ] A new public `--jui-*` token: `npm run tokens:manifest`. A token set from Angular
@@ -39,7 +41,7 @@ The rules in AGENTS.md apply. Copy the layout of a similar component instead of 
 
 - [ ] `<name>.stories.ts`, `title: 'UI Kit/<Section>/<Name>'`. Sections: General, Forms,
       Data Display, Feedback, Navigation, Overlay, Layout. One story per meaningful state.
-- [ ] Random or time-driven content: `tags: ['no-screenshot']`. Never tag `matrix`.
+- [ ] Random or time-driven content: `tags: ['no-screenshot']`. Never tag `matrix`: that set is frozen, per-theme colours are covered by the token snapshot.
 
 ## 4. Docs page, next to the component
 

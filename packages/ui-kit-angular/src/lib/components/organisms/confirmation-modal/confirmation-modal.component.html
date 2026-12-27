@@ -1,0 +1,7 @@
+<jui-modal [open]="open()" [title]="title()" (closed)="closed.emit()">
+  <p class="jui-confirmation-modal__text">{{ description() }}</p>
+  <div class="jui-confirmation-modal__actions">
+    <button juiButton variant="ghost" (click)="closed.emit()">{{ cancelLabel() }}</button>
+    <button juiButton [variant]="confirmVariant()" (click)="confirmed.emit()">{{ confirmLabel() }}</button>
+  </div>
+</jui-modal>

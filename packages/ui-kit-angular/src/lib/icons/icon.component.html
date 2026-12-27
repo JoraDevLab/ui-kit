@@ -1,0 +1,15 @@
+@let icon = resolved();
+
+@if (icon.kind === 'mask') {
+  <span class="jui-icon__glyph jui-icon__glyph--mask" [style.--jui-icon-src]="icon.url"></span>
+} @else if (icon.kind === 'svg') {
+  <span class="jui-icon__glyph jui-icon__glyph--svg" [innerHTML]="icon.html"></span>
+} @else if (icon.kind === 'sprite') {
+  <svg class="jui-icon__glyph jui-icon__glyph--svg" focusable="false" aria-hidden="true">
+    <use [attr.href]="icon.href" />
+  </svg>
+} @else if (icon.kind === 'image') {
+  <img class="jui-icon__glyph jui-icon__glyph--image" [src]="icon.url" alt="" />
+} @else if (icon.text) {
+  <span class="jui-icon__glyph jui-icon__glyph--text">{{ icon.text }}</span>
+}

@@ -1,0 +1,747 @@
+/* The home page; every rule is scoped under .home. Unlayered, to win over Starlight's layers. */
+
+/* Starlight frame without its header. Relies on Starlight 0.41 markup: recheck after an upgrade. */
+:root:has(.home) {
+  --sl-nav-height: 0rem;
+}
+:root:has(.home) .page > .header {
+  display: none;
+}
+:root:has(.home) main {
+  padding: 0;
+}
+:root:has(.home) .content-panel {
+  padding: 0;
+}
+:root:has(.home) .sl-container {
+  max-width: none;
+}
+/* Starlight's page footer (edit link, pagination) has nothing to show here. */
+:root:has(.home) .sl-container > footer {
+  display: none;
+}
+
+/* Base */
+.home {
+  --home-max: 1240px;
+  --home-pad: clamp(16px, 4vw, 40px);
+  color: var(--jui-c-text-primary);
+  background: var(--jui-c-bg);
+  font-family: var(--__sl-font);
+  line-height: 1.6;
+}
+.home a:not([class*='jui-']) {
+  color: var(--jui-c-brand-text);
+}
+.home :focus-visible {
+  outline: 2px solid var(--jui-c-brand-text);
+  outline-offset: 3px;
+}
+.home code,
+.home pre,
+.home kbd {
+  font-family: var(--__sl-font-mono);
+}
+.home code {
+  font-size: 0.92em;
+}
+/* Resets at the specificity of one class (:where), so each block's own margins win. */
+.home :where(h1, h2, h3) {
+  color: var(--jui-c-text-primary);
+  margin: 0;
+}
+.home :where(p, ul, ol, dl, dd, figure) {
+  margin: 0;
+}
+.home-wrap {
+  width: min(100%, var(--home-max));
+  margin-inline: auto;
+  padding-inline: var(--home-pad);
+}
+.home-section {
+  padding-block: clamp(56px, 8vw, 104px);
+}
+.home-section + .home-section {
+  border-top: 1px solid var(--jui-c-border);
+}
+.home-h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+.home .home-sub {
+  margin-top: 14px;
+  font-size: 1.0625rem;
+  color: var(--jui-c-text-secondary);
+  max-width: 62ch;
+}
+.home-small {
+  font-size: 0.875rem;
+  color: var(--jui-c-text-secondary);
+}
+
+/* Buttons row: real kit buttons as links. */
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.home-actions .jui-btn {
+  text-decoration: none;
+}
+.home-gh svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Version line: never breaks inside the version. */
+.home-version {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--jui-c-text-secondary);
+}
+.home-version code {
+  white-space: nowrap;
+  color: var(--jui-c-text-primary);
+  font-size: 0.8125rem;
+}
+.home-version .jui-badge {
+  white-space: nowrap;
+}
+
+/* Code blocks */
+.home-code {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font: 13px/1.65 var(--__sl-font-mono);
+  background: var(--jui-c-surface-recess);
+  color: var(--jui-c-text-primary);
+  border: 1px solid var(--jui-c-border);
+  border-radius: var(--jui-r-md);
+  white-space: pre;
+  tab-size: 2;
+}
+.home-code .t {
+  color: var(--jui-c-brand-text);
+}
+.home-code .s {
+  color: var(--jui-c-text-secondary);
+}
+.home-code .c {
+  color: var(--jui-c-text-muted);
+}
+
+/* Command line with a copy button. Wraps only at spaces, never inside a package name. */
+.home-cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 6px 6px 14px;
+  background: var(--jui-c-surface-recess);
+  border: 1px solid var(--jui-c-border);
+  border-radius: var(--jui-r-md);
+}
+.home-cmd code {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: normal;
+  font-size: 13.5px;
+  color: var(--jui-c-text-primary);
+  padding-block: 6px;
+}
+.home-cmd code::before {
+  content: '$ ';
+  color: var(--jui-c-text-muted);
+}
+.home-cmd .home-pkg {
+  white-space: nowrap;
+}
+.home-copy {
+  flex: none;
+  min-width: 72px;
+}
+.home-copy[data-copied='true'] {
+  border-color: var(--jui-c-success);
+  color: var(--jui-c-success-text);
+}
+/* Copy needs JS; without it the command is still there to select. */
+:root:not([data-home-js]) .home [data-copy] {
+  display: none;
+}
+
+/* Stretched-link tiles: the preview inside is inert, the whole tile is one link. */
+.home-tile {
+  position: relative;
+}
+.home-tile > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.home-tile .home-preview {
+  pointer-events: none;
+}
+.home-tile:has(> a:focus-visible) {
+  outline: 2px solid var(--jui-c-brand-text);
+  outline-offset: 3px;
+}
+.home-tile > a:focus-visible {
+  outline: none;
+}
+
+/* Hero */
+/* The aurora overflows the hero: clip, not hidden, which would make it a scroll container. */
+.home-hero {
+  overflow-x: clip;
+  padding-block: clamp(28px, 5vh, 64px) clamp(40px, 6vh, 72px);
+}
+.home-hero .fx-aurora {
+  --fx-aurora-strength: 34%;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+.home-hero__dots {
+  --fx-grid-at: 74% 40%;
+}
+.home-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.home-hero__text {
+  display: grid;
+  gap: 22px;
+  align-content: center;
+}
+/* The product name is the accent; the positioning line sits right under it. */
+.home-hero__title {
+  display: grid;
+  gap: 10px;
+}
+.home-hero h1 {
+  font-size: clamp(3rem, 6.2vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+.home-tagline {
+  font-size: clamp(1.375rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--jui-c-text-primary);
+}
+.home-tagline span {
+  display: block;
+}
+.home-lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  color: var(--jui-c-text-secondary);
+  max-width: 52ch;
+  line-height: 1.6;
+}
+.home-lead code {
+  color: var(--jui-c-text-primary);
+  white-space: nowrap;
+}
+.home-hero__cmd {
+  max-width: 440px;
+}
+
+/* The bench: a framed stage of live components with the kit's own theme controls on top. */
+.home-bench {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--jui-r-2xl);
+  background: color-mix(in oklab, var(--jui-c-surface) 72%, transparent);
+  border: 1px solid var(--jui-c-border-med);
+  box-shadow: var(--jui-shadow-lg);
+}
+.home-bench .fx-halo {
+  inset: 8% -6% -4%;
+}
+.home-bench__bar {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-radius: var(--jui-r-lg);
+  background: var(--jui-c-surface-recess);
+  border: 1px dashed var(--jui-c-border-med);
+}
+.home-bench__hint {
+  font-size: 0.8125rem;
+  color: var(--jui-c-text-secondary);
+}
+.home-controls.jui-theme-controls {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.home-bench__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.home-project {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+.home-project .jui-stepper {
+  padding-block: 2px;
+}
+.home-card-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.home-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.home-row--between {
+  justify-content: space-between;
+}
+.home-side {
+  display: grid;
+  gap: 12px;
+}
+.home-stack {
+  display: grid;
+  gap: 14px;
+}
+.home-toast {
+  grid-column: 1 / -1;
+}
+
+/* Facts */
+.home-facts {
+  /* Positioned, so it paints above the hero's aurora that runs on under it. */
+  position: relative;
+  padding-block: 0 8px;
+}
+
+/* Themes */
+.home-themes__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+.home-themes__text {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.home .home-themes__text .home-sub {
+  margin-top: 0;
+}
+.home-attr {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 14px 16px;
+  border-radius: var(--jui-r-lg);
+  background: var(--jui-c-surface-recess);
+  border: 1px solid var(--jui-c-border);
+}
+.home-attr__label {
+  font-size: 0.8125rem;
+  color: var(--jui-c-text-secondary);
+}
+/* Breaks between attributes, not inside one. */
+.home-attr__line {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--jui-c-brand-text);
+  overflow-wrap: break-word;
+}
+.home-attr__line span {
+  white-space: nowrap;
+}
+.home-equation {
+  font-size: 1.0625rem;
+  color: var(--jui-c-text-secondary);
+}
+.home-equation b {
+  color: var(--jui-c-text-primary);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+.home-matrix {
+  padding: clamp(12px, 2vw, 20px);
+  border-radius: var(--jui-r-xl);
+  background: var(--jui-c-card);
+  border: 1px solid var(--jui-c-border);
+}
+
+/* Layers */
+/* clip, not hidden: the scroll-driven reveal must track the page. */
+.home-layers {
+  overflow: clip;
+}
+.home-layers__list {
+  margin-top: 32px;
+}
+.home-layers code {
+  color: var(--jui-c-brand-text);
+}
+
+/* Install */
+.home-install__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+.home-install__col {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 20px;
+  border-radius: var(--jui-r-xl);
+  background: var(--jui-c-card);
+  border: 1px solid var(--jui-c-border);
+}
+.home-install__col h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+/* Components */
+.home-comps__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: end;
+  justify-content: space-between;
+}
+.home-comps__head .home-h2 {
+  max-width: 22ch;
+}
+.home-comps__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.home-tiles {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.home-tiles > li {
+  margin: 0;
+}
+.home-ctile {
+  display: grid;
+  grid-template-rows: 104px auto auto auto 1fr;
+  gap: 6px;
+  align-content: start;
+  padding: 12px 12px 16px;
+  border-radius: var(--jui-r-lg);
+  background: var(--jui-c-card);
+  border: 1px solid var(--jui-c-border);
+  transition: border-color var(--jui-t-std);
+}
+.home-ctile:hover {
+  border-color: var(--jui-c-border-hover);
+}
+.home-ctile .home-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--jui-r-md);
+  background: var(--jui-c-surface-recess);
+  padding: 10px;
+  overflow: hidden;
+}
+.home .home-ctile > a {
+  font-weight: 700;
+  color: var(--jui-c-text-primary);
+  text-decoration: none;
+  margin-top: 6px;
+}
+.home .home-ctile:hover > a {
+  color: var(--jui-c-brand-text);
+}
+.home-ctile p {
+  font-size: 0.875rem;
+  color: var(--jui-c-text-secondary);
+  line-height: 1.45;
+}
+/* Both notations of the same component: the CSS class and the Angular selector. */
+.home-ctile__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 2px;
+}
+.home-ctile__names code {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--jui-c-text-secondary);
+  overflow-wrap: anywhere;
+}
+/* The tile's second link: the component's Storybook docs page. */
+.home-ctile__more {
+  font-size: 0.8125rem;
+  margin-top: 2px;
+  align-self: end;
+}
+.home .home-ctile__more a {
+  position: relative;
+  z-index: 1;
+  text-decoration: none;
+  font-weight: 600;
+}
+.home .home-ctile__more a:hover {
+  text-decoration: underline;
+}
+.home-ctile .jui-input,
+.home-ctile .jui-select {
+  width: 100%;
+  max-width: 180px;
+}
+.home-mini-card {
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.home-mini-modal {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--jui-r-md);
+  background: var(--jui-c-surface);
+  border: 1px solid var(--jui-c-border-med);
+  box-shadow: var(--jui-shadow-md);
+  font-size: 0.8125rem;
+  color: var(--jui-c-text-primary);
+}
+.home-mini-modal > span {
+  display: flex;
+  gap: 6px;
+  justify-content: end;
+}
+.home-mini-toast,
+.home-mini-stepper,
+.home-mini-progress {
+  width: 100%;
+  max-width: 180px;
+}
+.home-mini-stepper {
+  padding: 0;
+}
+/* The kit's stepper (36px circles, 24px lines with room for labels) is wider than a tile
+   preview; this one has no labels, so it gets smaller circles and short lines. */
+.home-mini-stepper .jui-stepper__circle {
+  width: 28px;
+  height: 28px;
+}
+.home-mini-stepper .jui-stepper__line {
+  min-width: 8px;
+  margin: 0 4px;
+}
+.home-mini-stat {
+  padding: 10px 14px;
+  min-width: 120px;
+}
+
+/* Agent-friendly */
+.home-agent__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 56px);
+}
+/* Each claim with the page that proves it. */
+.home-ledger {
+  border-top: 2px solid var(--jui-c-text-primary);
+}
+.home-ledger > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--jui-c-border-med);
+  align-items: baseline;
+}
+.home-ledger dt {
+  font-weight: 700;
+  color: var(--jui-c-text-primary);
+}
+.home-ledger dd {
+  color: var(--jui-c-text-secondary);
+  font-size: 0.9375rem;
+}
+.home-ledger dd code {
+  color: var(--jui-c-text-primary);
+}
+.home-ledger__src a {
+  font: 12.5px/1.4 var(--__sl-font-mono);
+  white-space: nowrap;
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+}
+
+/* Guides */
+.home-guides__grid {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.home-guides__grid > li {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  margin: 0;
+}
+.home .home-guides__grid a {
+  font-weight: 700;
+  color: var(--jui-c-text-primary);
+  text-decoration: none;
+}
+.home .home-guides__grid li:hover a {
+  color: var(--jui-c-brand-text);
+}
+.home-guides__grid p {
+  font-size: 0.9rem;
+  color: var(--jui-c-text-secondary);
+}
+
+/* Footer */
+.home-footer {
+  border-top: 1px solid var(--jui-c-border);
+  padding-block: 48px 40px;
+  font-size: 0.9375rem;
+}
+.home-footer__grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+}
+.home-footer h2 {
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--jui-c-text-primary);
+  margin-bottom: 10px;
+}
+.home-footer ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.home-footer li {
+  margin: 0;
+}
+.home .home-footer li a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  color: var(--jui-c-text-secondary);
+  text-decoration: none;
+}
+.home .home-footer li a:hover {
+  color: var(--jui-c-text-primary);
+  text-decoration: underline;
+}
+.home-footer li code {
+  font-size: 0.85em;
+  color: var(--jui-c-text-secondary);
+}
+.home-footer__brand p {
+  color: var(--jui-c-text-secondary);
+  margin-top: 8px;
+  max-width: 34ch;
+}
+.home-footer__brand strong {
+  color: var(--jui-c-brand-text);
+  font-size: 1.125rem;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .home-hero__grid,
+  .home-themes__grid,
+  .home-agent__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .home-bench {
+    padding: 10px;
+    border-radius: var(--jui-r-xl);
+  }
+  .home-bench__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-install__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-guides__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-ledger > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-actions .jui-btn--lg {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 14px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .home-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+/* No horizontal scroll regions once the install columns get narrow: long code wraps instead. */
+@media (max-width: 1100px) {
+  .home .home-code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 420px) {
+  .home-ctile {
+    grid-template-rows: 92px auto auto auto 1fr;
+  }
+}

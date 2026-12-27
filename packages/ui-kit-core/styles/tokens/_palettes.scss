@@ -1,0 +1,86 @@
+@use '../theme-scope' as theme;
+
+/* Palettes: gradients, brand colours, glows. Default: forest. */
+
+@layer jui.tokens.palette {
+  /* Violet */
+  @include theme.theme($palette: 'violet') {
+    --_jui-g-primary:    linear-gradient(135deg, #7C5CFC 0%, #C752F0 55%, #F0609A 100%);
+    --_jui-g-primary-soft:   linear-gradient(135deg, rgba(124,92,252,0.22) 0%, rgba(199,82,240,0.16) 100%);
+    --_jui-c-primary-rgb:    124, 92, 252;
+    --jui-c-brand:          #8B6EFF;
+    --jui-c-brand-dark:     #6B44E8;
+    --jui-c-brand-subtle:   rgba(124,92,252,0.12);
+    --jui-c-brand-border:   rgba(124,92,252,0.24);
+    --jui-c-brand-hover:    rgba(124,92,252,0.40);
+
+    --_jui-g-accent:     linear-gradient(135deg, #22D3EE 0%, #4F83FF 100%);
+    --_jui-c-accent-rgb:     34, 211, 238;
+    --_jui-glow-primary: 0 0 28px rgba(124,92,252,0.5), 0 0 60px rgba(199,82,240,0.2);
+    --_jui-glow-accent:  0 0 22px rgba(34,211,238,0.4);
+    --_jui-c-brand-rgb:      139, 110, 255;
+  }
+
+  /* Ocean */
+  @include theme.theme($palette: 'ocean') {
+    --_jui-g-primary:    linear-gradient(135deg, #06B6D4 0%, #3B82F6 55%, #6366F1 100%);
+    --_jui-g-primary-soft:   linear-gradient(135deg, rgba(6,182,212,0.22) 0%, rgba(99,102,241,0.16) 100%);
+    --_jui-c-primary-rgb:    6, 182, 212;
+    --jui-c-brand:          #22D3EE;
+    --jui-c-brand-dark:     #0891B2;
+    --jui-c-brand-subtle:   rgba(6,182,212,0.12);
+    --jui-c-brand-border:   rgba(6,182,212,0.24);
+    --jui-c-brand-hover:    rgba(6,182,212,0.40);
+
+    --_jui-g-accent:     linear-gradient(135deg, #A78BFA 0%, #EC4899 100%);
+    --_jui-c-accent-rgb:     167, 139, 250;
+    --_jui-glow-primary: 0 0 28px rgba(6,182,212,0.5), 0 0 56px rgba(59,130,246,0.22);
+    --_jui-glow-accent:  0 0 22px rgba(167,139,250,0.4);
+    --_jui-c-brand-rgb:      34, 211, 238;
+  }
+
+  /* Forest */
+  @include theme.theme($palette: 'forest') {
+    --_jui-g-primary:    linear-gradient(135deg, #10B981 0%, #34D399 45%, #A3E635 100%);
+    --_jui-g-primary-soft:   linear-gradient(135deg, rgba(16,185,129,0.22) 0%, rgba(163,230,53,0.14) 100%);
+    --_jui-c-primary-rgb:    16, 185, 129;
+    --jui-c-brand:          #34D399;
+    --jui-c-brand-dark:     #059669;
+    --jui-c-brand-subtle:   rgba(16,185,129,0.12);
+    --jui-c-brand-border:   rgba(16,185,129,0.24);
+    --jui-c-brand-hover:    rgba(16,185,129,0.40);
+
+    --_jui-g-accent:     linear-gradient(135deg, #22D3EE 0%, #6366F1 100%);
+    --_jui-c-accent-rgb:     34, 211, 238;
+    --_jui-glow-primary: 0 0 28px rgba(16,185,129,0.5), 0 0 56px rgba(163,230,53,0.18);
+    --_jui-glow-accent:  0 0 22px rgba(34,211,238,0.38);
+    --_jui-c-brand-rgb:      52, 211, 153;
+  }
+
+  /* Ember */
+  @include theme.theme($palette: 'ember') {
+    --_jui-g-primary:    linear-gradient(135deg, #F59E0B 0%, #EF4444 55%, #EC4899 100%);
+    --_jui-g-primary-soft:   linear-gradient(135deg, rgba(245,158,11,0.22) 0%, rgba(239,68,68,0.16) 100%);
+    --_jui-c-primary-rgb:    245, 158, 11;
+    --jui-c-brand:          #FBBF24;
+    --jui-c-brand-dark:     #D97706;
+    --jui-c-brand-subtle:   rgba(245,158,11,0.12);
+    --jui-c-brand-border:   rgba(245,158,11,0.24);
+    --jui-c-brand-hover:    rgba(245,158,11,0.40);
+
+    --_jui-g-accent:     linear-gradient(135deg, #FDE68A 0%, #FB923C 100%);
+    --_jui-c-accent-rgb:     251, 191, 36;
+    --_jui-glow-primary: 0 0 28px rgba(245,158,11,0.48), 0 0 56px rgba(239,68,68,0.2);
+    --_jui-glow-accent:  0 0 22px rgba(251,146,60,0.4);
+    --_jui-c-brand-rgb:      251, 191, 36;
+  }
+}
+
+/* Aurora gradient: accent for accented-variant */
+@layer jui.tokens.base {
+  :where(:root) {
+    --_jui-g-aurora:       linear-gradient(135deg, #4ADE80 0%, #22D3EE 35%, #818CF8 70%, #C084FC 100%);
+    --_jui-c-aurora-rgb:   74, 222, 128;
+    --jui-glow-aurora:    0 0 28px rgba(74,222,128,0.4), 0 0 56px rgba(34,211,238,0.2), 0 0 80px rgba(192,132,252,0.12);
+  }
+}

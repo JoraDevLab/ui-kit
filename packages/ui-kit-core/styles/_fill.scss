@@ -1,0 +1,8 @@
+/// Fills an element with a gradient that also runs under its transparent border. Sized to the
+/// padding box, the repeated gradient would show a seam along it.
+///
+/// @param {String} $gradient - a gradient token, such as `var(--jui-g-hero)`
+@mixin gradient($gradient) {
+  background: $gradient;
+  background-origin: border-box;
+}
