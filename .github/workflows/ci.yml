@@ -1,0 +1,167 @@
+name: CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task to run
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - checks
+          - unit
+          - build-core
+          - build-angular
+          - build-storybook
+          - build-docs
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    if: ${{ inputs.task == 'all' || inputs.task == 'checks' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: install
+        run: npm ci
+      - name: Versions
+        run: npm run check-versions
+      - name: API names
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node scripts/check-api-names.mjs
+      - name: Lock file
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run check-lock
+      - name: Tokens
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run tokens:check
+      - name: Component docs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run docs:check
+
+  unit:
+    if: ${{ inputs.task == 'all' || inputs.task == 'unit' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit -- --watch=false --browsers=ChromeHeadless
+
+  build-core:
+    if: ${{ inputs.task == 'all' || inputs.task == 'build-core' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: mkdir artifacts
+      - name: Build and pack
+        # `prepack` builds css/ and jui.min.js.
+        run: npm pack -w @joradev/ui-kit-core --pack-destination artifacts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-kit-core
+          path: artifacts/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  build-angular:
+    if: ${{ inputs.task == 'all' || inputs.task == 'build-angular' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm -w @joradev/ui-kit-angular run build
+      - name: Pack
+        run: |
+          mkdir artifacts
+          cp LICENSE packages/ui-kit-angular/dist/
+          npm pack ./packages/ui-kit-angular/dist --pack-destination artifacts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-kit-angular
+          path: artifacts/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  build-storybook:
+    if: ${{ inputs.task == 'all' || inputs.task == 'build-storybook' || inputs.task == 'build-docs' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build-storybook
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storybook
+          path: packages/ui-kit-angular/storybook-static/
+          if-no-files-found: error
+          retention-days: 7
+
+  build-docs:
+    needs: build-storybook
+    if: ${{ inputs.task == 'all' || inputs.task == 'build-docs' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: storybook
+          path: packages/ui-kit-angular/storybook-static
+      - run: npm -w @joradev/ui-kit-core run build
+      - run: npm -w @joradev/ui-kit-docs run build
+        env:
+          DOCS_SITE_URL: https://ui-kit.jora.dev
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-site
+          path: docs-site/dist/
+          if-no-files-found: error
+          retention-days: 7
