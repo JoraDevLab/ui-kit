@@ -80,9 +80,32 @@ test('a saved mode beats the default mode', async ({ page }) => {
   expect(attrs['data-mode']).toBe('light');
 });
 
-test('invalid stored values and an invalid default mode fall back to defaults', async ({ page }) => {
+test('default palette and variant come from the script attributes', async ({ page }) => {
+  const attrs = await run(page, { attrs: 'data-jui-default-palette="ocean" data-jui-default-variant="accented"' });
+  expect(attrs['data-palette']).toBe('ocean');
+  expect(attrs['data-variant']).toBe('accented');
+});
+
+test('a saved palette and variant beat the defaults', async ({ page }) => {
   const attrs = await run(page, {
-    attrs: 'data-jui-default-mode="purple"',
+    attrs: 'data-jui-default-palette="ocean" data-jui-default-variant="accented"',
+    storage: { 'jui-palette': 'ember', 'jui-variant': 'standard' },
+  });
+  expect(attrs['data-palette']).toBe('ember');
+  expect(attrs['data-variant']).toBe('standard');
+});
+
+test('an invalid stored palette falls back to the default palette', async ({ page }) => {
+  const attrs = await run(page, {
+    attrs: 'data-jui-default-palette="ocean"',
+    storage: { 'jui-palette': 'nope' },
+  });
+  expect(attrs['data-palette']).toBe('ocean');
+});
+
+test('invalid stored values and invalid defaults fall back to the kit defaults', async ({ page }) => {
+  const attrs = await run(page, {
+    attrs: 'data-jui-default-mode="purple" data-jui-default-palette="pink" data-jui-default-variant="loud"',
     storage: { 'jui-mode': 'sepia', 'jui-palette': 'nope', 'jui-text-scale': 'xxl', 'jui-contrast': 'medium' },
   });
   expect(attrs).toEqual({

@@ -187,6 +187,8 @@ do not load it with `defer` or `type="module"`: that runs too late and the page 
   default `jui-`. Use the same prefix as `JUI_STORAGE_PREFIX` in Angular or
   `data-jui-storage-prefix` for `jui.js`.
 - `data-jui-default-mode`: `dark`, `light` or `auto` (default: no `data-mode`, the OS decides).
+- `data-jui-default-palette`: palette until the visitor picks one, default `forest`.
+- `data-jui-default-variant`: `standard` (default) or `accented`, likewise.
 
 Bundlers can inline it as text, for example Vite and Astro with `?raw`:
 

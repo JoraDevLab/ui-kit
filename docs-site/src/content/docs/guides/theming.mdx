@@ -193,6 +193,9 @@ that: copy the contents of `@joradev/ui-kit-core/snippets/theme-init.js` into an
 - `data-jui-storage-prefix`: the same value as `JUI_STORAGE_PREFIX` (default `jui-`).
 - `data-jui-default-mode`: `dark`, `light` or `auto` (default): with `auto` and no saved
   mode, `data-mode` is left unset and the system preference decides.
+- `data-jui-default-palette`, `data-jui-default-variant`: used until the visitor picks one
+  (default `forest` and `standard`). They are meant for pages without Angular:
+  `JuiThemeService` applies its own defaults when it starts.
 
 It sets `data-mode`, `data-palette`, `data-variant`, `data-text-scale` and
 `data-contrast` from the same `localStorage` keys the services use, ignoring invalid
