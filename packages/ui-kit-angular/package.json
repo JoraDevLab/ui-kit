@@ -1,6 +1,6 @@
 {
   "name": "@joradev/ui-kit-angular",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "description": "Angular 20 components for the jui design system: standalone, signal-based and themeable. Styles come from @joradev/ui-kit-core.",
   "keywords": [
     "angular",
@@ -27,7 +27,7 @@
     "@angular/core": "^20.0.0",
     "@angular/forms": "^20.0.0",
     "@angular/platform-browser": "^20.0.0",
-    "@joradev/ui-kit-core": "0.1.0-alpha.2"
+    "@joradev/ui-kit-core": "0.1.0-alpha.3"
   },
   "dependencies": {
     "tslib": "^2.3.0"

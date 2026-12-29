@@ -1,6 +1,6 @@
 {
   "name": "@joradev/ui-kit-core",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "description": "Framework-free design tokens, themes and .jui-* component CSS: SCSS sources, compiled CSS, and a tiny optional jui.js.",
   "keywords": [
     "css",
