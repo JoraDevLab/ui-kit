@@ -148,9 +148,11 @@
   content: '';
   position: absolute;
   inset: -1px -1px auto;
-  height: 3px;
+  height: var(--jui-r-lg);
   border-radius: var(--jui-r-lg) var(--jui-r-lg) 0 0;
   background: var(--jui-g-hero);
+  /* A 3px box would shrink the radius to 3px; mask the tall one instead. */
+  mask: linear-gradient(#000 0 0) top / 100% 3px no-repeat;
 }
 .fx-layers__title {
   font: 600 17px/1.25 var(--jui-f-display);
