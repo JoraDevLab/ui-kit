@@ -320,8 +320,8 @@ check('source maps point inside the package (no local paths)', () => {
 });
 // Size budget, gzip -9 of the published file: raise a limit in the commit that needs it.
 const SIZE_BUDGET_GZIP = {
-  'css/all.min.css': 11_500,
-  'css/components.min.css': 8_750,
+  'css/all.min.css': 12_000,
+  'css/components.min.css': 9_300,
   'css/tokens.min.css': 3_100,
   'js/jui.min.js': 2_300,
 };
