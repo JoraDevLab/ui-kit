@@ -14,21 +14,21 @@ const NAV_SECTIONS = [
   {
     title: 'Main',
     links: [
-      { label: 'Dashboard', href: '/dashboard', icon: '🏠', active: true },
-      { label: 'Projects', href: '/projects', icon: '📊' },
-      { label: 'Members', href: '/members', icon: '👥' },
+      { label: 'Dashboard', href: '#/dashboard', icon: '🏠', active: true },
+      { label: 'Projects', href: '#/projects', icon: '📊' },
+      { label: 'Members', href: '#/members', icon: '👥' },
     ],
   },
   {
     title: 'Manage',
     links: [
-      { label: 'Schedule', href: '/schedule', icon: '📅' },
-      { label: 'Reports', href: '/reports', icon: '📈' },
+      { label: 'Schedule', href: '#/schedule', icon: '📅' },
+      { label: 'Reports', href: '#/reports', icon: '📈' },
     ],
   },
   {
     title: 'Settings',
-    links: [{ label: 'Preferences', href: '/settings', icon: '⚙️' }],
+    links: [{ label: 'Preferences', href: '#/settings', icon: '⚙️' }],
   },
 ];
 
@@ -69,7 +69,7 @@ export const Default: Story = {
     brandIcon: '⚡',
     brandVersion: 'v1.0',
     collapsed: false,
-    activeHref: '/dashboard',
+    activeHref: '#/dashboard',
   },
 };
 
@@ -79,7 +79,7 @@ export const Collapsed: Story = {
     brandIcon: '⚡',
     brandVersion: 'v1.0',
     collapsed: true,
-    activeHref: '/dashboard',
+    activeHref: '#/dashboard',
   },
 };
 
@@ -89,7 +89,7 @@ export const WithImageIcon: Story = {
     brandIcon: juiImage(BRAND_IMAGE_URL),
     brandVersion: 'v1.0',
     collapsed: false,
-    activeHref: '/dashboard',
+    activeHref: '#/dashboard',
   },
 };
 

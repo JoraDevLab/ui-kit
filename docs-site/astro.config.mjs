@@ -65,7 +65,7 @@ export default defineConfig({
       ],
       sidebar: [
         // Not an Astro page: the Storybook build copied in by scripts/storybook.mjs.
-        { label: 'Storybook', link: STORYBOOK_PATH },
+        { label: 'Storybook', link: STORYBOOK_PATH, attrs: { target: '_blank', rel: 'noopener' } },
         {
           label: 'Guides',
           items: [

@@ -38,7 +38,7 @@ const tiles = await Promise.all(
       <h2 class="home-h2" id="home-comps-h">{facts.components} components, each with a live demo, its source and the full API.</h2>
       <div class="home-comps__actions">
         <a class="jui-btn jui-btn--secondary" href="/components/">All {facts.components} components</a>
-        <a class="jui-btn jui-btn--ghost" href={STORYBOOK}>Play with props in Storybook</a>
+        <a class="jui-btn jui-btn--ghost" href={STORYBOOK} target="_blank" rel="noopener">Play with props in Storybook</a>
       </div>
     </div>
     <ul class="home-tiles" role="list">
@@ -141,7 +141,7 @@ const tiles = await Promise.all(
               <code>{tile.ng}</code>
             </p>
             <p class="home-ctile__more">
-              <a href={tile.storybook} aria-label={`${tile.title} in Storybook`}>Storybook →</a>
+              <a href={tile.storybook} target="_blank" rel="noopener" aria-label={`${tile.title} in Storybook`}>Storybook →</a>
             </p>
           </li>
         ))

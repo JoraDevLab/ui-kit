@@ -44,21 +44,21 @@ const NAV_SECTIONS: JuiNavSection[] = [
   {
     title: 'Main',
     links: [
-      { label: 'Dashboard', href: '/dashboard', icon: '🏠' },
-      { label: 'Projects', href: '/projects', icon: '📊' },
-      { label: 'Members', href: '/members', icon: '👥' },
+      { label: 'Dashboard', href: '#/dashboard', icon: '🏠' },
+      { label: 'Projects', href: '#/projects', icon: '📊' },
+      { label: 'Members', href: '#/members', icon: '👥' },
     ],
   },
   {
     title: 'Manage',
     links: [
-      { label: 'Schedule', href: '/schedule', icon: '📅' },
-      { label: 'Reports', href: '/reports', icon: '📈' },
+      { label: 'Schedule', href: '#/schedule', icon: '📅' },
+      { label: 'Reports', href: '#/reports', icon: '📈' },
     ],
   },
   {
     title: 'Settings',
-    links: [{ label: 'Preferences', href: '/settings', icon: '⚙️' }],
+    links: [{ label: 'Preferences', href: '#/settings', icon: '⚙️' }],
   },
 ];
 
@@ -78,7 +78,7 @@ export const Dashboard: Story = {
           brandIcon="⚡"
           brandVersion="v2.4"
           [sections]="sections"
-          activeHref="/projects"
+          activeHref="#/projects"
         ></jui-sidebar>
 
         <div style="${MAIN_STYLE}">
@@ -214,7 +214,7 @@ export const EmptyDashboard: Story = {
           brandIcon="⚡"
           brandVersion="v2.4"
           [sections]="sections"
-          activeHref="/projects"
+          activeHref="#/projects"
         ></jui-sidebar>
 
         <div style="${MAIN_STYLE}">

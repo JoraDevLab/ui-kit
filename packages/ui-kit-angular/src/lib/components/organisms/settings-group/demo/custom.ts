@@ -12,6 +12,8 @@ import { JuiSettingsGroupComponent, JuiSettingsItem } from '../settings-group.co
         custom-items
         class="jui-settings-group__item"
         href="https://github.com/JoraDevLab/ui-kit"
+        target="_blank"
+        rel="noopener"
         style="text-decoration: none"
       >
         <span class="jui-settings-group__body">

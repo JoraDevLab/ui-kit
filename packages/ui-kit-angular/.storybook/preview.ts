@@ -54,6 +54,12 @@ const applyTheme = (mode: string, palette: string, variant: string, textScale: s
 // text scale of the `:root` ramp.
 applyTheme('light', 'violet', 'standard', 'm', 'normal');
 
+// Story links lead nowhere: iframe.html has <base target="_parent">, so even "#" would leave the story.
+// Bubble phase, so components that handle the click themselves run first.
+document.addEventListener('click', (event) => {
+  if ((event.target as Element).closest?.('#storybook-root a[href], .docs-story a[href]')) event.preventDefault();
+});
+
 const preview: Preview = {
   globalTypes: {
     theme: {

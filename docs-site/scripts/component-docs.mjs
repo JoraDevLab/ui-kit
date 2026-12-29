@@ -504,7 +504,7 @@ function renderPage(page, api, problems) {
     '',
     ...(storybook
       ? [
-          `<LinkButton href=${JSON.stringify(storybook)} variant="secondary" icon="right-arrow">Open in Storybook</LinkButton>`,
+          `<LinkButton href=${JSON.stringify(storybook)} variant="secondary" icon="right-arrow" target="_blank" rel="noopener">Open in Storybook</LinkButton>`,
           '',
         ]
       : []),
