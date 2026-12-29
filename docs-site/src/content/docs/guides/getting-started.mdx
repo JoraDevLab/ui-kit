@@ -22,8 +22,11 @@ Install both. Your app imports the styles from `@joradev/ui-kit-core` itself, so
 direct dependency rather than relying on npm to pull it in as a peer:
 
 ```bash
-npm install @joradev/ui-kit-angular @joradev/ui-kit-core
+npm install @joradev/ui-kit-angular@next @joradev/ui-kit-core@next
 ```
+
+The current versions are prereleases, published under the npm dist-tag `next`: install them
+with `@next`. Without a tag npm installs `latest`, which prereleases do not update.
 
 `@joradev/ui-kit-angular` requires exactly its own version of `@joradev/ui-kit-core`. If the two
 versions differ, npm reports a peer conflict instead of silently installing a second copy

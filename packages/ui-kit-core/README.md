@@ -4,6 +4,8 @@ Framework-free part of the jui design system: design tokens, themes and the `.ju
 classes, as SCSS sources and as compiled CSS. Also included: a small optional `jui.js` for
 behaviour outside a framework, and an inline theme snippet.
 
+Documentation: <https://ui-kit.jora.dev>
+
 Angular components built on these classes are in
 [`@joradev/ui-kit-angular`](https://www.npmjs.com/package/@joradev/ui-kit-angular). This package
 does not depend on it.
@@ -11,8 +13,11 @@ does not depend on it.
 ## Installation
 
 ```bash
-npm install @joradev/ui-kit-core
+npm install @joradev/ui-kit-core@next
 ```
+
+The current versions are prereleases, published under the npm dist-tag `next`: install them
+with `@next`. Without a tag npm installs `latest`, which prereleases do not update.
 
 No dependencies. To compile the SCSS yourself you need Sass **1.71.0 or newer** (an optional peer
 dependency). Plain CSS needs no Sass.
@@ -210,9 +215,20 @@ Optional, for markup outside Angular. Importing it installs one delegated click 
 - `data-jui-theme` + `value` on theme-controls buttons set the theme and save it under
   `<data-jui-storage-prefix><axis>` (default `jui-`), firing `jui:themechange`.
 
+With a bundler (Vite, Astro, webpack), import it from the package:
+
+```js
+import { showToast } from '@joradev/ui-kit-core/jui.js';
+showToast({ type: 'success', title: 'Saved', description: 'Your changes are stored.' });
+```
+
+A browser does not resolve the package name by itself. Without a bundler, import the ES module
+from jsDelivr, pinned to a released version (replace `<version>`). The CDN serves the files as
+they are in the package, so the path is `js/jui.min.js`, not the `exports` name:
+
 ```html
 <script type="module">
-  import { showToast } from '@joradev/ui-kit-core/jui.js';
+  import { showToast } from 'https://cdn.jsdelivr.net/npm/@joradev/ui-kit-core@<version>/js/jui.min.js';
   showToast({ type: 'success', title: 'Saved', description: 'Your changes are stored.' });
 </script>
 ```

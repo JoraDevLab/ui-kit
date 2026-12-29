@@ -7,6 +7,8 @@ The styles are not in this package. They come from
 [`@joradev/ui-kit-core`](https://www.npmjs.com/package/@joradev/ui-kit-core), which you load once,
 globally. Components render the global `.jui-*` classes and ship no styles of their own.
 
+Documentation: <https://ui-kit.jora.dev>
+
 - Form controls implement `ControlValueAccessor` and wrap native elements, so role, focus and
   keyboard come from the native input.
 - A11y baseline: ARIA, focus management, keyboard navigation, focus-visible styles.
@@ -20,8 +22,11 @@ Install both packages. They are released as a pair: `@joradev/ui-kit-angular` re
 conflict if the versions differ.
 
 ```bash
-npm install @joradev/ui-kit-angular @joradev/ui-kit-core @angular/cdk @angular/forms
+npm install @joradev/ui-kit-angular@next @joradev/ui-kit-core@next @angular/cdk @angular/forms
 ```
+
+The current versions are prereleases, published under the npm dist-tag `next`: install them
+with `@next`. Without a tag npm installs `latest`, which prereleases do not update.
 
 | Peer dependency | Version |
 |---|---|
@@ -74,23 +79,44 @@ With nothing saved it keeps the `data-mode` already on `<html>` (from the theme 
 `@joradev/ui-kit-core`, or your own), otherwise it follows `prefers-color-scheme`.
 
 ```ts
-import { inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { JuiThemeService } from '@joradev/ui-kit-angular';
 
-const theme = inject(JuiThemeService);
-theme.setPalette('ocean');
-theme.toggleMode();
+@Component({ selector: 'app-root', template: '…' })
+export class AppComponent {
+  private readonly theme = inject(JuiThemeService);
+
+  useOcean(): void {
+    this.theme.setPalette('ocean');
+    this.theme.toggleMode();
+  }
+}
 ```
+
+`inject()` works only in an injection context, such as a field or the constructor of a
+component or service. The service reads the saved theme and writes it to `<html>` when it is
+first injected, so inject it once in the root component: then the saved theme applies at
+startup, not when the first screen that uses the service opens.
 
 `JuiTextScaleService` switches `data-text-scale` (`s`, `m`, `l`, `xl`, default `m`). It is
 separate from `JuiThemeService` on purpose: text size is an accessibility setting, not part of
 the theme.
 
 ```ts
+import { Component, inject } from '@angular/core';
 import { JuiTextScaleService } from '@joradev/ui-kit-angular';
 
-inject(JuiTextScaleService).setScale('l');
+@Component({ selector: 'app-text-size', template: '…' })
+export class TextSizeComponent {
+  private readonly textScale = inject(JuiTextScaleService);
+
+  larger(): void {
+    this.textScale.setScale('l');
+  }
+}
 ```
+
+It also applies the saved size when it is first injected: inject it in the root component too.
 
 ### Storage keys
 

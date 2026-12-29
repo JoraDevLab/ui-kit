@@ -3,15 +3,20 @@
 The jui design system, published as two npm packages. Both are released together, with one
 version.
 
+Documentation: <https://ui-kit.jora.dev>
+
 | Package | What | When to use |
 |---|---|---|
 | [`@joradev/ui-kit-core`](./packages/ui-kit-core) | Tokens, themes, `.jui-*` component classes (SCSS and compiled CSS), optional `jui.js`, theme snippet | Any stack: plain HTML, Astro, MkDocs, another framework |
 | [`@joradev/ui-kit-angular`](./packages/ui-kit-angular) | Angular 20 standalone components on top of these classes | Angular apps, together with `@joradev/ui-kit-core` |
 
 ```bash
-npm install @joradev/ui-kit-core                           # CSS only
-npm install @joradev/ui-kit-angular @joradev/ui-kit-core   # Angular
+npm install @joradev/ui-kit-core@next                                # CSS only
+npm install @joradev/ui-kit-angular@next @joradev/ui-kit-core@next   # Angular
 ```
+
+The current versions are prereleases, published under the npm dist-tag `next`: install them
+with `@next`. Without a tag npm installs `latest`, which prereleases do not update.
 
 `@joradev/ui-kit-angular` requires exactly the same version of `@joradev/ui-kit-core`. Usage is in
 each package's README; the documentation site is in [`docs-site`](./docs-site).

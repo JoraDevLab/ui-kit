@@ -2,8 +2,8 @@
 /** Install: both layers side by side, so neither path hides behind a tab. */
 import { facts, STORYBOOK } from './facts';
 
-const coreCmd = 'npm install @joradev/ui-kit-core';
-const ngCmd = 'npm install @joradev/ui-kit-angular @joradev/ui-kit-core';
+const coreCmd = 'npm install @joradev/ui-kit-core@next';
+const ngCmd = 'npm install @joradev/ui-kit-angular@next @joradev/ui-kit-core@next';
 ---
 
 <section class="home-section home-install" aria-labelledby="home-install-h">
@@ -14,7 +14,7 @@ const ngCmd = 'npm install @joradev/ui-kit-angular @joradev/ui-kit-core';
       <div class="home-install__col">
         <h3>Any stack (CSS)</h3>
         <div class="home-cmd">
-          <code>npm install <span class="home-pkg">@joradev/ui-kit-core</span></code>
+          <code>npm install <span class="home-pkg">@joradev/ui-kit-core@next</span></code>
           <button type="button" class="jui-btn jui-btn--ghost jui-btn--sm home-copy" data-copy={coreCmd} aria-label={`Copy: ${coreCmd}`}>
             <span data-copy-label>Copy</span>
           </button>
@@ -30,7 +30,7 @@ const ngCmd = 'npm install @joradev/ui-kit-angular @joradev/ui-kit-core';
       <div class="home-install__col">
         <h3>Angular</h3>
         <div class="home-cmd">
-          <code>npm install <span class="home-pkg">@joradev/ui-kit-angular</span> <span class="home-pkg">@joradev/ui-kit-core</span></code>
+          <code>npm install <span class="home-pkg">@joradev/ui-kit-angular@next</span> <span class="home-pkg">@joradev/ui-kit-core@next</span></code>
           <button type="button" class="jui-btn jui-btn--ghost jui-btn--sm home-copy" data-copy={ngCmd} aria-label={`Copy: ${ngCmd}`}>
             <span data-copy-label>Copy</span>
           </button>
