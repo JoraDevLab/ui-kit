@@ -63,9 +63,10 @@ function writeManifest() {
   console.log(`tokens.json: ${m.public.length} public tokens`);
 }
 
+// versionsort.suffix=- sorts v1.0.0-alpha.1 before v1.0.0.
 function lastReleaseTag() {
-  const tags = lines(git('tag -l "ui-kit-v*" --sort=-v:refname'));
-  return tags[0] ?? null;
+  const tags = lines(git('-c versionsort.suffix=- tag -l "v*" --sort=-v:refname'));
+  return tags.find((t) => /^v\d/.test(t)) ?? null;
 }
 
 function breakingBump(from, to) {
@@ -88,7 +89,7 @@ function check() {
   // 2. Compatibility with the last release.
   const tag = lastReleaseTag();
   if (!tag) {
-    console.log('No ui-kit-v* release tag yet: compatibility diff skipped.');
+    console.log('No release tag (v<version>) yet: compatibility diff skipped.');
   } else {
     let released = [];
     try {
@@ -100,7 +101,7 @@ function check() {
     const added = current.filter((n) => !released.includes(n));
     if (added.length) console.log(`Added since ${tag} (minor): ${added.join(', ')}`);
     if (removed.length) {
-      const from = tag.replace(/^ui-kit-v/, '');
+      const from = tag.replace(/^v/, '');
       const to = kitVersion();
       const msg = `Removed or renamed since ${tag}: ${removed.join(', ')}`;
       if (breakingBump(from, to)) console.log(`${msg} (breaking bump ${from} -> ${to}: ok)`);

@@ -21,7 +21,7 @@ const COMMIT_FILES = [...Object.keys(VERSION_FILES), 'package-lock.json'];
 const IS_WIN = process.platform === 'win32';
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
-const tagName = (v) => `ui-kit-v${v}`;
+const tagName = (v) => `v${v}`;
 const commitMessage = (v) => `ui-kit: release v${v}`;
 const distTag = (v) => (v.includes('-') ? 'next' : 'latest');
 const tarball = (name, v) => join(RELEASE_DIR, `${name.slice(1).replace('/', '-')}-${v}.tgz`);
@@ -240,7 +240,7 @@ function publish(ctx) {
   }
 }
 
-/** Tags HEAD, removes .release/. */
+/** Tags HEAD with an annotated tag, removes .release/. */
 function tag(ctx) {
   const v = currentVersion();
   const name = tagName(v);
@@ -252,7 +252,7 @@ function tag(ctx) {
   }
   const existing = run('git', ['rev-parse', '-q', '--verify', `refs/tags/${name}`]);
   if (ctx.dryRun) {
-    console.log(existing.ok ? `  tag ${name} already exists` : `  would run: git tag ${name}`);
+    console.log(existing.ok ? `  tag ${name} already exists` : `  would run: git tag -a ${name} -m ${name}`);
     console.log('  would remove .release/');
     return;
   }
@@ -260,13 +260,16 @@ function tag(ctx) {
     const head = mustQuiet('git', ['rev-parse', 'HEAD']);
     const at = mustQuiet('git', ['rev-list', '-n', '1', name]);
     if (at !== head) fail(`tag ${name} exists and points to ${at.slice(0, 8)}, not HEAD`);
+    // `git push --follow-tags` skips lightweight tags.
+    if (mustQuiet('git', ['cat-file', '-t', `refs/tags/${name}`]) !== 'tag')
+      fail(`tag ${name} is a lightweight tag; delete it (git tag -d ${name}) and rerun`);
     console.log(`  ✓ tag ${name} already on HEAD`);
   } else {
-    mustRun('git', ['tag', name]);
+    mustRun('git', ['tag', '-a', name, '-m', name]);
   }
   rmSync(RELEASE_DIR, { recursive: true, force: true });
   console.log('  ✓ .release/ removed');
-  console.log('  git push is up to you');
+  console.log(`  git push origin ${RELEASE_BRANCH} --follow-tags is up to you`);
 }
 
 function all(ctx, v) {
@@ -292,7 +295,7 @@ const USAGE = `usage: node scripts/release.mjs <command> [--dry-run]
   pack       test, build, make the tarballs in .release/, run pack-test
   commit     commit the version files and the lock
   publish    publish the tarballs (ui-kit-core first)
-  tag        tag ${tagName('<V>')} on HEAD, remove .release/
+  tag        annotated tag ${tagName('<V>')} on HEAD, remove .release/
   all <V>    all of the above in order
   --dry-run  bump and pack for real; only print commit, publish and tag`;
 
