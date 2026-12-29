@@ -29,18 +29,18 @@ export class JuiDemoSidebarBasicComponent {
     {
       title: 'Work',
       links: [
-        { label: 'Dashboard', href: '/', icon: '🏠' },
-        { label: 'Projects', href: '/projects', icon: '📁' },
-        { label: 'Members', href: '/members', icon: '👥' },
+        { label: 'Dashboard', href: '#/', icon: '🏠' },
+        { label: 'Projects', href: '#/projects', icon: '📁' },
+        { label: 'Members', href: '#/members', icon: '👥' },
         { label: 'Reports', icon: '📊' },
       ],
     },
     {
       title: 'Account',
-      links: [{ label: 'Settings', href: '/settings', icon: '⚙️' }],
+      links: [{ label: 'Settings', href: '#/settings', icon: '⚙️' }],
     },
   ];
-  readonly path = signal('/projects/42');
+  readonly path = signal('#/projects/42');
 
   /** With a router: `this.router.navigateByUrl(link.href!)`. */
   protected go(link: JuiNavLink): void {

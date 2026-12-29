@@ -14,7 +14,7 @@ import { JuiButtonComponent } from '../../../atoms/button/button.component';
         brandName="Acme"
         [sections]="sections"
         [collapsed]="collapsed()"
-        activeHref="/inbox"
+        activeHref="#/inbox"
         [interceptNavigation]="true"
       >
         <button
@@ -37,9 +37,9 @@ export class JuiDemoSidebarCollapsedComponent {
     {
       title: 'Mail',
       links: [
-        { label: 'Inbox', href: '/inbox', icon: '📥' },
-        { label: 'Sent', href: '/sent', icon: '📤' },
-        { label: 'Archive', href: '/archive', icon: '🗄️' },
+        { label: 'Inbox', href: '#/inbox', icon: '📥' },
+        { label: 'Sent', href: '#/sent', icon: '📤' },
+        { label: 'Archive', href: '#/archive', icon: '🗄️' },
       ],
     },
   ];
