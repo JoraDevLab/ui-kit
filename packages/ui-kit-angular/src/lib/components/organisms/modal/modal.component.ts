@@ -1,4 +1,14 @@
-import { Component, ChangeDetectionStrategy, HostListener, effect, inject, input, output } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  HostListener,
+  PLATFORM_ID,
+  effect,
+  inject,
+  input,
+  output,
+} from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { A11yModule } from '@angular/cdk/a11y';
 import { JUI_LABELS } from '../../../services/labels.token';
 
@@ -37,11 +47,13 @@ export class JuiModalComponent {
   private trigger: HTMLElement | null = null;
 
   constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    const doc = inject(DOCUMENT);
     // Return focus to the opener on close. The CDK trap does this only on destroy.
     effect(() => {
       if (this.open()) {
-        const active = document.activeElement;
-        this.trigger = active instanceof HTMLElement && active !== document.body ? active : null;
+        const active = doc.activeElement;
+        this.trigger = active instanceof HTMLElement && active !== doc.body ? active : null;
       } else if (this.trigger) {
         const target = this.trigger;
         this.trigger = null;
