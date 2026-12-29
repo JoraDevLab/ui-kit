@@ -17,6 +17,8 @@
 /* Aurora mesh: three soft blobs from the role colours of the current theme.
    Tune with --fx-aurora-strength (share of colour in each blob, default 40%). */
 .fx-aurora {
+  /* Drifts forever: as a scroll anchor it shifts the restored position on every reload. */
+  overflow-anchor: none;
   position: absolute;
   inset: -12% -8%;
   z-index: -1;
