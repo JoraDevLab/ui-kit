@@ -99,7 +99,7 @@ export class JuiAvatarCardComponent {
   protected readonly labels = inject(JUI_LABELS);
   protected readonly selectable = computed(() => this.mode() === 'selectable');
 
-  onCardClick(): void {
+  protected onCardClick(): void {
     if (this.selectable() && !this.disabled()) {
       this.toggle.emit();
     }
@@ -112,17 +112,17 @@ export class JuiAvatarCardComponent {
     this.onCardClick();
   }
 
-  onEdit(event: Event): void {
+  protected onEdit(event: Event): void {
     event.stopPropagation();
     this.edit.emit();
   }
 
-  onDelete(event: Event): void {
+  protected onDelete(event: Event): void {
     event.stopPropagation();
     this.delete.emit();
   }
 
-  onRemove(event: Event): void {
+  protected onRemove(event: Event): void {
     event.stopPropagation();
     this.remove.emit();
   }

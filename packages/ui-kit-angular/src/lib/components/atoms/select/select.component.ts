@@ -73,13 +73,13 @@ export class JuiSelectComponent implements ControlValueAccessor, DoCheck {
     this.disabled.set(isDisabled);
   }
 
-  onSelect(event: Event): void {
+  protected onSelect(event: Event): void {
     const val = (event.target as HTMLSelectElement).value;
     this.value.set(val);
     this.onChange(val);
   }
 
-  onBlur(): void {
+  protected onBlur(): void {
     this.onTouched();
   }
 }

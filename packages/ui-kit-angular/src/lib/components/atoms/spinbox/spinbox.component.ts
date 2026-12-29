@@ -85,12 +85,12 @@ export class JuiSpinboxComponent implements ControlValueAccessor {
     }
   }
 
-  onInputChange(event: Event): void {
+  protected onInputChange(event: Event): void {
     const raw = (event.target as HTMLInputElement).valueAsNumber;
     this.applyInputValue(raw, event.target as HTMLInputElement);
   }
 
-  onInputBlur(event: Event): void {
+  protected onInputBlur(event: Event): void {
     const raw = (event.target as HTMLInputElement).valueAsNumber;
     this.applyInputValue(raw, event.target as HTMLInputElement);
     this.onTouched();

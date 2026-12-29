@@ -1,8 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { JuiModalComponent } from '../modal.component';
+import { JuiModalComponent, JuiModalSize } from '../modal.component';
 import { JuiButtonComponent } from '../../../atoms/button/button.component';
-
-type ModalSize = 'sm' | 'md' | 'lg' | 'full';
 
 @Component({
   selector: 'jui-demo-modal-sizes',
@@ -30,6 +28,6 @@ type ModalSize = 'sm' | 'md' | 'lg' | 'full';
   `,
 })
 export class JuiDemoModalSizesComponent {
-  readonly sizes: ModalSize[] = ['sm', 'md', 'lg', 'full'];
-  readonly current = signal<ModalSize | null>(null);
+  readonly sizes: JuiModalSize[] = ['sm', 'md', 'lg', 'full'];
+  readonly current = signal<JuiModalSize | null>(null);
 }

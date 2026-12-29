@@ -12,6 +12,9 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { A11yModule } from '@angular/cdk/a11y';
 import { JUI_LABELS } from '../../../services/labels.token';
 
+/** Max width preset of `jui-modal`. */
+export type JuiModalSize = 'sm' | 'md' | 'lg' | 'full';
+
 let modalUid = 0;
 
 @Component({
@@ -34,7 +37,7 @@ export class JuiModalComponent {
   /** Secondary text under the header, wired to `aria-describedby`. */
   readonly description = input('');
   /** Max width preset: 320 / 400 / 560px, or `full`: the viewport minus a gutter, in both dimensions. */
-  readonly size = input<'sm' | 'md' | 'lg' | 'full'>('md');
+  readonly size = input<JuiModalSize>('md');
   /** Accessible name of the close button. Defaults to the `close` label. */
   readonly closeLabel = input<string>();
   /** Close *request* from backdrop, close button or Escape. */

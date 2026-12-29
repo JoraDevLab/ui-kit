@@ -131,6 +131,10 @@ not go through the icon provider, so `provideJuiIcons` does not affect it.
 
 <!-- api: JuiModalComponent -->
 
+<!-- covers: JuiModalSize -->
+
+`JuiModalSize` is the union behind `size`: `'sm' | 'md' | 'lg' | 'full'`.
+
 ### `<jui-confirmation-modal>`
 
 <!-- api: JuiConfirmationModalComponent -->

@@ -42,7 +42,7 @@ export const JUI_DEFAULT_PALETTES: readonly JuiPaletteOption[] = [
   { value: 'ember', label: 'Ember' },
 ];
 
-export const JUI_DEFAULT_THEME_CONTROLS_LABELS: JuiThemeControlsLabels = {
+export const JUI_DEFAULT_THEME_CONTROLS_LABELS: Readonly<JuiThemeControlsLabels> = Object.freeze({
   mode: 'Mode',
   palette: 'Palette',
   variant: 'Variant',
@@ -54,7 +54,7 @@ export const JUI_DEFAULT_THEME_CONTROLS_LABELS: JuiThemeControlsLabels = {
   high: 'High',
   paletteSuffix: 'palette',
   highContrastSuffix: 'high-contrast',
-};
+});
 
 @Component({
   selector: 'jui-theme-controls',

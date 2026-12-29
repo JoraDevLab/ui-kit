@@ -90,13 +90,13 @@ export class JuiInputComponent implements ControlValueAccessor, DoCheck {
     this.disabled.set(isDisabled);
   }
 
-  onInput(event: Event): void {
+  protected onInput(event: Event): void {
     const val = (event.target as HTMLInputElement).value;
     this.value.set(val);
     this.onChange(val);
   }
 
-  onBlur(): void {
+  protected onBlur(): void {
     this.onTouched();
   }
 
