@@ -1,5 +1,8 @@
 # @joradev/ui-kit-angular
 
+[![npm version](https://img.shields.io/npm/v/@joradev/ui-kit-angular/next)](https://www.npmjs.com/package/@joradev/ui-kit-angular)
+[![MIT license](https://img.shields.io/npm/l/@joradev/ui-kit-angular)](https://github.com/JoraDevLab/ui-kit/blob/main/LICENSE)
+
 Angular 20 components for the jui design system: standalone, `OnPush`, signal-based
 (`input()`, `output()`), themeable through CSS custom properties.
 

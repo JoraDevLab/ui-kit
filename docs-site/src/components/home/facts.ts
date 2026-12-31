@@ -58,6 +58,12 @@ export const facts = {
   angularPeers: angularPeers.map((name) => name.replace('@angular/', '')),
 };
 
+/** The packages' npm pages. */
+export const NPM = {
+  core: `https://www.npmjs.com/package/${core.name}`,
+  angular: `https://www.npmjs.com/package/${angular.name}`,
+};
+
 // Component folder name → Storybook docs id, defined in astro.config.mjs (vite.define).
 declare const __JUI_STORYBOOK_IDS__: Record<string, string>;
 

@@ -1,5 +1,9 @@
 # jui UI kit
 
+[![@joradev/ui-kit-core version](https://img.shields.io/npm/v/@joradev/ui-kit-core/next?label=@joradev%2Fui-kit-core)](https://www.npmjs.com/package/@joradev/ui-kit-core)
+[![@joradev/ui-kit-angular version](https://img.shields.io/npm/v/@joradev/ui-kit-angular/next?label=@joradev%2Fui-kit-angular)](https://www.npmjs.com/package/@joradev/ui-kit-angular)
+[![MIT license](https://img.shields.io/npm/l/@joradev/ui-kit-core)](./LICENSE)
+
 The jui design system, published as two npm packages. Both are released together, with one
 version.
 

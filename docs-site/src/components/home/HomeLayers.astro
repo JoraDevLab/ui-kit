@@ -1,6 +1,6 @@
 ---
 /** Two layers: tokens -> .jui-* classes -> Angular components, and one button in both notations. */
-import { facts } from './facts';
+import { facts, NPM } from './facts';
 ---
 
 <section class="home-section fx-stage home-layers" aria-labelledby="home-layers-h">
@@ -27,7 +27,7 @@ import { facts } from './facts';
       <li class="fx-layers__node">
         <span class="fx-kicker">Any stack</span>
         <p class="fx-layers__title">CSS classes</p>
-        <span class="fx-layers__pkg">@joradev/ui-kit-core</span>
+        <a class="fx-layers__pkg" href={NPM.core} target="_blank" rel="noopener">@joradev/ui-kit-core</a>
         <p>Plain HTML, Astro or any framework. Optional <code>jui.js</code> for dialogs, toasts and theme buttons.</p>
         <code>.jui-btn .jui-btn--hero</code>
         <span class="fx-layers__arrow" aria-hidden="true"></span>
@@ -35,7 +35,7 @@ import { facts } from './facts';
       <li class="fx-layers__node">
         <span class="fx-kicker">Angular</span>
         <p class="fx-layers__title">Components</p>
-        <span class="fx-layers__pkg">@joradev/ui-kit-angular</span>
+        <a class="fx-layers__pkg" href={NPM.angular} target="_blank" rel="noopener">@joradev/ui-kit-angular</a>
         <p>Standalone components with signal inputs, on the same classes.</p>
         <code>&lt;button juiButton&gt;</code>
       </li>

@@ -1,5 +1,5 @@
 ---
-import { facts, STORYBOOK } from './facts';
+import { facts, NPM, STORYBOOK } from './facts';
 
 interface Props {
   githubHref: string | undefined;
@@ -29,8 +29,8 @@ const { githubHref } = Astro.props;
     <div>
       <h2>Packages</h2>
       <ul>
-        <li><code>@joradev/ui-kit-core</code></li>
-        <li><code>@joradev/ui-kit-angular</code></li>
+        <li><a href={NPM.core} target="_blank" rel="noopener"><code>@joradev/ui-kit-core</code></a></li>
+        <li><a href={NPM.angular} target="_blank" rel="noopener"><code>@joradev/ui-kit-angular</code></a></li>
       </ul>
     </div>
     {
