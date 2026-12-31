@@ -1,6 +1,6 @@
 ---
 /** Install: both layers side by side, so neither path hides behind a tab. */
-import { facts, STORYBOOK } from './facts';
+import { facts, NPM, STORYBOOK } from './facts';
 
 const coreCmd = 'npm install @joradev/ui-kit-core@next';
 const ngCmd = 'npm install @joradev/ui-kit-angular@next @joradev/ui-kit-core@next';
@@ -24,7 +24,8 @@ const ngCmd = 'npm install @joradev/ui-kit-angular@next @joradev/ui-kit-core@nex
 <span class="c">/* or, with Sass */</span>
 @use <span class="s">'@joradev/ui-kit-core/styles/all'</span>;</pre>
         <p class="home-small">
-          No runtime dependencies. Optional <code>jui.js</code> adds modals, toasts and the theme switch without a framework.
+          No runtime dependencies. Optional <code>jui.js</code> adds modals, toasts and the theme switch without a framework.{' '}
+          See <a href={NPM.core} target="_blank" rel="noopener">ui-kit-core on npm</a>.
         </p>
       </div>
       <div class="home-install__col">
@@ -42,7 +43,8 @@ const ngCmd = 'npm install @joradev/ui-kit-angular@next @joradev/ui-kit-core@nex
         <p class="home-small">
           Angular {facts.angularMajor}, standalone components, <code>OnPush</code>. Peers:{' '}
           {facts.angularPeers.map((peer, i) => (<>{i > 0 && ', '}<code>{peer}</code></>))}. The{' '}
-          <a href="/guides/getting-started/">Getting started</a> guide wires up peers, tokens and icons.
+          <a href="/guides/getting-started/">Getting started</a> guide wires up peers, tokens and icons.{' '}
+          See <a href={NPM.angular} target="_blank" rel="noopener">ui-kit-angular on npm</a>.
         </p>
         <p class="home-small">
           Every input of every component is a control in <a href={STORYBOOK} target="_blank" rel="noopener">Storybook</a>.

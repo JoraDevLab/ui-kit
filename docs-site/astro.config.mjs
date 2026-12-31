@@ -67,6 +67,14 @@ export default defineConfig({
         // Not an Astro page: the Storybook build copied in by scripts/storybook.mjs.
         { label: 'Storybook', link: STORYBOOK_PATH, attrs: { target: '_blank', rel: 'noopener' } },
         {
+          label: 'npm packages',
+          items: ['@joradev/ui-kit-core', '@joradev/ui-kit-angular'].map((name) => ({
+            label: name,
+            link: `https://www.npmjs.com/package/${name}`,
+            attrs: { target: '_blank', rel: 'noopener' },
+          })),
+        },
+        {
           label: 'Guides',
           items: [
             { label: 'Getting Started', slug: 'guides/getting-started' },

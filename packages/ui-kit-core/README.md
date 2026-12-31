@@ -1,5 +1,8 @@
 # @joradev/ui-kit-core
 
+[![npm version](https://img.shields.io/npm/v/@joradev/ui-kit-core/next)](https://www.npmjs.com/package/@joradev/ui-kit-core)
+[![MIT license](https://img.shields.io/npm/l/@joradev/ui-kit-core)](https://github.com/JoraDevLab/ui-kit/blob/main/LICENSE)
+
 Framework-free part of the jui design system: design tokens, themes and the `.jui-*` component
 classes, as SCSS sources and as compiled CSS. Also included: a small optional `jui.js` for
 behaviour outside a framework, and an inline theme snippet.
